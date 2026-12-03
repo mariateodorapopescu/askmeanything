@@ -16,12 +16,11 @@
   gap: var(--grid-gap-x);
 }
 
-// Titlul fiecărui pas: fontul decorativ, cu majuscule.
+// Titlul fiecărui pas: fontul de mână, fără majuscule (scrisul de mână nu arată bine cu majuscule).
 .step__title {
   margin-bottom: 1rem;
   color: var(--color-on-accent);
-  font-size: var(--text-xl);
-  text-transform: uppercase;
+  font-size: var(--text-2xl);
 }
 
 .step p {

@@ -14,8 +14,7 @@
 // Titlul e în fontul decorativ, cu majuscule.
 .col__title {
   margin-bottom: 0.75rem;
-  font-size: var(--text-xl);
-  text-transform: uppercase;
+  font-size: var(--text-2xl); // scris de mână, fără majuscule: arată ca pe prima versiune
 }
 
 .col__text {

@@ -21,42 +21,49 @@
   text-transform: uppercase;
 }
 
-// Butonul temei: plin, colțuri drepte, text alb, contur de 1px.
+// Butonul temei: plin, colțuri drepte, contur de 1px.
+// Conturul e desenat cu box-shadow, nu cu border: așa poate deveni mai gros
+// la hover fără să mute textul sau să schimbe mărimea butonului.
+// La hover, fundalul NU se schimbă; doar conturul se îngroașă (1px → 2.3px), ca în temă.
 .btn {
+  --btn-ring: var(--color-accent);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 51px;
   padding: 0 33px;
-  border: var(--border-width) solid var(--color-accent);
+  border: 0;
   border-radius: var(--radius);
   background: var(--color-accent);
+  box-shadow: 0 0 0 var(--border-width) var(--btn-ring);
   color: var(--color-on-accent);
   font-size: 1.03rem;
   letter-spacing: var(--letter-spacing-button);
   text-decoration: none;
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: box-shadow 0.1s ease;
 
   &:hover {
-    background: var(--color-accent-dark);
-    border-color: var(--color-accent-dark);
+    box-shadow: 0 0 0 2.3px var(--btn-ring);
   }
 }
 
-// Varianta cu contur, pentru fundaluri închise sau imagini.
+// Varianta cu contur, fără fundal (pe imagini, sau pe fundalul bej).
 .btn--outline {
-  background: transparent;
-  border-color: currentColor;
-  color: inherit;
+  --btn-ring: currentColor;
 
-  &:hover {
-    background: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-on-accent);
-  }
+  background: transparent;
+  color: inherit;
+}
+
+// Buton alb cu text terracotta, pentru secțiunile cu fundal terracotta.
+.btn--light {
+  --btn-ring: var(--color-on-accent);
+
+  background: var(--color-on-accent);
+  color: var(--color-accent);
 }
 
 // Imagine care se mărește ușor la hover (folosită în carduri).
@@ -97,17 +104,6 @@
   }
 }
 
-// Buton alb cu text închis, pentru secțiunile cu fundal terracotta.
-.btn--light {
-  background: var(--color-on-accent);
-  border-color: var(--color-on-accent);
-  color: var(--color-text);
-
-  &:hover {
-    background: transparent;
-    color: var(--color-on-accent);
-  }
-}
 
 // Link cu săgeată („Vezi articolele →”).
 .arrow-link {

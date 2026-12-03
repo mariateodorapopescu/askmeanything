@@ -62,14 +62,14 @@
     justify-content: center;
     min-height: 51px;
     margin-top: auto;
-    border: var(--border-width) solid var(--color-text);
+    box-shadow: 0 0 0 var(--border-width) var(--color-text);
     font-size: 1.03rem;
     text-decoration: none;
-    transition: background var(--transition-fast), color var(--transition-fast);
+    transition: box-shadow 0.1s ease;
 
+    // Ca în temă: fundalul rămâne, doar conturul se îngroașă.
     &:hover {
-      background: var(--color-text);
-      color: var(--color-on-accent);
+      box-shadow: 0 0 0 2.3px var(--color-text);
     }
   }
 }

@@ -3,12 +3,19 @@
   @for (slide of slides(); track slide.image; let i = $index) {
     <div class="hero__slide" [class.is-active]="i === current()" [attr.aria-hidden]="i !== current()"
          aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' din ' + slides().length">
-      <!-- Colajul: trei imagini pe trei coloane -->
+      <!-- Colajul: arcada în mijloc, două imagini care ies din marginile ecranului -->
       <div class="hero__collage" aria-hidden="true">
         <img class="hero__side hero__side--left" [src]="slide.sideImages[0]" alt="" />
         <img class="hero__arch" [src]="slide.image" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" />
         <img class="hero__side hero__side--right" [src]="slide.sideImages[1]" alt="" />
       </div>
+      <!-- Linkurile mari: jos-stânga și sus-dreapta -->
+      @if (slide.sideLinks; as links) {
+        <a class="hero__side-link hero__side-link--left" [routerLink]="links[0].link"
+           [attr.tabindex]="i === current() ? null : -1">{{ links[0].label }}</a>
+        <a class="hero__side-link hero__side-link--right" [routerLink]="links[1].link"
+           [attr.tabindex]="i === current() ? null : -1">{{ links[1].label }}</a>
+      }
       <!-- Textul, centrat peste colaj -->
       <div class="hero__content">
         @if (slide.eyebrow) { <span class="eyebrow">{{ slide.eyebrow }}</span> }

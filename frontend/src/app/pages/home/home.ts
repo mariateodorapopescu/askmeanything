@@ -31,7 +31,15 @@ export class Home {
   // Ca în demo: un singur banner, doar cu titlul, fără săgeți și fără puncte.
   // Dacă adaugi mai multe obiecte în listă, apar automat săgețile și slideshow-ul.
   protected readonly slides: HeroSlide[] = [
-    { image: '/images/post-2.svg', sideImages: ['/images/post-5.svg', '/images/post-7.svg'], title: 'Jurnalul de toamnă e aici!' },
+    {
+      image: '/images/post-2.svg',
+      sideImages: ['/images/post-5.svg', '/images/post-7.svg'],
+      title: 'Jurnalul de toamnă e aici!',
+      sideLinks: [
+        { label: 'Citește acum', link: '/blog' },
+        { label: 'Citește acum', link: '/blog/zece-idei-pentru-un-living-cald' },
+      ],
+    },
   ];
 
   protected readonly testimonials: Testimonial[] = [

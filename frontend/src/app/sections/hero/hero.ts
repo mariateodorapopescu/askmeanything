@@ -6,12 +6,20 @@ export interface HeroSlide {
   image: string;          // imaginea mare din mijloc (în formă de arcadă)
   sideImages: [string, string]; // cele două imagini mici din stânga și din dreapta
   title: string;
+  // Cele două linkuri mari de lângă imaginile laterale (în temă: „SHOP NOW”).
+  // Primul stă jos-stânga, al doilea sus-dreapta.
+  sideLinks?: [HeroSideLink, HeroSideLink];
   // Opționale: în demo, banner-ul are doar titlul, fără alte texte sau linkuri.
   // Le poți completa mai târziu, când transformi hero-ul în „articolul recomandat”.
   eyebrow?: string;
   text?: string;
   cta?: string;
   link?: string;
+}
+
+export interface HeroSideLink {
+  label: string;
+  link: string;
 }
 
 /**

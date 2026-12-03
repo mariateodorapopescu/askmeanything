@@ -21,57 +21,95 @@
   }
 }
 
-// Colajul: coloană mică | coloană mare | coloană mică.
+// ── Colajul ──
+// Pozițiile sunt în procente, măsurate pe demo, ca așezarea să rămână la fel
+// pe orice lățime de ecran. Toate elementele stau în aceeași celulă a grilei.
 .hero__collage {
   grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
-  align-items: center;
-  min-height: min(76vh, 683px);
-  gap: var(--grid-gap-x);
-  padding: 2rem var(--page-gutter) 4.5rem;
-}
-
-.hero__side {
+  position: relative;
+  aspect-ratio: 1773 / 775; // proporția banner-ului din demo
+  max-height: 80vh;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
 }
 
-// Imaginea vedetă: mai sus, cu partea de sus rotunjită ca o arcadă.
-.hero__side--left {
-  align-self: start;
-  margin-top: 2rem;
-}
-
-.hero__side--right {
-  align-self: end;
-}
-
+.hero__side,
 .hero__arch {
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  position: absolute;
   object-fit: cover;
+}
+
+// Imaginea din stânga e lipită de marginea ecranului.
+.hero__side--left {
+  left: 0;
+  top: 24.5%;
+  width: 14.7%;
+  height: 60.4%;
+}
+
+// Imaginea din dreapta e lipită de marginea din dreapta.
+.hero__side--right {
+  right: 0;
+  top: 23.9%;
+  width: 16.9%;
+  height: 60.4%;
+}
+
+// Arcada: în mijloc, coboară până la marginea de jos a banner-ului.
+.hero__arch {
+  left: 32%;
+  top: 9%;
+  bottom: 0;
+  width: 36.1%;
   border-radius: 999px 999px 0 0;
 }
 
-// Textul stă în aceeași celulă ca și colajul, deci peste el.
+// Linkurile mari, în fontul titlurilor, culoare bej-maro.
+.hero__side-link {
+  position: absolute;
+  z-index: 1;
+  color: var(--color-hero-link);
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3.4vw, 3.75rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+  }
+}
+
+.hero__side-link--right {
+  top: 11%;
+  right: 8%;
+}
+
+.hero__side-link--left {
+  bottom: 2%;
+  left: 3.2%;
+}
+
+// Titlul stă peste colaj, centrat pe orizontală, în jumătatea de jos.
 .hero__content {
   grid-area: 1 / 1;
   position: relative;
   z-index: 1;
-  align-self: center;
+  align-self: end;
   justify-self: center;
-  max-width: 820px;
-  padding: 2rem var(--page-gutter) 5rem;
+  max-width: 62%;
+  padding-bottom: 7%;
   color: var(--color-on-accent);
   text-align: center;
-  text-shadow: 0 1px 18px rgba(35, 34, 34, 0.35);
 }
 
 .hero__title {
+  margin: 0;
   color: var(--color-on-accent);
-  font-size: var(--text-hero);
+  font-size: clamp(2.6rem, 8vw, 9rem); // titlul ocupă ~jumătate din lățime, ca în demo
+  line-height: 1;
 }
 
 .hero__text {
@@ -143,19 +181,30 @@
   }
 }
 
-// Fără săgeți și puncte dedesubt, nu mai e nevoie de spațiul de jos.
-.hero--single .hero__collage {
-  padding-bottom: 0;
-}
-
-// Pe telefon rămâne doar arcada din mijloc.
+// Pe telefon: doar arcada, mai lată, cu titlul peste ea; fără imaginile și linkurile laterale.
 @media (max-width: 749px) {
   .hero__collage {
-    grid-template-columns: 1fr;
-    padding-inline: 2.5rem;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+
+  .hero__arch {
+    left: 10%;
+    width: 80%;
+    top: 4%;
   }
 
   .hero__side {
     display: none;
+  }
+
+  // Ca în demo: pe telefon nu apar linkurile mari.
+  .hero__side-link {
+    display: none;
+  }
+
+  .hero__content {
+    max-width: 90%;
+    padding-bottom: 12%;
   }
 }

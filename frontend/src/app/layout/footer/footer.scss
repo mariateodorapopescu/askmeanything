@@ -1,7 +1,7 @@
 .footer {
   padding-top: var(--section-padding-y);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-footer);
+  color: var(--color-on-accent-soft);
 }
 
 .footer__grid {
@@ -9,14 +9,17 @@
   grid-template-columns: 1fr 1.4fr 1.4fr;
   gap: var(--grid-gap-x);
   padding-bottom: 3rem;
+
+  // Fără asta, un câmp de formular lat poate împinge coloana în afara ecranului.
+  > * {
+    min-width: 0;
+  }
 }
 
 .footer__title {
   margin-bottom: 1rem;
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
+  color: var(--color-on-accent);
+  font-size: var(--text-xl);
 }
 
 .footer__links {

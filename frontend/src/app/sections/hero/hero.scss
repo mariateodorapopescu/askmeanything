@@ -27,6 +27,7 @@
   display: grid;
   grid-template-columns: 1fr 1.5fr 1fr;
   align-items: center;
+  min-height: min(76vh, 683px);
   gap: var(--grid-gap-x);
   padding: 2rem var(--page-gutter) 4.5rem;
 }
@@ -69,8 +70,8 @@
 }
 
 .hero__title {
+  color: var(--color-on-accent);
   font-size: var(--text-hero);
-  font-style: italic;
 }
 
 .hero__text {
@@ -80,10 +81,12 @@
   font-size: var(--text-lg);
 }
 
-// Link simplu, subliniat, ca „SHOP NOW” din temă.
+// Link mare, în fontul titlurilor, ca „SHOP NOW” din temă.
 .hero__link {
-  font-size: var(--text-sm);
-  letter-spacing: var(--letter-spacing-caps);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  letter-spacing: var(--letter-spacing-heading);
   text-transform: uppercase;
   text-underline-offset: 6px;
 }

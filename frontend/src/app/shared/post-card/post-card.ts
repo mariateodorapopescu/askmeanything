@@ -17,6 +17,6 @@ import { Post } from '../../core/models/post';
 export class PostCard {
   readonly post = input.required<Post>();
   readonly showExcerpt = input(true);
-  // 'oval' = imaginea într-o ramă ovală, ca produsele „Most wanted” din temă.
-  readonly shape = input<'rect' | 'oval'>('rect');
+  // 'feature' = text centrat și buton pe toată lățimea, ca produsele din pagina principală a temei.
+  readonly variant = input<'default' | 'feature'>('default');
 }

@@ -1,5 +1,9 @@
-<!-- Ordinea secțiunilor urmează pagina principală a temei. -->
+<!-- Ordinea secțiunilor urmează pagina principală a demo-ului temei. -->
 <app-hero [slides]="slides" />
+
+<app-marquee [items]="['Articole noi']" />
+
+<app-featured-posts [posts]="latest()" eyebrow="Din jurnal" heading="Articole noi" cardVariant="feature" />
 
 <app-image-with-text
   image="/images/about.svg"
@@ -11,7 +15,7 @@
   cta="Citește povestea"
   link="/despre" />
 
-<app-featured-posts [posts]="latest()" eyebrow="Cele mai citite" heading="Articole preferate" cardShape="oval" />
+<app-collection-cards [categories]="categories()" />
 
 <app-image-banner
   image="/images/banner.svg"
@@ -22,15 +26,13 @@
   link="/blog"
   [parallax]="true" />
 
-<app-marquee [items]="['Articole noi', 'Casă', 'Stil', 'Handmade']" />
-
-<app-collection-cards [categories]="categories()" />
-
 <app-testimonials [items]="testimonials" />
 
 <app-video-banner
   poster="/images/video-poster.svg"
   heading="Din atelier"
-  text="Aici poți pune un video scurt făcut de tine." />
+  text="Aici poți pune un video scurt făcut de tine."
+  cta="Despre mine"
+  link="/despre" />
 
 <app-newsletter />

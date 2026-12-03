@@ -1,4 +1,5 @@
 import { Component, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
 
 /**
@@ -8,7 +9,7 @@ import { Icon } from '../../shared/icon/icon';
  */
 @Component({
   selector: 'app-video-banner',
-  imports: [Icon],
+  imports: [Icon, RouterLink],
   template: `
     <section class="vb">
       @if (video()) {
@@ -23,6 +24,9 @@ import { Icon } from '../../shared/icon/icon';
       <div class="vb__content">
         <h2>{{ heading() }}</h2>
         <p>{{ text() }}</p>
+        @if (cta()) {
+          <a class="btn btn--outline" [routerLink]="link()">{{ cta() }}</a>
+        }
       </div>
     </section>
   `,
@@ -33,6 +37,8 @@ export class VideoBanner {
   readonly video = input('');
   readonly heading = input.required<string>();
   readonly text = input('');
+  readonly cta = input('');
+  readonly link = input('/');
   protected readonly playing = signal(true);
 
   protected toggle(player: HTMLVideoElement): void {

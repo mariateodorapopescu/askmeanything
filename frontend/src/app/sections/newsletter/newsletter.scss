@@ -39,6 +39,11 @@
   }
 }
 
+.nl__form .btn {
+  flex-shrink: 0;
+  padding-inline: 20px;
+}
+
 .nl--compact .nl__form .btn {
   background: var(--color-text);
   border-color: var(--color-text);

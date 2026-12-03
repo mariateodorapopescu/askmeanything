@@ -10,26 +10,33 @@
   --color-bg: #d9d2cc;          // fundal bej
   --color-surface: #e6e0db;     // carduri, puțin mai deschis decât fundalul
   --color-text: #232222;        // text aproape negru
+  --color-text-soft: rgba(35, 34, 34, 0.75); // textul obișnuit din temă e negru la 75%
   --color-text-muted: #5b5552;  // text secundar (date, rezumate)
   --color-accent: #b08269;      // maro-terracotta: butoane, footer
   --color-accent-dark: #8f6550; // butoane la hover
   --color-accent-2: #b8a293;    // bej-maro: benzi marquee
   --color-on-accent: #ffffff;   // text pe fundal colorat
+  --color-on-accent-soft: rgba(255, 255, 255, 0.75);
+  --color-footer: #b8a293;      // footer-ul are același bej-maro ca benzile
   --color-border: rgba(35, 34, 34, 0.18);
 
   // Fonturi
-  // Titluri: un font serif decorativ gratuit, în locul fontului plătit al temei.
-  // Alternative de încercat: "Gloock", "Abril Fatface", "Bodoni Moda".
-  --font-heading: "DM Serif Display", Georgia, serif;
+  // Titluri: tema folosește un font decorativ plătit, subțire, în stil art deco.
+  // Poiret One e gratuit, are același aer și are diacriticele românești.
+  // Alternative de încercat: "Italiana" (fără ș/ț), "Cormorant Garamond".
+  --font-heading: "Poiret One", Georgia, serif;
   --font-body: "Quattrocento Sans", "Helvetica Neue", Arial, sans-serif;
 
   --text-xs: 0.75rem;   // 12px
   --text-sm: 0.875rem;  // 14px
-  --text-base: 1rem;    // 16px
+  --text-base: 1.1rem;  // 17.6px, ca în temă
   --text-lg: 1.25rem;   // 20px
-  --text-xl: 1.75rem;   // 28px
-  --text-2xl: clamp(2rem, 4vw, 3rem);
-  --text-hero: clamp(2.5rem, 6vw, 4.75rem);
+  --text-xl: 1.4rem;    // 22.5px: titlurile de pe carduri
+  --text-2xl: clamp(2.1rem, 3.5vw, 3.125rem); // 50px: titlurile de secțiune
+  --text-hero: clamp(2.6rem, 6vw, 5rem);
+  --letter-spacing-body: 0.04em;  // 0.66px
+  --letter-spacing-heading: 0.05em;
+  --letter-spacing-button: 0.07em; // 1.1px
   --letter-spacing-caps: 0.12em;
 
   // Spațieri (desktop)
@@ -39,7 +46,7 @@
   --grid-gap-x: 40px;
   --header-padding: 20px 55px;
   --page-gutter: 55px;
-  --container-max: 1440px;
+  --container-max: 1760px;
 
   // Forme
   --radius: 0;                 // colțuri drepte peste tot

@@ -43,9 +43,8 @@
 }
 
 :host(.size-large) .marquee__item {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  letter-spacing: 0.04em;
+  font-size: 1.375rem; // 22px
+  letter-spacing: var(--letter-spacing-button);
 }
 
 .marquee__star {

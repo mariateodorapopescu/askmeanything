@@ -1,38 +1,34 @@
-.head {
-  margin-bottom: 2.5rem;
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap-x);
   text-align: center;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--grid-gap-y);
-}
-
-.card {
-  position: relative;
+.col__media {
   display: block;
-  color: var(--color-on-accent);
-  text-decoration: none;
-}
-
-.card__media {
   aspect-ratio: 4 / 5;
+  margin-bottom: 1.5rem;
 }
 
-.card__overlay {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 2rem;
-  background: linear-gradient(0deg, rgba(35, 34, 34, 0.55), transparent);
+// Titlul e în fontul decorativ, cu majuscule și culoarea accent.
+.col__title {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
 
-  p {
-    font-size: var(--text-sm);
-  }
+.col__text {
+  max-width: 36ch;
+  margin-inline: auto;
 }
 
 @media (max-width: 749px) {
-  .cards {
+  .cols {
     grid-template-columns: 1fr;
   }
 }

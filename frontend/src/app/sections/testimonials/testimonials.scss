@@ -16,24 +16,22 @@
   text-align: center;
 
   img {
-    width: 96px;
-    height: 96px;
-    margin: 0 auto 1.5rem;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.25rem;
     border-radius: 50%;
     object-fit: cover;
   }
 
   blockquote {
-    margin: 0 0 1.25rem;
-    font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    line-height: 1.4;
+    max-width: 32ch;
+    margin: 0 auto 1rem;
   }
 
   figcaption {
-    font-size: var(--text-xs);
-    letter-spacing: var(--letter-spacing-caps);
-    text-transform: uppercase;
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
   }
 }
 
@@ -42,4 +40,11 @@
     grid-template-columns: 1fr;
     gap: var(--grid-gap-y);
   }
+}
+
+.stars {
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
 }

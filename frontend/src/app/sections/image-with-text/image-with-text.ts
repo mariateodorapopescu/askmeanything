@@ -17,7 +17,7 @@ import { Reveal } from '../../shared/reveal/reveal';
         <h2>{{ heading() }}</h2>
         <p>{{ text() }}</p>
         @if (cta()) {
-          <a class="btn" [class.btn--outline]="tone() === 'accent'" [routerLink]="link()">{{ cta() }}</a>
+          <a class="btn" [class.btn--light]="tone() === 'accent'" [routerLink]="link()">{{ cta() }}</a>
         }
       </div>
     </section>

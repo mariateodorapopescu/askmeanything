@@ -50,9 +50,8 @@
   gap: 0.25rem 2rem;
 
   a {
-    font-size: var(--text-xs);
-    letter-spacing: var(--letter-spacing-caps);
-    text-transform: uppercase;
+    color: var(--color-text);
+    font-size: 0.95rem;
     text-decoration: none;
     text-underline-offset: 5px;
 
@@ -64,9 +63,11 @@
 }
 
 .header__logo {
+  color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.9rem, 3.5vw, 3.125rem);
   line-height: 1;
+  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -77,6 +78,7 @@
 }
 
 .header__icon {
+  color: var(--color-text);
   display: grid;
   place-items: center;
   width: 44px;
@@ -166,8 +168,16 @@
 
 // Sub 990px: meniul și rețelele sociale se ascund, apare butonul „hamburger”.
 @media (max-width: 989px) {
+  // Pe telefon: coloane laterale egale (88px = două icône), ca logo-ul să stea exact în centru.
   .header__bar {
-    padding-bottom: var(--header-padding);
+    grid-template-columns: 88px 1fr 88px;
+    gap: 0.5rem;
+    padding-bottom: 14px;
+  }
+
+  .header__logo {
+    justify-self: center;
+    font-size: clamp(1.2rem, 5.4vw, 1.9rem);
   }
 
   .header__nav,

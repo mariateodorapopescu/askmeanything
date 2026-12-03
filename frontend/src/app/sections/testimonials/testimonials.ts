@@ -14,14 +14,12 @@ export interface Testimonial {
   template: `
     <section class="section">
       <div class="container">
-        <header class="head" appReveal>
-          <span class="eyebrow">Cititorii spun</span>
-          <h2>{{ heading() }}</h2>
-        </header>
+        <h2 class="head" appReveal>{{ heading() }}</h2>
         <div class="grid">
           @for (t of items(); track t.name) {
             <figure class="quote" appReveal>
-              <img [src]="t.image" alt="" width="96" height="96" loading="lazy" />
+              <img [src]="t.image" alt="" width="120" height="120" loading="lazy" />
+              <p class="stars" aria-label="5 din 5 stele">★★★★★</p>
               <blockquote>„{{ t.quote }}”</blockquote>
               <figcaption>{{ t.name }}</figcaption>
             </figure>
@@ -34,5 +32,5 @@ export interface Testimonial {
 })
 export class Testimonials {
   readonly items = input.required<Testimonial[]>();
-  readonly heading = input('Câteva vorbe bune');
+  readonly heading = input('Cititorii spun');
 }

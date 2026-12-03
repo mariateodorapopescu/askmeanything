@@ -55,6 +55,19 @@ form {
   }
 }
 
+// Fiecare coloană e un card puțin mai închis decât fundalul paginii (ca în demo).
+.info__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px;
+  background: color-mix(in srgb, var(--color-bg) 94%, var(--color-text));
+
+  .arrow-link {
+    margin-top: auto;
+  }
+}
+
 @media (max-width: 749px) {
   .row,
   .info {

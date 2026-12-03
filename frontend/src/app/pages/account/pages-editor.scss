@@ -181,3 +181,30 @@ h1 {
     }
   }
 }
+
+// Câmpurile-poză: previzualizare mică + butonul „Schimbă poza” (care e de fapt un <label> pentru <input type=file>).
+.pe__image {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  img {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface, transparent);
+  }
+}
+
+.pe__field .pe__upload {
+  cursor: pointer;
+  font-weight: inherit;
+
+  &.is-busy {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}

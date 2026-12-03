@@ -21,7 +21,7 @@ import { Reveal } from '../../shared/reveal/reveal';
           }
         </div>
         @if (showAllLink()) {
-          <div class="foot"><a class="btn" routerLink="/blog">Toate articolele</a></div>
+          <div class="foot"><a class="btn" routerLink="/blog" data-field="all">{{ allLabel() }}</a></div>
         }
       </div>
     </section>
@@ -33,6 +33,7 @@ export class FeaturedPosts {
   readonly eyebrow = input('Din jurnal');
   readonly heading = input('Ultimele articole');
   readonly showAllLink = input(true);
+  readonly allLabel = input('Toate articolele');
   readonly cardVariant = input<'default' | 'feature'>('default');
   readonly align = input<'center' | 'left'>('center'); // alinierea titlului
 }

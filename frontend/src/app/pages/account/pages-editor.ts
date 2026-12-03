@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ContentService } from '../../core/content/content.service';
+import { PostsService } from '../../core/services/posts.service';
 import { CONTENT_PAGES, CONTENT_DEFAULTS } from '../../core/content/site-content';
 
 /**
@@ -46,7 +47,16 @@ import { CONTENT_PAGES, CONTENT_DEFAULTS } from '../../core/content/site-content
                     <button type="button" class="pe__reset" (click)="setValue(field.key, defaults[field.key])">Implicit</button>
                   }
                 </div>
-                @if (field.long) {
+                @if (field.image) {
+                  <div class="pe__image">
+                    <img [src]="value(field.key)" alt="" />
+                    <label class="btn btn--outline pe__upload" [class.is-busy]="uploading() === field.key">
+                      {{ uploading() === field.key ? 'Se încarcă…' : 'Schimbă poza' }}
+                      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden
+                             [disabled]="uploading() !== ''" (change)="upload(field.key, $event)" />
+                    </label>
+                  </div>
+                } @else if (field.long) {
                   <textarea [id]="field.key" rows="4" maxlength="5000" [value]="value(field.key)"
                             (input)="setValue(field.key, $any($event.target).value)"></textarea>
                 } @else {
@@ -71,6 +81,9 @@ import { CONTENT_PAGES, CONTENT_DEFAULTS } from '../../core/content/site-content
 export class PagesEditor {
   private readonly content = inject(ContentService);
   private readonly router = inject(Router);
+  private readonly posts = inject(PostsService);
+  /** Cheia pozei care se încarcă acum ('' = niciuna). */
+  protected readonly uploading = signal('');
 
   protected readonly pages = CONTENT_PAGES;
   protected readonly defaults = CONTENT_DEFAULTS;
@@ -122,6 +135,26 @@ export class PagesEditor {
       error: () => {
         this.saving.set(false);
         this.error.set('Nu am putut salva. Ești încă logată?');
+      },
+    });
+  }
+
+  /** Poza aleasă se încarcă pe server; adresa ei devine valoarea câmpului (se salvează cu „Salvează”). */
+  protected upload(key: string, event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.uploading.set(key);
+    this.error.set('');
+    this.posts.uploadImage(file).subscribe({
+      next: (src) => {
+        this.uploading.set('');
+        this.setValue(key, src);
+      },
+      error: (err: Error) => {
+        this.uploading.set('');
+        this.error.set(err.message || 'Nu am putut încărca poza.');
       },
     });
   }

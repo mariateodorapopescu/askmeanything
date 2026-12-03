@@ -3,13 +3,13 @@
      sau cea implicită, din core/content/site-content.ts. appEditSection le face editabile pe pagină. -->
 <app-hero [slides]="slides()" appEditSection="home.hero" />
 
-<app-marquee [items]="['Articole noi']" />
+<app-marquee [items]="marqueeItems()" />
 
 <app-featured-posts [posts]="latest()" [eyebrow]="c.t('home.latest.eyebrow')" [heading]="c.t('home.latest.heading')"
-                    cardVariant="feature" appEditSection="home.latest" />
+                    cardVariant="feature" [allLabel]="c.t('home.latest.all')" appEditSection="home.latest" />
 
 <app-image-with-text
-  image="/images/about.svg"
+  [image]="c.t('home.welcome.image')"
   tone="accent"
   [arch]="true"
   [eyebrow]="c.t('home.welcome.eyebrow')"
@@ -19,10 +19,10 @@
   link="/despre"
   appEditSection="home.welcome" />
 
-<app-collection-cards [categories]="categories().slice(0, 3)" />
+<app-collection-cards [categories]="cards()" [cta]="c.t('home.cards.cta')" appEditSection="home.cards" />
 
 <app-image-banner
-  image="/images/banner.svg"
+  [image]="c.t('home.banner.image')"
   [eyebrow]="c.t('home.banner.eyebrow')"
   [heading]="c.t('home.banner.heading')"
   [text]="c.t('home.banner.text')"
@@ -32,10 +32,10 @@
   [parallax]="true"
   appEditSection="home.banner" />
 
-<app-testimonials [items]="testimonials()" appEditSection="home.reviews" />
+<app-testimonials [items]="testimonials()" [heading]="c.t('home.reviews.heading')" appEditSection="home.reviews" />
 
 <app-video-banner
-  poster="/images/video-poster.svg"
+  [poster]="c.t('home.video.image')"
   [heading]="c.t('home.video.heading')"
   [text]="c.t('home.video.text')"
   [cta]="c.t('home.video.cta')"

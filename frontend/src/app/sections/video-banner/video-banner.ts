@@ -24,7 +24,7 @@ import { Icon } from '../../shared/icon/icon';
           <app-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />
         </button>
       } @else {
-        <img class="vb__media vb__media--loop" [class.is-paused]="!playing()" [src]="poster()" alt="" loading="lazy" />
+        <img class="vb__media vb__media--loop" [class.is-paused]="!playing()" [src]="poster()" alt="" loading="lazy" data-image="image" />
         <button type="button" class="vb__toggle" (click)="playing.set(!playing())"
                 [attr.aria-label]="playing() ? 'Oprește animația' : 'Pornește animația'">
           <app-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />

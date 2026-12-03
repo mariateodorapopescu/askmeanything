@@ -1,4 +1,5 @@
 import { Directive, ElementRef, OnDestroy, effect, inject, input } from '@angular/core';
+import { PostsService } from '../services/posts.service';
 import { ContentService } from './content.service';
 
 /**
@@ -8,6 +9,9 @@ import { ContentService } from './content.service';
  *
  * Dacă elementul însuși are data-field (ex. <h1 appEditSection="contact" data-field="title">),
  * se editează și el.
+ *
+ * Pozele marcate cu data-image="image" se pot schimba: click pe poză → alegi alt fișier →
+ * se încarcă pe server și apare imediat; se salvează odată cu textele („Salvează” din bara de jos).
  */
 @Directive({ selector: '[appEditSection]' })
 export class EditSection implements OnDestroy {
@@ -15,6 +19,7 @@ export class EditSection implements OnDestroy {
 
   private readonly host = inject(ElementRef<HTMLElement>).nativeElement as HTMLElement;
   private readonly content = inject(ContentService);
+  private readonly posts = inject(PostsService);
   private cleanups: (() => void)[] = [];
 
   constructor() {
@@ -23,7 +28,11 @@ export class EditSection implements OnDestroy {
       const prefix = this.appEditSection();
       this.off();
       // Așteptăm un pic, ca Angular să fi pus textele în pagină.
-      if (on) setTimeout(() => this.enable(prefix));
+      if (on)
+        setTimeout(() => {
+          this.enable(prefix);
+          this.enableImages(prefix);
+        });
     });
   }
 
@@ -60,6 +69,55 @@ export class EditSection implements OnDestroy {
         el.removeEventListener('input', onInput);
         el.removeEventListener('click', stop);
         el.removeEventListener('keydown', onKey);
+      });
+    }
+  }
+
+  /** Pozele: un click deschide alegerea fișierului, apoi poza nouă se încarcă și ia locul celei vechi. */
+  private enableImages(prefix: string): void {
+    // <img data-image> își schimbă src-ul; alt element cu data-image (ex. bannerul cu parallax) are poza ca fundal CSS.
+    const images = Array.from(this.host.querySelectorAll<HTMLElement>('[data-image]'));
+    for (const img of images) {
+      const key = `${prefix}.${img.dataset['image']}`;
+      img.classList.add('is-editable-image');
+      img.title = 'Click ca să pui altă poză';
+      const isImg = img instanceof HTMLImageElement;
+      const onClick = (e: Event) => {
+        // Pe un fundal, click-ul pe un text editabil rămâne pentru text.
+        if (!isImg && (e.target as HTMLElement).closest('.is-editable')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const picker = document.createElement('input');
+        picker.type = 'file';
+        picker.accept = 'image/jpeg,image/png,image/webp,image/gif';
+        picker.onchange = () => {
+          const file = picker.files?.[0];
+          if (!file) return;
+          img.classList.add('is-uploading');
+          this.posts.uploadImage(file).subscribe({
+            next: (src) => {
+              img.classList.remove('is-uploading');
+              if (img instanceof HTMLImageElement) {
+                img.removeAttribute('srcset');
+                img.src = src;
+              } else {
+                img.style.setProperty('--banner-image', `url(${src})`);
+              }
+              this.content.draft(key, src);
+            },
+            error: (err: Error) => {
+              img.classList.remove('is-uploading');
+              alert(err.message || 'Nu am putut încărca poza.');
+            },
+          });
+        };
+        picker.click();
+      };
+      img.addEventListener('click', onClick, isImg);
+      this.cleanups.push(() => {
+        img.classList.remove('is-editable-image', 'is-uploading');
+        img.removeAttribute('title');
+        img.removeEventListener('click', onClick, isImg);
       });
     }
   }

@@ -14,11 +14,11 @@ export interface Testimonial {
   template: `
     <section class="section">
       <div class="container">
-        <h2 class="head" appReveal>{{ heading() }}</h2>
+        <h2 class="head" appReveal data-field="heading">{{ heading() }}</h2>
         <div class="grid">
           @for (t of items(); track $index) {
             <figure class="quote" appReveal>
-              <img [src]="t.image" alt="" width="120" height="120" loading="lazy" />
+              <img [src]="t.image" alt="" width="120" height="120" loading="lazy" [attr.data-image]="'items.' + ($index + 1) + '.image'" />
               <p class="stars" aria-label="5 din 5 stele">★★★★★</p>
               <blockquote>„<span [attr.data-field]="'items.' + ($index + 1) + '.quote'">{{ t.quote }}</span>”</blockquote>
               <figcaption [attr.data-field]="'items.' + ($index + 1) + '.name'">{{ t.name }}</figcaption>

@@ -11,9 +11,9 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink, Reveal],
   template: `
     <section class="banner" [class.banner--small]="size() === 'small'" [class.banner--parallax]="parallax()"
-             [style.--banner-image]="'url(' + image() + ')'">
+             [style.--banner-image]="'url(' + image() + ')'" [attr.data-image]="parallax() ? 'image' : null">
       @if (!parallax()) {
-        <img class="banner__image" [src]="image()" alt="" loading="lazy" />
+        <img class="banner__image" [src]="image()" alt="" loading="lazy" data-image="image" />
       }
       <div class="banner__content" appReveal>
         @if (eyebrow()) { <span class="eyebrow" data-field="eyebrow">{{ eyebrow() }}</span> }

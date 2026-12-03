@@ -291,3 +291,22 @@
     outline: 2px solid var(--color-accent);
   }
 }
+
+// Pozele care se pot schimba: chenar punctat și cursor de „click”; cât se încarcă, se estompează.
+.is-editable-image {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -6px;
+  cursor: pointer;
+  pointer-events: auto !important;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+
+  &:hover {
+    filter: brightness(0.85);
+    outline-style: solid;
+  }
+
+  &.is-uploading {
+    opacity: 0.4;
+    cursor: progress;
+  }
+}

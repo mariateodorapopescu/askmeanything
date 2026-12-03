@@ -22,7 +22,7 @@ import { CONTENT_PAGES } from '../../core/content/site-content';
           <a class="eb__link" routerLink="/cont/pagini">Toate textele</a>
         } @else {
           <span class="eb__hint">
-            {{ content.draftCount() === 1 ? '1 text schimbat' : content.draftCount() ? content.draftCount() + ' texte schimbate' : 'Dă click pe un text cu chenar punctat' }}
+            {{ content.draftCount() === 1 ? '1 schimbare' : content.draftCount() ? content.draftCount() + ' schimbări' : 'Dă click pe un text sau pe o poză cu chenar punctat' }}
           </span>
           @if (error()) { <span class="eb__error" role="alert">{{ error() }}</span> }
           <button type="button" class="eb__btn eb__btn--main" (click)="save()" [disabled]="!content.draftCount() || saving()">

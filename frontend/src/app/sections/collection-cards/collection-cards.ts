@@ -15,15 +15,15 @@ import { Reveal } from '../../shared/reveal/reveal';
     <section class="section">
       <div class="container">
         <div class="cols">
-          @for (cat of categories(); track cat.slug) {
+          @for (cat of categories(); track $index) {
             <div class="col" appReveal>
               <a class="col__media zoom-frame" routerLink="/blog" [queryParams]="{ categorie: cat.slug }" tabindex="-1" aria-hidden="true">
-                <img [src]="cat.image" alt="" loading="lazy" width="800" height="1000" />
+                <img [src]="cat.image" alt="" loading="lazy" width="800" height="1000" [attr.data-image]="'items.' + ($index + 1) + '.image'" />
               </a>
-              <h3 class="col__title">{{ cat.name }}</h3>
-              <p class="col__text">{{ cat.description }}</p>
+              <h3 class="col__title" [attr.data-field]="'items.' + ($index + 1) + '.title'">{{ cat.name }}</h3>
+              <p class="col__text" [attr.data-field]="'items.' + ($index + 1) + '.text'">{{ cat.description }}</p>
               <a class="arrow-link" routerLink="/blog" [queryParams]="{ categorie: cat.slug }">
-                Vezi articolele <app-icon name="arrow-long" [size]="18" />
+                <span data-field="cta">{{ cta() }}</span> <app-icon name="arrow-long" [size]="18" />
               </a>
             </div>
           }
@@ -35,4 +35,5 @@ import { Reveal } from '../../shared/reveal/reveal';
 })
 export class CollectionCards {
   readonly categories = input.required<readonly Category[]>();
+  readonly cta = input('Vezi articolele');
 }

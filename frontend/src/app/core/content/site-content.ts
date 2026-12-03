@@ -1,3 +1,4 @@
+import { CATEGORIES } from '../categories';
 /**
  * Toate textele editabile ale paginilor, cu valorile implicite.
  *
@@ -14,6 +15,7 @@ export interface ContentField {
   label: string;
   value: string;
   long?: boolean; // paragraf (căsuță mare în editor)
+  image?: boolean; // adresa unei poze (în editor: previzualizare + „Schimbă poza”)
 }
 
 export interface ContentPage {
@@ -24,6 +26,9 @@ export interface ContentPage {
 }
 
 const f = (key: string, label: string, value: string, long = false): ContentField => ({ key, label, value, long });
+/** O poză editabilă: valoarea e adresa ei (ex. /images/about.svg sau /uploads/.../poza.webp). */
+const img = (key: string, label: string, value: string): ContentField => ({ key, label, value, image: true });
+const homeCards = CATEGORIES.filter((c) => ['qa', 'blog', 'school'].includes(c.slug));
 
 export const CONTENT_PAGES: ContentPage[] = [
   {
@@ -32,25 +37,45 @@ export const CONTENT_PAGES: ContentPage[] = [
     path: '/',
     fields: [
       f('home.hero.title', 'Titlul mare (hero)', 'Ask me anything'),
+      img('home.hero.image', 'Hero: poza din mijloc (arcada)', '/images/post-2.svg'),
+      img('home.hero.side1', 'Hero: poza din stânga', '/images/post-5.svg'),
+      f('home.hero.link1', 'Hero: linkul din stânga', 'Citește acum'),
+      img('home.hero.side2', 'Hero: poza din dreapta', '/images/post-7.svg'),
+      f('home.hero.link2', 'Hero: linkul din dreapta', 'Citește acum'),
+      f('home.marquee.items', 'Banda care curge (câte un text pe rând)', 'Articole noi', true),
       f('home.latest.eyebrow', 'Articole noi: textul mic', 'Ask me anything'),
       f('home.latest.heading', 'Articole noi: titlul', 'Articole noi'),
+      f('home.latest.all', 'Articole noi: butonul de jos', 'Toate articolele'),
       f('home.welcome.eyebrow', 'Bun venit: textul mic', 'Bun venit'),
       f('home.welcome.heading', 'Bun venit: titlul', 'The quick fox jumped out of the box'),
       f('home.welcome.text', 'Bun venit: textul', 'Studentă la master la Poli, curioasă de psihologie, baze de date, inteligență artificială și web. Aici răspund la întrebările voastre și las note din laboratoarele pe care le predau.', true),
       f('home.welcome.cta', 'Bun venit: butonul', 'Mai mult'),
+      img('home.welcome.image', 'Bun venit: poza', '/images/about.svg'),
+      ...homeCards.flatMap((c, i) => [
+        f(`home.cards.items.${i + 1}.title`, `Cardul ${i + 1}: titlul`, c.name),
+        f(`home.cards.items.${i + 1}.text`, `Cardul ${i + 1}: textul`, c.description, true),
+        img(`home.cards.items.${i + 1}.image`, `Cardul ${i + 1}: poza`, c.image),
+      ]),
+      f('home.cards.cta', 'Carduri: textul linkului', 'Vezi articolele'),
       f('home.banner.eyebrow', 'Banner Facultate: textul mic', 'Facultate'),
       f('home.banner.heading', 'Banner Facultate: titlul', 'Rezumate de laborator'),
       f('home.banner.text', 'Banner Facultate: textul', 'Notițele din laboratoarele pe care le predau, pe materii, ca să le ai la îndemână înainte de colocviu.', true),
       f('home.banner.cta', 'Banner Facultate: butonul', 'Vezi laboratoarele'),
+      img('home.banner.image', 'Banner Facultate: poza de fundal', '/images/banner.svg'),
+      f('home.reviews.heading', 'Păreri: titlul', 'Cititorii spun'),
       f('home.reviews.items.1.quote', 'Părerea 1', 'Rezumatele de laborator de la USO m-au ajutat să înțeleg mult mai bine materia.', true),
       f('home.reviews.items.1.name', 'Părerea 1: cine', 'Cititoare 1'),
+      img('home.reviews.items.1.image', 'Părerea 1: poza', '/images/reader-1.svg'),
       f('home.reviews.items.2.quote', 'Părerea 2', 'Răspunsurile sunt sincere și explicate pe înțelesul tuturor.', true),
       f('home.reviews.items.2.name', 'Părerea 2: cine', 'Cititoare 2'),
+      img('home.reviews.items.2.image', 'Părerea 2: poza', '/images/reader-2.svg'),
       f('home.reviews.items.3.quote', 'Părerea 3', 'Îmi place mult designul și felul în care e organizat blogul.', true),
       f('home.reviews.items.3.name', 'Părerea 3: cine', 'Cititor 3'),
+      img('home.reviews.items.3.image', 'Părerea 3: poza', '/images/reader-3.svg'),
       f('home.video.heading', 'Video: titlul', 'Uite ce mai fac în timpul liber!'),
       f('home.video.text', 'Video: textul', 'Proiecte, design și cod: o parte din ele sunt în portofoliu.', true),
       f('home.video.cta', 'Video: butonul', 'Vezi galeria'),
+      img('home.video.image', 'Video: poza', '/images/video-poster.svg'),
     ],
   },
   {

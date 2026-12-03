@@ -11,33 +11,39 @@ const LOREM = [
   'Încheie cu ceva ce cititorul poate face chiar azi: o idee de încercat, o listă de verificat sau un link către un articol înrudit.',
 ];
 
+// Primele trei apar ca „colecții” pe prima pagină; toate apar în filtre și în editor.
 export const CATEGORIES: Category[] = [
-  { slug: 'casa', name: 'Casă', description: 'Idei pentru camere calde și luminoase.', image: '/images/category-1.svg' },
-  { slug: 'stil', name: 'Stil', description: 'Haine, culori și combinații simple.', image: '/images/category-2.svg' },
-  { slug: 'handmade', name: 'Handmade', description: 'Proiecte mici, făcute cu mâna.', image: '/images/category-3.svg' },
+  { slug: 'qa', name: 'Q & A', description: 'Întrebările voastre și răspunsurile mele, fără filtru.', image: '/images/category-1.svg' },
+  { slug: 'storytime', name: 'Story time', description: 'Întâmplări din facultate, de la muncă și din viața de zi cu zi.', image: '/images/category-2.svg' },
+  { slug: 'school', name: 'School', description: 'Rezumate ale laboratoarelor pe care le predau.', image: '/images/category-3.svg' },
+  { slug: 'blog', name: 'Blog', description: 'Gânduri, păreri și lucruri care m-au impresionat.', image: '/images/category-1.svg' },
+  { slug: 'quotes', name: 'Quotes', description: 'Citate care mi-au rămas în minte.', image: '/images/category-2.svg' },
+  { slug: 'tutoriale', name: 'Tutoriale', description: 'Pași clari pentru lucruri tehnice și nu numai.', image: '/images/category-3.svg' },
 ];
 
 // Cuvinte cheie inventate, câte trei pentru fiecare articol (în aceeași ordine ca TITLES).
+// La School, primul cuvânt cheie e materia: după el filtrează meniul (School → Baze de date).
 const KEYWORDS: string[][] = [
-  ['living', 'decor', 'textile'],
-  ['culori', 'toamnă', 'stil'],
-  ['plante', 'interior', 'lumină'],
-  ['sfoară', 'coș', 'diy'],
-  ['garderobă', 'capsulă', 'haine'],
-  ['lumină', 'camere mici', 'decor'],
-  ['lumânări', 'ceară de soia', 'diy'],
-  ['texturi', 'decor', 'stil'],
+  ['întrebări', 'ask me anything', 'despre mine'],
+  ['baze de date', 'sql', 'laborator'],
+  ['facultate', 'predare', 'poli'],
+  ['react', 'vite', 'web'],
+  ['programare web', 'html', 'laborator'],
+  ['motivație', 'sesiune', 'citate'],
+  ['inteligență artificială', 'machine learning', 'laborator'],
+  ['blog', 'început', 'scris'],
 ];
 
+// TEMPORAR: titluri de test, ca să vezi fiecare categorie cu ceva în ea.
 const TITLES: [string, string, string][] = [
-  ['zece-idei-pentru-un-living-cald', 'Zece idei pentru un living cald', 'casa'],
-  ['paleta-de-culori-a-toamnei', 'Paleta de culori a toamnei', 'stil'],
-  ['cum-alegi-plantele-de-interior', 'Cum alegi plantele de interior', 'casa'],
-  ['un-cos-din-sfoara-in-o-dupa-amiaza', 'Un coș din sfoară, într-o după-amiază', 'handmade'],
-  ['garderoba-capsula-in-cinci-pasi', 'Garderoba capsulă în cinci pași', 'stil'],
-  ['lumina-naturala-in-camere-mici', 'Lumina naturală în camere mici', 'casa'],
-  ['lumanari-din-ceara-de-soia', 'Lumânări din ceară de soia', 'handmade'],
-  ['texturi-care-se-potrivesc', 'Texturi care se potrivesc', 'stil'],
+  ['primele-voastre-intrebari', 'Primele voastre întrebări, primele mele răspunsuri', 'qa'],
+  ['laborator-interogari-sql-de-baza', 'Laborator: interogări SQL de bază', 'school'],
+  ['cum-am-ajuns-sa-predau-laboratoare', 'Cum am ajuns să predau laboratoare', 'storytime'],
+  ['primul-tau-site-cu-react-si-vite', 'Primul tău site cu React și Vite', 'tutoriale'],
+  ['laborator-formulare-html-si-validare', 'Laborator: formulare HTML și validare', 'school'],
+  ['citate-pentru-sesiune', 'Citatele care m-au ținut motivată în sesiune', 'quotes'],
+  ['laborator-introducere-in-machine-learning', 'Laborator: introducere în machine learning', 'school'],
+  ['de-ce-am-inceput-un-blog', 'De ce am început un blog', 'blog'],
 ];
 
 export const POSTS: Post[] = TITLES.map(([slug, title, category], i) => ({
@@ -51,7 +57,7 @@ export const POSTS: Post[] = TITLES.map(([slug, title, category], i) => ({
   // O dată diferită pentru fiecare articol, cel mai nou primul.
   publishedAt: new Date(Date.UTC(2026, 10, 28 - i * 6)).toISOString().slice(0, 10),
   readingMinutes: 4 + (i % 4),
-  author: 'Autoarea',
+  author: 'PMT',
   featured: i === 0,
   keywords: KEYWORDS[i],
   status: 'published' as const,

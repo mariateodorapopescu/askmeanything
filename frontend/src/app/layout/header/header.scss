@@ -259,6 +259,49 @@
   }
 }
 
+// ── Dropdown în dropdown (School → laboratoare) ──
+.nav__nested {
+  position: relative;
+}
+
+// Butonul arată ca linkurile din listă, cu o săgeată mică spre dreapta.
+.nav__nested-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 8.8px 22px;
+  border: 0;
+  background: none;
+  color: var(--color-text-soft);
+  font: inherit;
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+}
+
+// Lista a doua stă lipită în dreapta primei liste; apare la hover, la focus sau la click.
+.nav__submenu--nested {
+  top: -12px;
+  left: 100%;
+  display: none;
+}
+
+.nav__nested:hover > .nav__submenu--nested,
+.nav__nested:focus-within > .nav__submenu--nested,
+.nav__nested.is-open > .nav__submenu--nested {
+  display: block;
+}
+
 @keyframes submenu-open {
   from {
     opacity: 0;
@@ -277,6 +320,11 @@
   margin: 0;
   padding: 0 0 0 1rem;
   list-style: none;
+
+  // Al doilea nivel (laboratoarele din School), puțin mai mic.
+  ul a {
+    font-size: var(--text-base);
+  }
 
   a {
     font-size: var(--text-lg);

@@ -19,7 +19,7 @@ import { RouterLink } from '@angular/router';
         @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
         @if (size() === 'small') { <h1>{{ heading() }}</h1> } @else { <h2>{{ heading() }}</h2> }
         @if (text()) { <p>{{ text() }}</p> }
-        @if (cta()) { <a class="btn btn--outline" [routerLink]="link()">{{ cta() }}</a> }
+        @if (cta()) { <a class="btn btn--outline" [routerLink]="link()" [queryParams]="query()">{{ cta() }}</a> }
       </div>
     </section>
   `,
@@ -32,6 +32,8 @@ export class ImageBanner {
   readonly text = input('');
   readonly cta = input('');
   readonly link = input('/');
+  /** Parametri opționali în adresă, ex. { categorie: 'school' }. */
+  readonly query = input<Record<string, string> | null>(null);
   readonly size = input<'large' | 'small'>('large');
   // Efect parallax: imaginea stă pe loc în timp ce pagina se derulează.
   readonly parallax = input(false);

@@ -1,4 +1,4 @@
-# Jurnal Boho
+# Ask Me Anything
 
 Un blog cu aspect inspirat de tema Shopify „Cindy”, refăcut de la zero cu cod propriu.
 Planul complet: [Blog în stil Cindy: stack și structura proiectului](https://claude.ai/artifact/5HHsZzcCgNFxAYDdJfDtm1).

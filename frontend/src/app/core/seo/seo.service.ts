@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../site.config';
 
 export interface PageSeo {
-  title: string;           // fără „· Jurnal Boho”, îl adăugăm noi
+  title: string;           // fără „· Ask Me Anything”, îl adăugăm noi
   description?: string;    // 140–160 de caractere e ideal pentru Google
   path?: string;           // ex. „/blog/coronita-de-toamna”; folosit pentru canonical
   image?: string;          // imaginea de la distribuire (Facebook, WhatsApp...)

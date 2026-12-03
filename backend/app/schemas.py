@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
-Category = Literal["casa", "stil", "handmade"]
+Category = Literal["qa", "blog", "quotes", "storytime", "tutoriale", "school"]
 
 
 class Strict(BaseModel):
@@ -56,7 +56,7 @@ class LoginIn(Strict):
 
 
 class ListQuery(Strict):
-    """Parametrii listei de articole (?pagina=2&pe_pagina=6&categorie=casa&cauta=...)."""
+    """Parametrii listei de articole (?pagina=2&pe_pagina=6&categorie=school&cauta=...)."""
 
     pagina: int = Field(default=1, ge=1, le=10_000)
     pe_pagina: int = Field(default=6, ge=1, le=24)  # nu lăsăm pe nimeni să ceară 1.000.000 deodată

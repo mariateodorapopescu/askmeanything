@@ -20,14 +20,14 @@ CONTENT = (
     "Încheie cu ceva ce cititorul poate face chiar azi."
 )
 POSTS = [
-    ("zece-idei-pentru-un-living-cald", "Zece idei pentru un living cald", "casa", ["living", "decor", "textile"]),
-    ("paleta-de-culori-a-toamnei", "Paleta de culori a toamnei", "stil", ["culori", "toamnă", "stil"]),
-    ("cum-alegi-plantele-de-interior", "Cum alegi plantele de interior", "casa", ["plante", "interior", "lumină"]),
-    ("un-cos-din-sfoara-in-o-dupa-amiaza", "Un coș din sfoară, într-o după-amiază", "handmade", ["sfoară", "coș", "diy"]),
-    ("garderoba-capsula-in-cinci-pasi", "Garderoba capsulă în cinci pași", "stil", ["garderobă", "capsulă", "haine"]),
-    ("lumina-naturala-in-camere-mici", "Lumina naturală în camere mici", "casa", ["lumină", "camere mici", "decor"]),
-    ("lumanari-din-ceara-de-soia", "Lumânări din ceară de soia", "handmade", ["lumânări", "ceară de soia", "diy"]),
-    ("texturi-care-se-potrivesc", "Texturi care se potrivesc", "stil", ["texturi", "decor", "stil"]),
+    ("primele-voastre-intrebari", "Primele voastre întrebări, primele mele răspunsuri", "qa", ["întrebări", "ask me anything", "despre mine"]),
+    ("laborator-interogari-sql-de-baza", "Laborator: interogări SQL de bază", "school", ["baze de date", "sql", "laborator"]),
+    ("cum-am-ajuns-sa-predau-laboratoare", "Cum am ajuns să predau laboratoare", "storytime", ["facultate", "predare", "poli"]),
+    ("primul-tau-site-cu-react-si-vite", "Primul tău site cu React și Vite", "tutoriale", ["react", "vite", "web"]),
+    ("laborator-formulare-html-si-validare", "Laborator: formulare HTML și validare", "school", ["programare web", "html", "laborator"]),
+    ("citate-pentru-sesiune", "Citatele care m-au ținut motivată în sesiune", "quotes", ["motivație", "sesiune", "citate"]),
+    ("laborator-introducere-in-machine-learning", "Laborator: introducere în machine learning", "school", ["inteligență artificială", "machine learning", "laborator"]),
+    ("de-ce-am-inceput-un-blog", "De ce am început un blog", "blog", ["blog", "început", "scris"]),
 ]
 
 
@@ -42,7 +42,7 @@ def main() -> None:
                 "slug": slug, "title": title, "category": category, "keywords": keywords,
                 "excerpt": "Un rezumat scurt, de una-două fraze, care îl convinge pe cititor să deschidă articolul.",
                 "content": CONTENT, "image": f"/images/post-{i + 1}.svg", "image_alt": title,
-                "status": "published", "featured": i == 0, "author": "Autoarea", "reading_minutes": 4 + i % 4,
+                "status": "published", "featured": i == 0, "author": "PMT", "reading_minutes": 4 + i % 4,
                 "published_at": now - timedelta(days=6 * i), "updated_at": now,
             }, "$setOnInsert": {"views": 0, "clicks": 0}},
             upsert=True,

@@ -6,7 +6,8 @@ import { Component, input } from '@angular/core';
  */
 export type IconName =
   | 'search' | 'menu' | 'close' | 'arrow-left' | 'arrow-right' | 'arrow-long'
-  | 'instagram' | 'pinterest' | 'facebook' | 'share' | 'play' | 'pause' | 'caret' | 'check-box' | 'user';
+  | 'instagram' | 'pinterest' | 'facebook' | 'share' | 'play' | 'pause' | 'caret' | 'check-box' | 'user'
+  | 'github' | 'globe' | 'document';
 
 @Component({
   selector: 'app-icon',
@@ -29,6 +30,9 @@ export type IconName =
         @case ('check-box') { <rect x="3" y="3" width="18" height="18" /><path d="M7.5 12.5l3 3 6-7" /> }
         @case ('user') { <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /> }
         @case ('caret') { <path d="M7 10l5 5 5-5" /> }
+        @case ('github') { <path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.8 5.6 3.1 5.6 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /> }
+        @case ('globe') { <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /> }
+        @case ('document') { <path d="M14 3H6v18h12V7z" /><path d="M14 3v4h4M9 12h6M9 16h6" /> }
         @case ('pause') { <path d="M8 5v14M16 5v14" stroke-width="2.5" /> }
       }
     </svg>

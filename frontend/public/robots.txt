@@ -24,4 +24,4 @@ Disallow: /cont
 Disallow: /autentificare
 
 # SCHIMBĂ adresa când ai domeniul.
-Sitemap: https://jurnalboho.ro/sitemap.xml
+Sitemap: https://askmeanythinganon.netlify.app/sitemap.xml

@@ -1,8 +1,14 @@
-/** Un link din meniu. category = filtrul ?categorie= din lista de articole. */
+/**
+ * Un link din meniu. category = filtrul ?categorie= din lista de articole,
+ * search = textul pus în ?cauta= (folosit la laboratoarele din School).
+ * children = un al doilea nivel de dropdown (ex. School → laboratoare).
+ */
 export interface NavLink {
   label: string;
   path: string;
   category?: string;
+  search?: string;
+  children?: NavLink[];
 }
 
 /** Un element din meniu: fie un link, fie un dropdown cu linkuri (children). */
@@ -13,46 +19,74 @@ export interface NavItem {
   children?: NavLink[];
 }
 
+/** Parametrii din adresă pentru un link de meniu (?categorie=...&cauta=...). */
+export function navQuery(link: { category?: string; search?: string }): Record<string, string> | null {
+  if (!link.category && !link.search) return null;
+  return { ...(link.category && { categorie: link.category }), ...(link.search && { cauta: link.search }) };
+}
+
 /**
  * Textele generale ale site-ului (nume, meniu, linkuri), într-un singur loc.
  * Le schimbi aici și apar peste tot.
  */
 export const SITE = {
-  name: 'Jurnal Boho',
-  tagline: 'Casă, stil și lucruri făcute cu grijă',
+  name: 'Ask Me Anything',
+  tagline: 'Întrebări, povești, tutoriale și note de laborator',
   // Adresa finală a site-ului. SCHIMB-O când ai domeniul: o folosesc Google și rețelele sociale.
-  url: 'https://jurnalboho.ro',
-  description: 'Un jurnal despre casă, stil și lucruri făcute cu grijă: idei de decor, proiecte handmade și sfaturi simple.',
-  author: 'Autoarea', // numele tău, cum vrei să apară la articole
+  url: 'https://askmeanythinganon.netlify.app',
+  description:
+    'Ask Me Anything: blogul unei studente la master la Poli. Întrebări și răspunsuri, story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predau.',
+  author: 'PMT', // numele tău, cum vrei să apară la articole
   defaultImage: '/images/hero-1.svg', // imaginea arătată când distribui un link (ideal 1200×630, JPG/PNG)
-  announcements: ['Articol nou în fiecare joi', 'Abonează-te la newsletter', 'Idei de cadouri făcute de mână'],
-  // „Categorii” e un dropdown, ca „Shop” din temă.
+  announcements: ['Ask me anything', 'Articole noi în fiecare săptămână', 'Rezumate de laborator în School', 'Abonează-te la newsletter'],
+  // Textul din footer, la „Cine sunt eu?” (preluat de pe prima versiune a blogului).
+  about:
+    'Sunt o tânără creativă și ambițioasă, studentă la master la Poli, cu abilități interpersonale puternice. În timpul liber, îmi place să învăț despre psihologie, relațiile interumane, dar și despre baze de date, inteligență artificială și machine learning, dezvoltare software și web.',
+  // „Articole” e un dropdown, iar „School” e un dropdown în dropdown, cu laboratoarele.
   nav: [
     { label: 'Acasă', path: '/' },
-    { label: 'Blog', path: '/blog' },
     {
-      label: 'Categorii',
+      label: 'Articole',
       children: [
-        { label: 'Casă', path: '/blog', category: 'casa' },
-        { label: 'Stil', path: '/blog', category: 'stil' },
-        { label: 'Handmade', path: '/blog', category: 'handmade' },
+        { label: 'Noutăți', path: '/blog' },
+        { label: 'Q & A', path: '/blog', category: 'qa' },
+        { label: 'Blog', path: '/blog', category: 'blog' },
+        { label: 'Quotes', path: '/blog', category: 'quotes' },
+        { label: 'Story time', path: '/blog', category: 'storytime' },
+        { label: 'Tutoriale', path: '/blog', category: 'tutoriale' },
+        {
+          label: 'School',
+          path: '/blog',
+          category: 'school',
+          // TEMPORAR: pune aici materiile/laboratoarele tale. search = cuvântul cheie pus pe articolele lor.
+          children: [
+            { label: 'Baze de date', path: '/blog', category: 'school', search: 'baze de date' },
+            { label: 'Programare web', path: '/blog', category: 'school', search: 'programare web' },
+            { label: 'Inteligență artificială', path: '/blog', category: 'school', search: 'inteligență artificială' },
+            { label: 'Toate laboratoarele', path: '/blog', category: 'school' },
+          ],
+        },
         { label: 'Toate articolele', path: '/blog' },
       ],
     },
-    { label: 'Colaborări', path: '/colaborari' },
     { label: 'Despre', path: '/despre' },
     { label: 'Galerie', path: '/galerie' },
-    { label: 'Întrebări', path: '/intrebari' },
+    { label: 'FAQ', path: '/intrebari' },
     { label: 'Contact', path: '/contact' },
   ] as NavItem[],
+  // Linkurile din footer (ca pe prima versiune: Acasă, Storytime, Postări, FAQ, Contact).
+  footerLinks: [
+    { label: 'Acasă', path: '/' },
+    { label: 'Story time', path: '/blog', category: 'storytime' },
+    { label: 'Postări', path: '/blog' },
+    { label: 'School', path: '/blog', category: 'school' },
+    { label: 'Colaborări', path: '/colaborari' },
+    { label: 'FAQ', path: '/intrebari' },
+    { label: 'Contact', path: '/contact' },
+  ] as NavLink[],
   social: [
-    { label: 'Instagram', icon: 'instagram' as const, url: 'https://instagram.com/' },
-    { label: 'Pinterest', icon: 'pinterest' as const, url: 'https://pinterest.com/' },
-    { label: 'Facebook', icon: 'facebook' as const, url: 'https://facebook.com/' },
+    { label: 'Portofoliu', icon: 'globe' as const, url: 'https://heyitsmemariap.netlify.app/' },
+    { label: 'CV', icon: 'document' as const, url: 'https://resumepmt.netlify.app/' },
+    { label: 'GitHub', icon: 'github' as const, url: 'https://github.com/mariateodorapopescu' },
   ],
 };
-
-/** Toate linkurile din meniu, fără dropdown-uri (pentru footer). */
-export const NAV_LINKS: NavLink[] = SITE.nav.flatMap((item) =>
-  item.children ?? (item.path ? [{ label: item.label, path: item.path, category: item.category }] : []),
-);

@@ -6,7 +6,7 @@ import { Home } from './pages/home/home';
  * Harta site-ului: ce componentă se afișează pentru fiecare adresă.
  * loadComponent încarcă pagina abia când e vizitată (fișier JS mai mic la început).
  *
- * SEO: `title` ajunge în tab și în Google (adăugăm singuri „· Jurnal Boho”),
+ * SEO: `title` ajunge în tab și în Google (adăugăm singuri „· Ask Me Anything”),
  * iar `data.description` e textul de sub titlu în rezultatele căutării (140–160 de caractere).
  * `data.noindex: true` = Google să nu arate pagina (paginile private).
  */
@@ -14,14 +14,14 @@ export const routes: Routes = [
   {
     path: '',
     component: Home,
-    title: 'Jurnal Boho',
-    data: { description: 'Un jurnal despre casă, stil și lucruri făcute cu grijă: idei de decor pentru casă, proiecte handmade simple și sfaturi de stil.' },
+    title: 'Ask Me Anything',
+    data: { description: 'Blogul unei studente la master la Poli: întrebări și răspunsuri, story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predau.' },
   },
   {
     path: 'blog',
     loadComponent: () => import('./pages/blog-list/blog-list').then((m) => m.BlogList),
     title: 'Blog',
-    data: { description: 'Toate articolele din Jurnal Boho: idei de amenajare, proiecte handmade pas cu pas și sfaturi de stil, filtrate pe categorii.' },
+    data: { description: 'Toate articolele din Ask Me Anything: Q & A, story time, quotes, tutoriale și laboratoare School, filtrate pe categorii.' },
   },
   {
     path: 'blog/:slug',
@@ -32,31 +32,31 @@ export const routes: Routes = [
     path: 'despre',
     loadComponent: () => import('./pages/about/about').then((m) => m.About),
     title: 'Despre',
-    data: { description: 'Cine scrie Jurnal Boho, de ce a început blogul și ce găsești aici: casă, stil și lucruri făcute încet, cu grijă.' },
+    data: { description: 'Cine scrie Ask Me Anything: studentă la master la Poli, pasionată de psihologie, baze de date, AI și dezvoltare web.' },
   },
   {
     path: 'colaborari',
     loadComponent: () => import('./pages/collaborations/collaborations').then((m) => m.Collaborations),
     title: 'Colaborări',
-    data: { description: 'Ateliere, consultanță și colaborări cu branduri: cum poți lucra cu Jurnal Boho și cum decurge o colaborare, pas cu pas.' },
+    data: { description: 'Ateliere, consultanță și colaborări cu branduri: cum poți lucra cu Ask Me Anything și cum decurge o colaborare, pas cu pas.' },
   },
   {
     path: 'galerie',
     loadComponent: () => import('./pages/gallery/gallery-page').then((m) => m.GalleryPage),
     title: 'Galerie',
-    data: { description: 'Galerie foto Jurnal Boho: proiecte handmade, colțuri din casă și idei de decor surprinse în imagini.' },
+    data: { description: 'Galeria Ask Me Anything: proiecte, design și lucruri pe care le fac în timpul liber.' },
   },
   {
     path: 'intrebari',
     loadComponent: () => import('./pages/faq/faq-page').then((m) => m.FaqPage),
     title: 'Întrebări frecvente',
-    data: { description: 'Răspunsuri la întrebările frecvente despre blog, newsletter și colaborări cu Jurnal Boho.' },
+    data: { description: 'Răspunsuri la întrebările frecvente despre blog, newsletter și colaborări cu Ask Me Anything.' },
   },
   {
     path: 'contact',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
     title: 'Contact',
-    data: { description: 'Scrie-i autoarei Jurnal Boho: întrebări, idei de articole sau propuneri de colaborare. Răspuns în câteva zile.' },
+    data: { description: 'Scrie-mi pe Ask Me Anything: întrebări, idei de articole sau propuneri de colaborare. Răspuns în câteva zile.' },
   },
 
   // ── Paginile private: nu apar în meniu și nici în Google ──

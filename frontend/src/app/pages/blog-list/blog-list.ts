@@ -97,7 +97,7 @@ export class BlogList {
   protected readonly heading = computed(() => {
     if (this.cauta()) return `Rezultate pentru „${this.cauta()}”`;
     const cats = this.selectedCategories();
-    if (cats.length === 1) return this.categories().find((c) => c.slug === cats[0])?.name ?? 'Din jurnal';
+    if (cats.length === 1) return this.categories().find((c) => c.slug === cats[0])?.name ?? 'Din blog';
     return 'Din jurnal';
   });
 

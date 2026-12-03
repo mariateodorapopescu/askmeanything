@@ -3,36 +3,37 @@
 
 <app-marquee [items]="['Articole noi']" />
 
-<app-featured-posts [posts]="latest()" eyebrow="Din jurnal" heading="Articole noi" cardVariant="feature" />
+<app-featured-posts [posts]="latest()" eyebrow="Ask me anything" heading="Articole noi" cardVariant="feature" />
 
 <app-image-with-text
   image="/images/about.svg"
   tone="accent"
   [arch]="true"
   eyebrow="Bun venit"
-  heading="Un jurnal despre lucrurile făcute încet"
-  text="Aici vor sta câteva rânduri despre tine și despre de ce scrii acest blog. Textul este temporar și îl schimbi oricând."
-  cta="Citește povestea"
+  heading="The quick fox jumped out of the box"
+  text="Studentă la master la Poli, curioasă de psihologie, baze de date, inteligență artificială și web. Aici răspund la întrebările voastre și las note din laboratoarele pe care le predau."
+  cta="Mai mult"
   link="/despre" />
 
-<app-collection-cards [categories]="categories()" />
+<app-collection-cards [categories]="categories().slice(0, 3)" />
 
 <app-image-banner
   image="/images/banner.svg"
-  eyebrow="Serie nouă"
-  heading="O lună de proiecte handmade"
-  text="Câte un proiect mic în fiecare săptămână."
-  cta="Vezi seria"
+  eyebrow="School"
+  heading="Rezumate de laborator"
+  text="Notițele din laboratoarele pe care le predau, pe materii, ca să le ai la îndemână înainte de colocviu."
+  cta="Vezi laboratoarele"
   link="/blog"
+  [query]="{ categorie: 'school' }"
   [parallax]="true" />
 
 <app-testimonials [items]="testimonials" />
 
 <app-video-banner
   poster="/images/video-poster.svg"
-  heading="Din atelier"
-  text="Aici poți pune un video scurt făcut de tine."
-  cta="Despre mine"
-  link="/despre" />
+  heading="Uite ce mai fac în timpul liber!"
+  text="Proiecte, design și cod: o parte din ele sunt în portofoliu."
+  cta="Vezi galeria"
+  link="/galerie" />
 
 <app-newsletter />

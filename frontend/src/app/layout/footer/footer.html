@@ -5,13 +5,13 @@
       <h2 class="footer__title">Linkuri</h2>
       <ul class="footer__links">
         @for (item of links; track item.label) {
-          <li><a [routerLink]="item.path" [queryParams]="item.category ? { categorie: item.category } : null">{{ item.label }}</a></li>
+          <li><a [routerLink]="item.path" [queryParams]="navQuery(item)">{{ item.label }}</a></li>
         }
       </ul>
     </div>
     <div>
-      <h2 class="footer__title">Despre</h2>
-      <p class="footer__about">{{ site.name }} este un jurnal despre casă, stil și lucruri făcute cu grijă. Textul acesta e temporar: aici scrii două-trei fraze despre tine.</p>
+      <h2 class="footer__title">Cine sunt eu?</h2>
+      <p class="footer__about">{{ site.about }}</p>
     </div>
 
     <!-- Insigna rotundă: un logo secundar, desenat de noi ca SVG.

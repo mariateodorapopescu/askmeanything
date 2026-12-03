@@ -55,7 +55,7 @@ def post_payload(**overrides) -> dict:
     data = {
         "title": "Coroniță de toamnă",
         "slug": "coronita-de-toamna",
-        "category": "handmade",
+        "category": "school",
         "excerpt": "Un proiect simplu.",
         "content": "Primul paragraf, destul de lung pentru validare.",
         "keywords": ["Toamnă", "diy", "diy"],

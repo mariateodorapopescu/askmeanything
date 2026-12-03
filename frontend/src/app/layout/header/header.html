@@ -36,15 +36,31 @@
             </button>
             @if (openSubmenu() === item.label) {
               <ul class="nav__submenu" [id]="'submenu-' + i">
-                @for (child of item.children; track child.label) {
-                  <li>
-                    <a [routerLink]="child.path" [queryParams]="child.category ? { categorie: child.category } : null">{{ child.label }}</a>
-                  </li>
+                @for (child of item.children; track child.label; let j = $index) {
+                  @if (child.children) {
+                    <!-- Dropdown în dropdown: se deschide la dreapta (la hover sau la click) -->
+                    <li class="nav__nested" [class.is-open]="openNested() === child.label">
+                      <button type="button" class="nav__nested-toggle" (click)="toggleNested(child.label)"
+                              [attr.aria-expanded]="openNested() === child.label" [attr.aria-controls]="'nested-' + i + '-' + j">
+                        {{ child.label }}
+                        <app-icon class="nav__nested-caret" name="arrow-right" [size]="14" />
+                      </button>
+                      <ul class="nav__submenu nav__submenu--nested" [id]="'nested-' + i + '-' + j">
+                        @for (sub of child.children; track sub.label) {
+                          <li><a [routerLink]="sub.path" [queryParams]="navQuery(sub)">{{ sub.label }}</a></li>
+                        }
+                      </ul>
+                    </li>
+                  } @else {
+                    <li>
+                      <a [routerLink]="child.path" [queryParams]="navQuery(child)">{{ child.label }}</a>
+                    </li>
+                  }
                 }
               </ul>
             }
           } @else {
-            <a [routerLink]="item.path" [queryParams]="item.category ? { categorie: item.category } : null"
+            <a [routerLink]="item.path" [queryParams]="navQuery(item)"
                routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
           }
         </li>
@@ -91,7 +107,16 @@
           <span class="drawer__group-title">{{ item.label }}</span>
           <ul>
             @for (child of item.children; track child.label) {
-              <li><a [routerLink]="child.path" [queryParams]="child.category ? { categorie: child.category } : null">{{ child.label }}</a></li>
+              <li>
+                <a [routerLink]="child.path" [queryParams]="navQuery(child)">{{ child.label }}</a>
+                @if (child.children) {
+                  <ul>
+                    @for (sub of child.children; track sub.label) {
+                      <li><a [routerLink]="sub.path" [queryParams]="navQuery(sub)">{{ sub.label }}</a></li>
+                    }
+                  </ul>
+                }
+              </li>
             }
           </ul>
         </li>

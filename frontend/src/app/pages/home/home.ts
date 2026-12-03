@@ -34,17 +34,17 @@ export class Home {
     {
       image: '/images/post-2.svg',
       sideImages: ['/images/post-5.svg', '/images/post-7.svg'],
-      title: 'Jurnalul de toamnă e aici!',
+      title: 'Ask me anything',
       sideLinks: [
         { label: 'Citește acum', link: '/blog' },
-        { label: 'Citește acum', link: '/blog/zece-idei-pentru-un-living-cald' },
+        { label: 'Citește acum', link: '/blog/primele-voastre-intrebari' },
       ],
     },
   ];
 
   protected readonly testimonials: Testimonial[] = [
-    { quote: 'Citesc fiecare articol cu o cafea în mână. M-a inspirat să-mi reamenajez camera.', name: 'Cititoare 1', image: '/images/reader-1.svg' },
-    { quote: 'Ideile sunt simple și chiar se pot face acasă, fără bani mulți.', name: 'Cititoare 2', image: '/images/reader-2.svg' },
-    { quote: 'Îmi place că totul e scris cu grijă și fără grabă.', name: 'Cititor 3', image: '/images/reader-3.svg' },
+    { quote: 'Rezumatele de laborator m-au salvat înainte de colocviu.', name: 'Cititoare 1', image: '/images/reader-1.svg' },
+    { quote: 'Răspunsurile sunt sincere și explicate pe înțelesul tuturor.', name: 'Cititoare 2', image: '/images/reader-2.svg' },
+    { quote: 'Tutorialele chiar merg din prima, pas cu pas.', name: 'Cititor 3', image: '/images/reader-3.svg' },
   ];
 }

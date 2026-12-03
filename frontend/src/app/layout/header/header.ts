@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostListener, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
-import { SITE } from '../../core/site.config';
+import { SITE, navQuery } from '../../core/site.config';
 import { Icon } from '../../shared/icon/icon';
 
 /**
@@ -17,10 +17,13 @@ import { Icon } from '../../shared/icon/icon';
 })
 export class Header {
   protected readonly site = SITE;
+  protected readonly navQuery = navQuery;
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
   // Ce dropdown e deschis acum (eticheta lui), sau null dacă niciunul.
   protected readonly openSubmenu = signal<string | null>(null);
+  /** Al doilea nivel (ex. School → laboratoare). */
+  protected readonly openNested = signal<string | null>(null);
   private readonly host = inject(ElementRef<HTMLElement>);
 
   private readonly router = inject(Router);
@@ -40,6 +43,7 @@ export class Header {
         this.menuOpen.set(false);
         this.searchOpen.set(false);
         this.openSubmenu.set(null);
+        this.openNested.set(null);
       });
   }
 
@@ -48,6 +52,7 @@ export class Header {
     this.menuOpen.set(false);
     this.searchOpen.set(false);
     this.openSubmenu.set(null);
+    this.openNested.set(null);
   }
 
   /** Un click oriunde în afara header-ului închide dropdown-ul. */
@@ -65,5 +70,10 @@ export class Header {
 
   protected toggleSubmenu(label: string): void {
     this.openSubmenu.set(this.openSubmenu() === label ? null : label);
+    this.openNested.set(null);
+  }
+
+  protected toggleNested(label: string): void {
+    this.openNested.set(this.openNested() === label ? null : label);
   }
 }

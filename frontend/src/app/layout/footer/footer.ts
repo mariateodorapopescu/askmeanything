@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { NAV_LINKS, SITE } from '../../core/site.config';
+import { SITE, navQuery } from '../../core/site.config';
 import { Newsletter } from '../../sections/newsletter/newsletter';
 import { Icon } from '../../shared/icon/icon';
 
@@ -13,10 +13,11 @@ import { Icon } from '../../shared/icon/icon';
 })
 export class Footer {
   protected readonly site = SITE;
-  protected readonly links = NAV_LINKS;
+  protected readonly links = SITE.footerLinks;
+  protected readonly navQuery = navQuery;
   protected readonly year = new Date().getFullYear();
-  // „Jurnal Boho” → „JB”
+  // „Ask Me Anything” → „AMA”
   protected readonly initials = SITE.name.split(' ').map((w) => w[0]).join('');
   // Textul care merge de jur împrejurul insignei.
-  protected readonly badgeText = `${SITE.name} ✶ casă ✶ stil ✶ handmade ✶`.toUpperCase();
+  protected readonly badgeText = `${SITE.name} ✶ întrebări ✶ povești ✶ school ✶`.toUpperCase();
 }

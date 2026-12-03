@@ -14,5 +14,8 @@ export const routes: Routes = [
   { path: 'galerie', loadComponent: () => import('./pages/gallery/gallery-page').then((m) => m.GalleryPage), title: 'Galerie · Jurnal Boho' },
   { path: 'intrebari', loadComponent: () => import('./pages/faq/faq-page').then((m) => m.FaqPage), title: 'Întrebări · Jurnal Boho' },
   { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact), title: 'Contact · Jurnal Boho' },
+  // Paginile de cont nu apar în meniu: le deschizi direct, după adresă.
+  { path: 'autentificare', loadComponent: () => import('./pages/account/login').then((m) => m.Login), title: 'Autentificare · Jurnal Boho' },
+  { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont · Jurnal Boho' },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },
 ];

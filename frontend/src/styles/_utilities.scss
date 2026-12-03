@@ -212,3 +212,52 @@
   box-shadow: 0 0 0 var(--border-width) #9b2c2c;
 }
 
+
+// ── Formularele de cont (autentificare, cont nou) ──
+// Îngust (555px, ca în demo), centrat, cu câmpurile unul sub altul.
+.account-form {
+  display: grid;
+  gap: 25px;
+  max-width: calc(555px + 2 * var(--page-gutter)); // câmpurile au 555px, plus marginile
+  margin-inline: auto;
+  padding: 48px var(--page-gutter) 88px;
+  color: var(--color-text);
+
+  h1 {
+    margin-bottom: 1.5rem;
+    font-size: var(--text-2xl);
+    text-align: center;
+  }
+
+  .btn {
+    justify-self: center;
+    margin-top: 1.5rem;
+  }
+
+  // Linkurile subliniate („Ai uitat parola?”, „Creează cont”).
+  .account-form__link {
+    color: var(--color-text);
+    letter-spacing: var(--letter-spacing-button);
+    text-underline-offset: 4px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .account-form__center {
+    justify-self: center;
+  }
+
+  .account-form__error {
+    margin: -14px 0 0;
+    color: #9b2c2c;
+    font-size: var(--text-sm);
+  }
+
+  .account-form__note {
+    padding: 1rem;
+    background: var(--color-surface);
+    text-align: center;
+  }
+}

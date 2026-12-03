@@ -102,6 +102,18 @@ class StatusIn(Strict):
     status: Literal["draft", "published"]
 
 
+class EventIn(Strict):
+    """O vizită sau un click, trimis de site. Doar câmpuri scurte, fără date personale."""
+    type: Literal["view", "click"]
+    path: str = Field(min_length=1, max_length=200, pattern=r"^/")
+    slug: str | None = Field(default=None, max_length=120, pattern=SLUG_PATTERN)
+    referrer: str = Field(default="", max_length=500)
+    utm_source: str = Field(default="", max_length=80)
+    utm_medium: str = Field(default="", max_length=80)
+    utm_campaign: str = Field(default="", max_length=80)
+    landing: bool = False
+
+
 class LoginIn(Strict):
     email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
     password: str = Field(min_length=1, max_length=200)

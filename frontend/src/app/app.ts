@@ -1,3 +1,4 @@
+import { AnalyticsService } from './core/services/analytics.service';
 import { Component, inject } from '@angular/core';
 import { SITE } from './core/site.config';
 import { SeoService } from './core/seo/seo.service';
@@ -30,6 +31,8 @@ import { Header } from './layout/header/header';
 })
 export class App {
   constructor() {
+    // Statisticile proprii: fiecare pagină deschisă (fără date personale).
+    inject(AnalyticsService).start();
     // Date structurate pentru tot site-ul: ce e site-ul, cine îl scrie și cum se caută în el.
     // Google și asistenții AI le folosesc ca să înțeleagă despre ce e blogul.
     const seo = inject(SeoService);

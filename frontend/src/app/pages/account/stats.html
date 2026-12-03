@@ -1,0 +1,175 @@
+<section class="st container">
+  <a class="st__back" routerLink="/cont">← Contul meu</a>
+  <h1>Statistici</h1>
+  <p class="st__intro">Fără cookie-uri și fără date personale: vezi tendințele, nu persoanele. Vizitele tale de administratoare nu se numără.</p>
+
+  <!-- Perioada -->
+  <div class="st__periods" role="group" aria-label="Perioada">
+    @for (p of periods; track p.days) {
+      <button type="button" class="st__period" [class.is-active]="days() === p.days" [attr.aria-pressed]="days() === p.days" (click)="load(p.days)">
+        {{ p.label }}
+      </button>
+    }
+  </div>
+
+  @if (error()) { <p class="st__error" role="alert">{{ error() }}</p> }
+
+  @if (stats(); as s) {
+    <!-- Cifrele mari -->
+    <dl class="st__kpis">
+      <div class="kpi">
+        <dt>Vizualizări</dt>
+        <dd>{{ s.totals.views | number: '1.0-0' : 'ro' }}</dd>
+        @if (s.totals.views_change !== null) {
+          <span class="kpi__delta" [class.is-down]="s.totals.views_change < 0">
+            {{ s.totals.views_change > 0 ? '+' : '' }}{{ s.totals.views_change }}% față de perioada dinainte
+          </span>
+        }
+      </div>
+      <div class="kpi">
+        <dt>Vizite</dt>
+        <dd>{{ s.totals.visits | number: '1.0-0' : 'ro' }}</dd>
+        <span class="kpi__note">{{ s.totals.pages_per_visit }} pagini pe vizită</span>
+      </div>
+      <div class="kpi">
+        <dt>Click-uri pe articole</dt>
+        <dd>{{ s.totals.clicks | number: '1.0-0' : 'ro' }}</dd>
+        <span class="kpi__note">din liste și de pe prima pagină</span>
+      </div>
+      <div class="kpi">
+        <dt>Abonați activi</dt>
+        <dd>{{ s.newsletter.active | number: '1.0-0' : 'ro' }}</dd>
+        <span class="kpi__note">{{ s.newsletter.net >= 0 ? '+' : '' }}{{ s.newsletter.net }} în perioadă</span>
+      </div>
+      <div class="kpi">
+        <dt>Churn newsletter</dt>
+        <dd>{{ s.newsletter.churn | number: '1.0-1' : 'ro' }}%</dd>
+        <span class="kpi__note">{{ s.newsletter.left }} s-au dezabonat</span>
+      </div>
+      <div class="kpi">
+        <dt>Conversie în abonați</dt>
+        <dd>{{ s.totals.conversion | number: '1.0-1' : 'ro' }}%</dd>
+        <span class="kpi__note">din vizite</span>
+      </div>
+    </dl>
+
+    <!-- Graficul pe zile -->
+    <section class="panel">
+      <h2>Vizualizări {{ bars().length < s.series.length ? 'pe săptămâni' : 'pe zile' }}</h2>
+      <div class="chart" role="img" [attr.aria-label]="'Grafic cu vizualizările din ultimele ' + s.days + ' zile'">
+        @for (d of bars(); track d.day) {
+          <div class="chart__col" [title]="(d.day | date: 'd MMM' : '' : 'ro') + ': ' + d.n">
+            <span class="chart__bar" [style.height.%]="(d.n / maxBar()) * 100"></span>
+          </div>
+        }
+      </div>
+      <div class="chart__axis">
+        <span>{{ s.series[0].day | date: 'd MMM' : '' : 'ro' }}</span>
+        <span>azi</span>
+      </div>
+    </section>
+
+    <div class="st__grid">
+      <!-- De unde vin -->
+      <section class="panel">
+        <h2>De unde vin cititorii</h2>
+        <p class="panel__hint">Prima pagină a fiecărei vizite. „direct” = au scris adresa sau au venit dintr-o aplicație.</p>
+        <ul class="bars">
+          @for (r of s.sources; track r.name) {
+            <li><span class="bars__label">{{ r.name }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.sources)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+          } @empty { <li class="bars__empty">Încă nu sunt vizite în perioada asta.</li> }
+        </ul>
+      </section>
+
+      <!-- Campanii -->
+      <section class="panel">
+        <h2>Campanii (UTM)</h2>
+        <p class="panel__hint">Din linkurile etichetate, ex. <code>?utm_source=instagram&amp;utm_campaign=lansare</code>.</p>
+        <ul class="bars">
+          @for (r of s.campaigns; track r.name) {
+            <li><span class="bars__label">{{ r.name }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.campaigns)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+          } @empty { <li class="bars__empty">Nicio vizită din linkuri cu campanie. Newsletterul își pune singur eticheta.</li> }
+        </ul>
+      </section>
+
+      <!-- Articole -->
+      <section class="panel panel--wide">
+        <h2>Cele mai citite articole</h2>
+        <table class="tbl">
+          <thead>
+            <tr><th>Articol</th><th>Categorie</th><th class="num">Vizualizări</th><th class="num">Click-uri</th><th class="num">Click / vizualizare</th></tr>
+          </thead>
+          <tbody>
+            @for (p of s.posts; track p.slug) {
+              <tr>
+                <td><a [routerLink]="['/blog', p.slug]">{{ p.title }}</a></td>
+                <td>{{ categoryName(p.category) }}</td>
+                <td class="num">{{ p.views }}</td>
+                <td class="num">{{ p.clicks }}</td>
+                <td class="num">{{ ctr(p.views, p.clicks) }}%</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="bars__empty">Încă nu sunt vizualizări de articole.</td></tr>
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Categorii -->
+      <section class="panel">
+        <h2>Pe categorii</h2>
+        <ul class="bars">
+          @for (r of s.categories; track r.name) {
+            <li><span class="bars__label">{{ categoryName(r.name) }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.categories)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+          } @empty { <li class="bars__empty">—</li> }
+        </ul>
+      </section>
+
+      <!-- Dispozitive și pagini de intrare -->
+      <section class="panel">
+        <h2>Dispozitive</h2>
+        <ul class="bars">
+          @for (r of s.devices; track r.name) {
+            <li><span class="bars__label">{{ r.name }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.devices)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+          } @empty { <li class="bars__empty">—</li> }
+        </ul>
+        <h2 class="panel__sub">Pagini de intrare</h2>
+        <ul class="bars">
+          @for (r of s.landing_pages; track r.name) {
+            <li><span class="bars__label">{{ r.name }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.landing_pages)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+          } @empty { <li class="bars__empty">—</li> }
+        </ul>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="panel panel--wide">
+        <h2>Newsletter</h2>
+        <dl class="mini">
+          <div><dt>S-au abonat</dt><dd>{{ s.newsletter.joined }}</dd></div>
+          <div><dt>S-au dezabonat</dt><dd>{{ s.newsletter.left }}</dd></div>
+          <div><dt>Așteaptă confirmarea</dt><dd>{{ s.newsletter.pending }}</dd></div>
+        </dl>
+        <div class="st__two">
+          <div>
+            <h3>De unde s-au abonat</h3>
+            <ul class="bars">
+              @for (r of s.newsletter.sources; track r.name) {
+                <li><span class="bars__label">{{ r.name }}</span><span class="bars__track"><span class="bars__fill" [style.width.%]="width(r, s.newsletter.sources)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+              } @empty { <li class="bars__empty">Niciun abonat nou în perioadă.</li> }
+            </ul>
+          </div>
+          <div>
+            <h3>De ce pleacă (churn)</h3>
+            <ul class="bars">
+              @for (r of s.newsletter.reasons; track r.name) {
+                <li><span class="bars__label">{{ reasonName(r.name) }}</span><span class="bars__track"><span class="bars__fill bars__fill--warn" [style.width.%]="width(r, s.newsletter.reasons)"></span></span><span class="bars__n">{{ r.n }}</span></li>
+              } @empty { <li class="bars__empty">Nimeni n-a plecat. 🎉</li> }
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  } @else if (!error()) {
+    <p>Se încarcă…</p>
+  }
+</section>

@@ -3,6 +3,7 @@ import { Component, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Icon } from '../../shared/icon/icon';
 import { NewsletterService } from '../../core/services/newsletter.service';
+import { AnalyticsService } from '../../core/services/analytics.service';
 
 /**
  * Formular de abonare la newsletter.
@@ -52,6 +53,7 @@ import { NewsletterService } from '../../core/services/newsletter.service';
 })
 export class Newsletter {
   private readonly newsletter = inject(NewsletterService);
+  private readonly analytics = inject(AnalyticsService);
 
   readonly heading = input('Primește articolele noi pe email');
   readonly text = input('Câte un email doar când apare un articol nou. Te poți dezabona oricând, dintr-un click.');
@@ -75,7 +77,7 @@ export class Newsletter {
     }
     this.error.set('');
     this.sending.set(true);
-    this.newsletter.subscribe(email, this.website, this.compact() ? 'footer' : this.source()).subscribe({
+    this.newsletter.subscribe(email, this.website, `${this.compact() ? 'footer' : this.source()} · ${this.analytics.source() || 'direct'}`.slice(0, 60)).subscribe({
       next: (message) => this.done.set(message),
       error: (err: Error) => {
         this.error.set(err.message);

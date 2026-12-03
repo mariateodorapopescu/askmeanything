@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { EMPTY, Observable, catchError, expand, map, of, reduce, shareReplay, throwError } from 'rxjs';
 import { CATEGORIES } from '../categories';
+import { AnalyticsService } from './analytics.service';
 import { Category, Post } from '../models/post';
 
 /** Așa trimite Flask un articol: cu „_” în nume (published_at), ca în Python. */
@@ -84,6 +85,7 @@ function friendlyError(err: HttpErrorResponse): Error {
 @Injectable({ providedIn: 'root' })
 export class PostsService {
   private readonly http = inject(HttpClient);
+  private readonly analytics = inject(AnalyticsService);
   private published$?: Observable<Post[]>;
 
   /**
@@ -151,6 +153,7 @@ export class PostsService {
   /** Cineva a dat click pe card (din prima pagină, blog etc.). */
   recordClick(slug: string): void {
     this.http.post(`/api/posts/${encodeURIComponent(slug)}/click`, null).subscribe({ error: () => undefined });
+    this.analytics.click(slug); // și în statistici, cu pagina de pe care s-a dat click
   }
 
   // ── Administrare (cer să fii logată ca admin; cookie-ul și antetul CSRF merg automat) ──

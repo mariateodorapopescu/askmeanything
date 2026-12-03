@@ -25,6 +25,9 @@ import { Reveal } from '../../shared/reveal/reveal';
             <h2>Articolele tale</h2>
             <p>Scrie, editează, publică, retrage sau șterge articolele blogului.</p>
             <a class="account__link" routerLink="/cont/articole">Gestionează articolele</a>
+            <h2 class="account__second">Statistici</h2>
+            <p>Vizualizări, click-uri, de unde vin cititorii, abonați și churn.</p>
+            <a class="account__link" routerLink="/cont/statistici">Vezi statisticile</a>
           </div>
         } @else {
           <div>
@@ -51,6 +54,7 @@ import { Reveal } from '../../shared/reveal/reveal';
     // Două coloane: articolele în stânga, detaliile lipite de dreapta (ca în demo).
     .account__grid { display: flex; justify-content: space-between; gap: 3rem; margin-top: 4rem; }
     .account__details { min-width: 220px; }
+    .account__second { margin-top: 2.5rem; }
     @media (max-width: 749px) { .account__grid { flex-direction: column; margin-top: 2.5rem; } }
   `,
 })

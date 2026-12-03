@@ -43,6 +43,9 @@ def ensure_indexes(db: Database) -> None:
     # Mongo șterge singur documentul când trece data din expires_at (index TTL).
     db.tokens.create_index("hash", unique=True)
     db.tokens.create_index("expires_at", expireAfterSeconds=0)
+    # Statisticile: căutăm după tip și dată; Mongo șterge singur ce e mai vechi de 400 de zile.
+    db.events.create_index([("type", ASCENDING), ("ts", DESCENDING)])
+    db.events.create_index("expires_at", expireAfterSeconds=0)
     db.subscribers.create_index("email", unique=True)
     db.subscribers.create_index("token_hash")
     db.subscribers.create_index("status")

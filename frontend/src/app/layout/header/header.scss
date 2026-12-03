@@ -5,14 +5,10 @@
   display: block;
 }
 
+// În temă, header-ul are mereu o linie subțire dedesubt.
 .header {
   background: var(--color-bg);
-  border-bottom: var(--border-width) solid transparent;
-  transition: border-color var(--transition-fast);
-
-  &.is-scrolled {
-    border-color: var(--color-border);
-  }
+  border-bottom: var(--border-width) solid rgba(35, 34, 34, 0.1);
 }
 
 // Trei coloane: căutare | logo | rețele sociale. Logo-ul rămâne exact în centru.
@@ -205,8 +201,8 @@
 // Lista: același fundal bej, chenar subțire, umbră discretă, apare de sus în 0,2 s.
 .nav__submenu {
   position: absolute;
-  top: calc(100% + 10px);
-  left: -22px;
+  top: calc(100% + 16px);
+  left: -16px;
   z-index: 10;
   display: block;
   min-width: 200px;

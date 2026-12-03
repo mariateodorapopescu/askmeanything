@@ -19,7 +19,6 @@ export class Header {
   protected readonly site = SITE;
   protected readonly menuOpen = signal(false);
   protected readonly searchOpen = signal(false);
-  protected readonly scrolled = signal(false);
   // Ce dropdown e deschis acum (eticheta lui), sau null dacă niciunul.
   protected readonly openSubmenu = signal<string | null>(null);
   private readonly host = inject(ElementRef<HTMLElement>);
@@ -33,11 +32,6 @@ export class Header {
         this.searchOpen.set(false);
         this.openSubmenu.set(null);
       });
-  }
-
-  @HostListener('window:scroll')
-  protected onScroll(): void {
-    this.scrolled.set(window.scrollY > 10);
   }
 
   @HostListener('document:keydown.escape')

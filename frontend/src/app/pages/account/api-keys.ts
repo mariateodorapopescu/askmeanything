@@ -32,15 +32,15 @@ interface ApiKey {
 
       <form class="keys__new" (ngSubmit)="create()">
         <div class="field">
-          <input class="field__input" id="key-name" name="name" [(ngModel)]="name" maxlength="60" required placeholder=" " />
+          <input class="field__input" id="key-name" name="name" [ngModel]="name()" (ngModelChange)="name.set($event)" maxlength="60" required placeholder=" " />
           <label class="field__label" for="key-name">La ce o folosești? (ex. „import din Notion”)</label>
         </div>
         <fieldset class="keys__scope">
           <legend class="visually-hidden">Drepturi</legend>
-          <label><input type="radio" name="scope" value="read" [(ngModel)]="scope" /> Doar citire (statistici, liste)</label>
-          <label><input type="radio" name="scope" value="write" [(ngModel)]="scope" /> Citire și scriere (creează, publică, șterge)</label>
+          <label><input type="radio" name="scope" value="read" [ngModel]="scope()" (ngModelChange)="scope.set($event)" /> Doar citire (statistici, liste)</label>
+          <label><input type="radio" name="scope" value="write" [ngModel]="scope()" (ngModelChange)="scope.set($event)" /> Citire și scriere (creează, publică, șterge)</label>
         </fieldset>
-        <button class="btn" type="submit" [disabled]="!name.trim()">Creează cheia</button>
+        <button class="btn" type="submit" [disabled]="!name().trim()">Creează cheia</button>
       </form>
 
       @if (created(); as key) {
@@ -99,8 +99,9 @@ interface ApiKey {
 export class ApiKeys {
   private readonly http = inject(HttpClient);
 
-  protected name = '';
-  protected scope: 'read' | 'write' = 'read';
+  // Signal-uri, ca butonul să se activeze imediat ce scrii (Angular reafișează ce depinde de ele).
+  protected readonly name = signal('');
+  protected readonly scope = signal<'read' | 'write'>('read');
   protected readonly keys = signal<ApiKey[]>([]);
   protected readonly created = signal('');
   protected readonly copied = signal(false);
@@ -112,11 +113,11 @@ export class ApiKeys {
 
   protected create(): void {
     this.error.set('');
-    this.http.post<ApiKey & { key: string }>('/api/admin/keys', { name: this.name.trim(), scope: this.scope }).subscribe({
+    this.http.post<ApiKey & { key: string }>('/api/admin/keys', { name: this.name().trim(), scope: this.scope() }).subscribe({
       next: (res) => {
         this.created.set(res.key);
         this.copied.set(false);
-        this.name = '';
+        this.name.set('');
         this.load();
       },
       error: (err) => this.error.set(err.error?.eroare ?? 'Nu am putut crea cheia.'),

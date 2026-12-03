@@ -36,4 +36,36 @@ export class PostsService {
   getCategories(): Observable<Category[]> {
     return of(CATEGORIES);
   }
+
+  // ── Pentru pagina „Articolele mele” ──
+  // Faza 1: schimbăm doar lista din memorie, deci modificările dispar la refresh.
+  // Faza 2: aceste metode vor trimite cereri la Flask (POST / PUT / DELETE /api/posts),
+  // care salvează în MongoDB.
+
+  /** Adaugă un articol nou (originalSlug lipsă) sau îl înlocuiește pe cel existent. */
+  savePost(post: Post, originalSlug?: string): Observable<Post> {
+    const index = originalSlug ? POSTS.findIndex((p) => p.slug === originalSlug) : -1;
+    if (index >= 0) {
+      POSTS[index] = post;
+    } else {
+      POSTS.unshift(post); // cel mai nou articol apare primul
+    }
+    return of(post);
+  }
+
+  deletePost(slug: string): Observable<void> {
+    const index = POSTS.findIndex((p) => p.slug === slug);
+    if (index >= 0) POSTS.splice(index, 1);
+    return of(undefined);
+  }
+
+  /** Face din titlu o adresă: „Lumânări din ceară” → „lumanari-din-ceara”. */
+  static slugify(title: string): string {
+    return title
+      .normalize('NFD') // desparte literele de diacritice (ă → a + ˘)
+      .replace(/[\u0300-\u036f]/g, '') // și scoate diacriticele
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
 }

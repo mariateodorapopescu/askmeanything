@@ -23,7 +23,8 @@ import { Reveal } from '../../shared/reveal/reveal';
       <div class="account__grid">
         <div>
           <h2>Articolele tale</h2>
-          <p>Încă nu ai publicat articole din cont. În Faza 2, aici apare lista lor și butonul „Scrie un articol nou”.</p>
+          <p>Adaugă, editează sau șterge articolele blogului.</p>
+          <a class="account__link" routerLink="/cont/articole">Gestionează articolele</a>
         </div>
         <div class="account__details">
           <h2>Detaliile contului</h2>

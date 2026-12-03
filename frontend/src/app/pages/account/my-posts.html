@@ -1,0 +1,82 @@
+<section class="mp container">
+  <h1 appReveal>Articolele mele</h1>
+  <a class="account-form__link mp__back" routerLink="/cont">Înapoi la cont</a>
+
+  <button type="button" class="btn mp__add" (click)="openNew()">Adaugă un articol nou</button>
+
+  @if (formOpen()) {
+    <form class="mp__form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <h2>{{ editing() ? 'Editează articolul' : 'Adaugă un articol nou' }}</h2>
+
+      <div class="field" [class.is-invalid]="showError('title')">
+        <input class="field__input" id="p-title" formControlName="title" placeholder=" " />
+        <label class="field__label" for="p-title">Titlu</label>
+      </div>
+      @if (showError('title')) { <p class="account-form__error">Scrie un titlu.</p> }
+
+      <!-- Lista de categorii: eticheta stă deasupra, ca „Country/region” din temă -->
+      <div class="mp__select">
+        <label for="p-category">Categorie</label>
+        <select id="p-category" formControlName="category" [class.is-invalid]="showError('category')">
+          <option value="" disabled>---</option>
+          @for (cat of categories(); track cat.slug) {
+            <option [value]="cat.slug">{{ cat.name }}</option>
+          }
+        </select>
+      </div>
+      @if (showError('category')) { <p class="account-form__error">Alege o categorie.</p> }
+
+      <div class="field" [class.is-invalid]="showError('excerpt')">
+        <input class="field__input" id="p-excerpt" formControlName="excerpt" placeholder=" " />
+        <label class="field__label" for="p-excerpt">Rezumat (una-două fraze)</label>
+      </div>
+      @if (showError('excerpt')) { <p class="account-form__error">Scrie un rezumat scurt.</p> }
+
+      <div class="field field--textarea mp__content" [class.is-invalid]="showError('content')">
+        <textarea class="field__input" id="p-content" formControlName="content" placeholder=" "></textarea>
+        <label class="field__label" for="p-content">Conținut (lasă un rând gol între paragrafe)</label>
+      </div>
+      @if (showError('content')) { <p class="account-form__error">Conținutul are nevoie de cel puțin 20 de caractere.</p> }
+
+      <div class="mp__row">
+        <div class="field">
+          <input class="field__input" id="p-image" formControlName="image" placeholder=" " />
+          <label class="field__label" for="p-image">Imagine (adresă, ex. /images/post-1.svg)</label>
+        </div>
+        <div class="field" [class.is-invalid]="showError('readingMinutes')">
+          <input class="field__input" id="p-minutes" type="number" min="1" formControlName="readingMinutes" placeholder=" " />
+          <label class="field__label" for="p-minutes">Minute de citit</label>
+        </div>
+      </div>
+
+      <label class="mp__check">
+        <input type="checkbox" formControlName="featured" />
+        Recomandat pe prima pagină
+      </label>
+
+      <div class="mp__actions">
+        <button type="submit" class="btn">{{ editing() ? 'Salvează' : 'Adaugă articolul' }}</button>
+        <button type="button" class="btn btn--outline mp__cancel" (click)="cancel()">Anulează</button>
+      </div>
+    </form>
+  }
+
+  <!-- Lista articolelor: fiecare ca o „adresă” din temă, centrată, cu Editează / Șterge -->
+  <ul class="mp__list">
+    @for (post of posts(); track post.slug) {
+      <li class="mp__item" appReveal>
+        <h3>{{ post.title }}</h3>
+        <p>
+          {{ categoryName(post.category) }} · {{ post.publishedAt | date: 'd MMMM y' : '' : 'ro' }}
+          @if (post.featured) { · recomandat }
+        </p>
+        <div class="mp__actions mp__actions--center">
+          <button type="button" class="btn btn--outline mp__cancel" (click)="openEdit(post)">Editează</button>
+          <button type="button" class="btn btn--outline mp__cancel" (click)="remove(post)">Șterge</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="mp__item"><p>Nu ai încă articole.</p></li>
+    }
+  </ul>
+</section>

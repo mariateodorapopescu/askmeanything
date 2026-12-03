@@ -37,6 +37,7 @@ export const SITE = {
     { label: 'Colaborări', path: '/colaborari' },
     { label: 'Despre', path: '/despre' },
     { label: 'Galerie', path: '/galerie' },
+    { label: 'Întrebări', path: '/intrebari' },
     { label: 'Contact', path: '/contact' },
   ] as NavItem[],
   social: [

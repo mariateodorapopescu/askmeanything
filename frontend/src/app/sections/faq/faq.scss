@@ -1,0 +1,61 @@
+.faq {
+  padding: 40px var(--page-gutter) 44px;
+  background: var(--color-footer);
+  color: var(--color-on-accent-soft);
+}
+
+.faq__heading {
+  margin-bottom: 2.5rem;
+  color: var(--color-on-accent);
+  text-align: center;
+}
+
+// Lista e îngustă și centrată, cu linii subțiri albe între întrebări.
+.faq__list {
+  max-width: 870px;
+  margin-inline: auto;
+  border-top: var(--border-width) solid rgba(255, 255, 255, 0.2);
+}
+
+.faq__item {
+  border-bottom: var(--border-width) solid rgba(255, 255, 255, 0.2);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  list-style: none; // ascunde triunghiul implicit al browserului
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  span {
+    flex: 1;
+  }
+}
+
+.faq__check {
+  flex-shrink: 0;
+}
+
+// Săgeata mică din dreapta se întoarce când întrebarea e deschisă.
+.faq__caret {
+  margin-right: 18px;
+  transition: transform var(--transition-fast);
+
+  .faq__item[open] & {
+    transform: rotate(180deg);
+  }
+}
+
+.faq__answer {
+  margin: 0;
+  padding: 0 6px 22px;
+}

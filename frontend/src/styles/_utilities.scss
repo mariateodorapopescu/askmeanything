@@ -273,3 +273,21 @@
     text-align: center;
   }
 }
+
+// ── Modul „Editează pagina” (doar pentru administratoare) ──
+// Textele editabile primesc un chenar punctat; cel în care scrii, unul plin.
+.is-editable {
+  outline: 1px dashed currentColor;
+  outline-offset: 4px;
+  cursor: text;
+  transition: outline-color 0.15s ease;
+
+  &:hover {
+    outline-style: solid;
+    outline-color: var(--color-accent);
+  }
+
+  &:focus {
+    outline: 2px solid var(--color-accent);
+  }
+}

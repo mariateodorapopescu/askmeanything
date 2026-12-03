@@ -1,31 +1,33 @@
-<!-- Introducerea: titlu și un paragraf, centrate -->
-<section class="intro container" appReveal>
-  <h1>Colaborări</h1>
-  <p>Pe lângă articole, poți lucra cu mine în câteva feluri. Textul acesta e temporar: aici scrii, pe scurt, ce oferi și pentru cine.</p>
+<!-- Introducerea: titlu și un paragraf, centrate. Textele: core/content/site-content.ts. -->
+<section class="intro container" appReveal appEditSection="collab.intro">
+  <h1 data-field="heading">{{ c.t('collab.intro.heading') }}</h1>
+  <p data-field="text">{{ c.t('collab.intro.text') }}</p>
 </section>
 
 <!-- Trei blocuri imagine + panou, alternate: imaginea stânga, dreapta, stânga -->
 <div class="offers container">
-  @for (offer of offers; track offer.title; let odd = $odd) {
+  @for (offer of offers(); track offer.key; let odd = $odd) {
     <app-image-with-text
       tone="panel"
       [reverse]="odd"
       [image]="offer.image"
       [heading]="offer.title"
       [text]="offer.text"
-      cta="SCRIE-MI"
-      link="/contact" />
+      [cta]="c.t('collab.offers.cta')"
+      link="/contact"
+      [appEditSection]="offer.key" />
   }
 </div>
 
-<app-steps heading="Cum funcționează" [steps]="steps" />
+<app-steps [heading]="c.t('collab.steps.heading')" [steps]="steps()" appEditSection="collab.steps" />
 
 <div class="container">
   <app-image-with-text
     image="/images/about.svg"
     [arch]="true"
-    heading="Omul din spatele jurnalului"
-    text="Câteva rânduri despre tine: ce te-a adus aici și de ce îți place să-i ajuți pe alții. Textul este temporar."
-    cta="CITEȘTE MAI MULT"
-    link="/despre" />
+    [heading]="c.t('collab.about.heading')"
+    [text]="c.t('collab.about.text')"
+    [cta]="c.t('collab.about.cta')"
+    link="/despre"
+    appEditSection="collab.about" />
 </div>

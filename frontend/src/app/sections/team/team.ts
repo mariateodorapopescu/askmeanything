@@ -14,7 +14,7 @@ export interface TeamMember {
   template: `
     <section class="section">
       <div class="container">
-        <h2 class="team__heading" appReveal>{{ heading() }}</h2>
+        <h2 class="team__heading" appReveal data-field="heading">{{ heading() }}</h2>
         <div class="team__grid">
           @for (m of members(); track m.name) {
             <div class="member" appReveal>

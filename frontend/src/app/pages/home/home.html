@@ -1,39 +1,45 @@
-<!-- Ordinea secțiunilor urmează pagina principală a demo-ului temei. -->
-<app-hero [slides]="slides" />
+<!-- Ordinea secțiunilor urmează pagina principală a demo-ului temei.
+     Textele vin din content.t(...): valoarea ta (din Contul meu → Pagini sau din „Editează pagina”)
+     sau cea implicită, din core/content/site-content.ts. appEditSection le face editabile pe pagină. -->
+<app-hero [slides]="slides()" appEditSection="home.hero" />
 
 <app-marquee [items]="['Articole noi']" />
 
-<app-featured-posts [posts]="latest()" eyebrow="Ask me anything" heading="Articole noi" cardVariant="feature" />
+<app-featured-posts [posts]="latest()" [eyebrow]="c.t('home.latest.eyebrow')" [heading]="c.t('home.latest.heading')"
+                    cardVariant="feature" appEditSection="home.latest" />
 
 <app-image-with-text
   image="/images/about.svg"
   tone="accent"
   [arch]="true"
-  eyebrow="Bun venit"
-  heading="The quick fox jumped out of the box"
-  text="Studentă la master la Poli, curioasă de psihologie, baze de date, inteligență artificială și web. Aici răspund la întrebările voastre și las note din laboratoarele pe care le predau."
-  cta="Mai mult"
-  link="/despre" />
+  [eyebrow]="c.t('home.welcome.eyebrow')"
+  [heading]="c.t('home.welcome.heading')"
+  [text]="c.t('home.welcome.text')"
+  [cta]="c.t('home.welcome.cta')"
+  link="/despre"
+  appEditSection="home.welcome" />
 
 <app-collection-cards [categories]="categories().slice(0, 3)" />
 
 <app-image-banner
   image="/images/banner.svg"
-  eyebrow="School"
-  heading="Rezumate de laborator"
-  text="Notițele din laboratoarele pe care le predau, pe materii, ca să le ai la îndemână înainte de colocviu."
-  cta="Vezi laboratoarele"
+  [eyebrow]="c.t('home.banner.eyebrow')"
+  [heading]="c.t('home.banner.heading')"
+  [text]="c.t('home.banner.text')"
+  [cta]="c.t('home.banner.cta')"
   link="/blog"
   [query]="{ categorie: 'school' }"
-  [parallax]="true" />
+  [parallax]="true"
+  appEditSection="home.banner" />
 
 <app-testimonials [items]="testimonials" />
 
 <app-video-banner
   poster="/images/video-poster.svg"
-  heading="Uite ce mai fac în timpul liber!"
-  text="Proiecte, design și cod: o parte din ele sunt în portofoliu."
-  cta="Vezi galeria"
-  link="/galerie" />
+  [heading]="c.t('home.video.heading')"
+  [text]="c.t('home.video.text')"
+  [cta]="c.t('home.video.cta')"
+  link="/galerie"
+  appEditSection="home.video" />
 
-<app-newsletter />
+<app-newsletter [heading]="c.t('newsletter.heading')" [text]="c.t('newsletter.text')" appEditSection="newsletter" />

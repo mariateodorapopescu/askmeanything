@@ -1,29 +1,30 @@
-<!-- Ordinea secțiunilor urmează pagina About din demo. -->
+<!-- Ordinea secțiunilor urmează pagina About din demo. Textele: core/content/site-content.ts. -->
 <app-collage-banner
   leftImage="/images/post-5.svg"
   rightImage="/images/post-7.svg"
-  kicker="Ask Me Anything"
-  heading="Scris încet, cu grijă" />
+  [kicker]="c.t('about.banner.kicker')"
+  [heading]="c.t('about.banner.heading')"
+  appEditSection="about.banner" />
 
 <app-image-with-text
   image="/images/about.svg"
   [arch]="true"
-  heading="Omul din spatele jurnalului"
-  text="Aici povestești cine ești și de ce ai început blogul: ce te-a adus aici și ce vrei să afle cititorii. Textul este temporar." />
+  [heading]="c.t('about.intro.heading')"
+  [text]="c.t('about.intro.text')"
+  appEditSection="about.intro" />
 
-<app-marquee [items]="['Acesta e jurnalul meu']" symbol="burst" />
+<app-marquee [items]="['Ask me anything']" symbol="burst" />
 
-<app-text-columns
-  lead="Folosește spațiul ăsta ca să spui, pe scurt, despre ce e jurnalul. Ce găsește cititorul aici? Ce te face diferită? De ce ar reveni?"
-  body="Aici poate sta un paragraf mai lung, cu povestea ta: cum ai început, ce ai învățat pe drum și ce urmează. Textul este temporar și îl schimbi oricând, din pages/about/about.html." />
+<app-text-columns [lead]="c.t('about.columns.lead')" [body]="c.t('about.columns.body')" appEditSection="about.columns" />
 
 <app-video-banner
   poster="/images/video-poster.svg"
-  heading="Scris pentru tine"
-  cta="CITEȘTE BLOGUL"
-  link="/blog" />
+  [heading]="c.t('about.video.heading')"
+  [cta]="c.t('about.video.cta')"
+  link="/blog"
+  appEditSection="about.video" />
 
-<app-team heading="Echipa" [members]="team" />
+<app-team [heading]="c.t('about.team.heading')" [members]="team" appEditSection="about.team" />
 
-<app-featured-posts [posts]="latest()" eyebrow="" heading="Explorează jurnalul" align="left"
-                    cardVariant="feature" [showAllLink]="false" />
+<app-featured-posts [posts]="latest()" eyebrow="" [heading]="c.t('about.explore.heading')" align="left"
+                    cardVariant="feature" [showAllLink]="false" appEditSection="about.explore" />

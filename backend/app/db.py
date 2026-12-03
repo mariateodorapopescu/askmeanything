@@ -47,6 +47,7 @@ def ensure_indexes(db: Database) -> None:
     db.events.create_index([("type", ASCENDING), ("ts", DESCENDING)])
     db.events.create_index("expires_at", expireAfterSeconds=0)
     db.api_keys.create_index("hash", unique=True)
+    db.content.create_index("key", unique=True)
     db.subscribers.create_index("email", unique=True)
     db.subscribers.create_index("token_hash")
     db.subscribers.create_index("status")

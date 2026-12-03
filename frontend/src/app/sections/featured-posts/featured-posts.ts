@@ -12,8 +12,8 @@ import { Reveal } from '../../shared/reveal/reveal';
     <section class="section">
       <div class="container">
         <header class="head" [class.head--left]="align() === 'left'" appReveal>
-          @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
-          <h2>{{ heading() }}</h2>
+          @if (eyebrow()) { <span class="eyebrow" data-field="eyebrow">{{ eyebrow() }}</span> }
+          <h2 data-field="heading">{{ heading() }}</h2>
         </header>
         <div class="grid">
           @for (post of posts(); track post.slug) {

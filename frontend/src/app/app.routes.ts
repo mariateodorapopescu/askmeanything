@@ -70,6 +70,7 @@ export const routes: Routes = [
   // canActivate: [authGuard] = pagina se deschide doar dacă ești logată; [adminGuard] = doar ca administratoare.
   { path: 'cont/articole/nou', canActivate: [adminGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Articol nou', data: { noindex: true } },
   { path: 'cont/articole/:slug/editeaza', canActivate: [adminGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Editează articolul', data: { noindex: true } },
+  { path: 'cont/pagini', canActivate: [adminGuard], loadComponent: () => import('./pages/account/pages-editor').then((m) => m.PagesEditor), title: 'Pagini', data: { noindex: true } },
   { path: 'cont/chei-api', canActivate: [adminGuard], loadComponent: () => import('./pages/account/api-keys').then((m) => m.ApiKeys), title: 'Chei API', data: { noindex: true } },
   { path: 'cont/statistici', canActivate: [adminGuard], loadComponent: () => import('./pages/account/stats').then((m) => m.StatsPage), title: 'Statistici', data: { noindex: true } },
   { path: 'cont/articole', canActivate: [adminGuard], loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele', data: { noindex: true } },

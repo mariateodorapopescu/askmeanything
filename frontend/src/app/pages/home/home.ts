@@ -1,4 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { ContentService } from '../../core/content/content.service';
+import { EditSection } from '../../core/content/edit-section.directive';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PostsService } from '../../core/services/posts.service';
 import { CollectionCards } from '../../sections/collection-cards/collection-cards';
@@ -20,27 +22,28 @@ import { VideoBanner } from '../../sections/video-banner/video-banner';
  */
 @Component({
   selector: 'app-home',
-  imports: [Hero, Marquee, FeaturedPosts, ImageWithText, CollectionCards, ImageBanner, Testimonials, VideoBanner, Newsletter],
+  imports: [Hero, Marquee, FeaturedPosts, ImageWithText, CollectionCards, ImageBanner, Testimonials, VideoBanner, Newsletter, EditSection],
   templateUrl: './home.html',
 })
 export class Home {
   private readonly postsService = inject(PostsService);
+  protected readonly c = inject(ContentService);
   protected readonly latest = toSignal(this.postsService.getLatest(4), { initialValue: [] });
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
 
   // Ca în demo: un singur banner, doar cu titlul, fără săgeți și fără puncte.
   // Dacă adaugi mai multe obiecte în listă, apar automat săgețile și slideshow-ul.
-  protected readonly slides: HeroSlide[] = [
+  protected readonly slides = computed<HeroSlide[]>(() => [
     {
       image: '/images/post-2.svg',
       sideImages: ['/images/post-5.svg', '/images/post-7.svg'],
-      title: 'Ask me anything',
+      title: this.c.t('home.hero.title'),
       sideLinks: [
         { label: 'Citește acum', link: '/blog' },
         { label: 'Citește acum', link: '/blog/primele-voastre-intrebari' },
       ],
     },
-  ];
+  ]);
 
   protected readonly testimonials: Testimonial[] = [
     { quote: 'Rezumatele de laborator m-au salvat înainte de colocviu.', name: 'Cititoare 1', image: '/images/reader-1.svg' },

@@ -1,12 +1,12 @@
 <!-- Banda de titlu, pe bej-maro -->
 <section class="page-band">
-  <div class="container" appReveal>
-    <h1>Galerie</h1>
-    <p>Aici poți arăta poze din proiectele tale, din atelier, „înainte și după”, sau orice altceva vrei să vadă cititorii. Textul este temporar.</p>
+  <div class="container" appReveal appEditSection="gallery.intro">
+    <h1 data-field="heading">{{ c.t('gallery.intro.heading') }}</h1>
+    <p data-field="text">{{ c.t('gallery.intro.text') }}</p>
   </div>
 </section>
 
-<app-gallery heading="Proiecte de toamnă" [images]="images" />
+<app-gallery [heading]="c.t('gallery.grid.heading')" [images]="images" appEditSection="gallery.grid" />
 
 <!-- Două butoane centrate, de aceeași lățime: unul cu contur, unul plin -->
 <div class="actions" appReveal>

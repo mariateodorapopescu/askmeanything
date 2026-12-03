@@ -10,8 +10,8 @@ import { Reveal } from '../../shared/reveal/reveal';
   imports: [Reveal],
   template: `
     <section class="tc container" appReveal>
-      <p class="tc__lead">{{ lead() }}</p>
-      <p class="tc__body">{{ body() }}</p>
+      <p class="tc__lead" data-field="lead">{{ lead() }}</p>
+      <p class="tc__body" data-field="body">{{ body() }}</p>
     </section>
   `,
   styles: `

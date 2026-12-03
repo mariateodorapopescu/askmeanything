@@ -31,10 +31,10 @@ import { Icon } from '../../shared/icon/icon';
         </button>
       }
       <div class="vb__content" appReveal>
-        <h2>{{ heading() }}</h2>
-        <p>{{ text() }}</p>
+        <h2 data-field="heading">{{ heading() }}</h2>
+        <p data-field="text">{{ text() }}</p>
         @if (cta()) {
-          <a class="btn btn--outline" [routerLink]="link()">{{ cta() }}</a>
+          <a class="btn btn--outline" [routerLink]="link()" data-field="cta">{{ cta() }}</a>
         }
       </div>
     </section>

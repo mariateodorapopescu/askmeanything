@@ -2,14 +2,15 @@
   layout="inset"
   leftImage="/images/post-4.svg"
   rightImage="/images/post-2.svg"
-  kicker="scrie-mi"
-  heading="Contact"
+  [kicker]="c.t('contact.banner.kicker')"
+  [heading]="c.t('contact.banner.heading')"
+  appEditSection="contact.banner"
   badgeText="Citește blogul" />
 
 <!-- Introducerea, centrată -->
-<section class="intro container" appReveal>
-  <h2>Completează formularul</h2>
-  <p>Ai o întrebare sau o idee de articol? Lasă un mesaj și îți răspund în câteva zile. Textul este temporar.</p>
+<section class="intro container" appReveal appEditSection="contact.intro">
+  <h2 data-field="heading">{{ c.t('contact.intro.heading') }}</h2>
+  <p data-field="text">{{ c.t('contact.intro.text') }}</p>
 </section>
 
 <section class="form-wrap container" appReveal>

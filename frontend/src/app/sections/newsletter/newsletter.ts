@@ -18,8 +18,8 @@ import { AnalyticsService } from '../../core/services/analytics.service';
       <div class="nl__inner" appReveal>
         @if (!compact()) {
           <span class="eyebrow">Newsletter</span>
-          <h2>{{ heading() }}</h2>
-          <p>{{ text() }}</p>
+          <h2 data-field="heading">{{ heading() }}</h2>
+          <p data-field="text">{{ text() }}</p>
         }
         @if (done()) {
           <p class="nl__thanks" role="status">{{ done() }}</p>

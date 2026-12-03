@@ -1,13 +1,9 @@
+import { ContentService } from '../../core/content/content.service';
+import { EditSection } from '../../core/content/edit-section.directive';
 import { Reveal } from '../../shared/reveal/reveal';
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ImageWithText } from '../../sections/image-with-text/image-with-text';
 import { Step, Steps } from '../../sections/steps/steps';
-
-interface Offer {
-  title: string;
-  text: string;
-  image: string;
-}
 
 /**
  * Pagina „Colaborări” (în tema originală: pagina Services).
@@ -16,20 +12,24 @@ interface Offer {
  */
 @Component({
   selector: 'app-collaborations',
-  imports: [ImageWithText, Steps, Reveal],
+  imports: [ImageWithText, Steps, Reveal, EditSection],
   templateUrl: './collaborations.html',
   styleUrl: './collaborations.scss',
 })
 export class Collaborations {
-  protected readonly offers: Offer[] = [
-    { title: 'Ateliere', text: 'Aici descrii pe scurt primul lucru pe care îl oferi: ce face, pentru cine e și cât durează. Textul este temporar.', image: '/images/post-3.svg' },
-    { title: 'Consultanță', text: 'Al doilea serviciu, în două-trei fraze. Spune ce primește omul la final și cum arată o întâlnire.', image: '/images/post-6.svg' },
-    { title: 'Colaborări', text: 'Al treilea, de exemplu colaborări cu branduri: ce fel de proiecte accepți și cum te pot contacta.', image: '/images/post-1.svg' },
-  ];
+  protected readonly c = inject(ContentService);
 
-  protected readonly steps: Step[] = [
-    { title: 'Pasul unu', text: 'Îmi scrii un mesaj pe pagina de contact și îmi spui ce te interesează.' },
-    { title: 'Pasul doi', text: 'Stabilim împreună detaliile: data, durata și ce vrei să obții.' },
-    { title: 'Pasul trei', text: 'Ne vedem, lucrăm împreună și primești un rezumat cu tot ce am discutat.' },
-  ];
+  // Textele vin din content (editabile); pozele rămân aici.
+  protected readonly offers = computed(() =>
+    ['/images/post-3.svg', '/images/post-6.svg', '/images/post-1.svg'].map((image, i) => ({
+      key: `collab.offer${i + 1}`,
+      title: this.c.t(`collab.offer${i + 1}.heading`),
+      text: this.c.t(`collab.offer${i + 1}.text`),
+      image,
+    })),
+  );
+
+  protected readonly steps = computed<Step[]>(() =>
+    [1, 2, 3].map((n) => ({ title: this.c.t(`collab.steps.items.${n}.title`), text: this.c.t(`collab.steps.items.${n}.text`) })),
+  );
 }

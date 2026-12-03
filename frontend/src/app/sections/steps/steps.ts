@@ -16,12 +16,12 @@ export interface Step {
   template: `
     <section class="steps">
       <div class="container">
-        <h2 class="steps__heading" appReveal>{{ heading() }}</h2>
+        <h2 class="steps__heading" appReveal data-field="heading">{{ heading() }}</h2>
         <div class="steps__grid">
           @for (step of steps(); track step.title) {
             <div class="step" appReveal>
-              <h3 class="step__title">{{ step.title }}</h3>
-              <p>{{ step.text }}</p>
+              <h3 class="step__title" [attr.data-field]="'items.' + ($index + 1) + '.title'">{{ step.title }}</h3>
+              <p [attr.data-field]="'items.' + ($index + 1) + '.text'">{{ step.text }}</p>
             </div>
           }
         </div>

@@ -16,10 +16,10 @@ import { RouterLink } from '@angular/router';
         <img class="banner__image" [src]="image()" alt="" loading="lazy" />
       }
       <div class="banner__content" appReveal>
-        @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
-        @if (size() === 'small') { <h1>{{ heading() }}</h1> } @else { <h2>{{ heading() }}</h2> }
-        @if (text()) { <p>{{ text() }}</p> }
-        @if (cta()) { <a class="btn btn--outline" [routerLink]="link()" [queryParams]="query()">{{ cta() }}</a> }
+        @if (eyebrow()) { <span class="eyebrow" data-field="eyebrow">{{ eyebrow() }}</span> }
+        @if (size() === 'small') { <h1 data-field="heading">{{ heading() }}</h1> } @else { <h2 data-field="heading">{{ heading() }}</h2> }
+        @if (text()) { <p data-field="text">{{ text() }}</p> }
+        @if (cta()) { <a class="btn btn--outline" [routerLink]="link()" [queryParams]="query()" data-field="cta">{{ cta() }}</a> }
       </div>
     </section>
   `,

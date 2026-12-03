@@ -1,3 +1,5 @@
+import { ContentService } from '../../core/content/content.service';
+import { EditSection } from '../../core/content/edit-section.directive';
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PostsService } from '../../core/services/posts.service';
@@ -15,10 +17,11 @@ import { VideoBanner } from '../../sections/video-banner/video-banner';
  */
 @Component({
   selector: 'app-about',
-  imports: [CollageBanner, ImageWithText, Marquee, TextColumns, VideoBanner, Team, FeaturedPosts],
+  imports: [CollageBanner, ImageWithText, Marquee, TextColumns, VideoBanner, Team, FeaturedPosts, EditSection],
   templateUrl: './about.html',
 })
 export class About {
+  protected readonly c = inject(ContentService);
   protected readonly latest = toSignal(inject(PostsService).getLatest(4), { initialValue: [] });
 
   protected readonly team: TeamMember[] = [

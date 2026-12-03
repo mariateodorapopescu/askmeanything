@@ -7,12 +7,12 @@
   }
 
   <div class="cb__panel" appReveal>
-    @if (kicker()) { <p class="cb__kicker">{{ kicker() }}</p> }
+    @if (kicker()) { <p class="cb__kicker" data-field="kicker">{{ kicker() }}</p> }
     <!-- O pagină are un singur H1. Pe Blog, H1-ul e titlul listei, deci aici punem un paragraf. -->
     @if (headingIsH1()) {
-      <h1 class="cb__title">{{ heading() }}</h1>
+      <h1 class="cb__title" data-field="heading">{{ heading() }}</h1>
     } @else {
-      <p class="cb__title">{{ heading() }}</p>
+      <p class="cb__title" data-field="heading">{{ heading() }}</p>
     }
   </div>
 

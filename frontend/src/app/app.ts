@@ -1,3 +1,4 @@
+import { EditBar } from './layout/edit-bar/edit-bar';
 import { AnalyticsService } from './core/services/analytics.service';
 import { Component, inject } from '@angular/core';
 import { SITE } from './core/site.config';
@@ -13,7 +14,7 @@ import { Header } from './layout/header/header';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, AnnouncementBar, Header, Footer],
+  imports: [RouterOutlet, AnnouncementBar, Header, Footer, EditBar],
   template: `
     <a class="skip-link" href="#main">Sari la conținut</a>
     <app-announcement-bar />
@@ -22,6 +23,8 @@ import { Header } from './layout/header/header';
       <router-outlet />
     </main>
     <app-footer />
+    <!-- Bara de editare: doar pentru administratoare, pe paginile cu texte editabile -->
+    <app-edit-bar />
   `,
   styles: `
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.75rem 1rem; background: var(--color-text); color: var(--color-on-accent); }

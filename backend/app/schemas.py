@@ -119,6 +119,20 @@ class ApiKeyIn(Strict):
     scope: Literal["read", "write"] = "read"
 
 
+CONTENT_KEY = r"^[a-z0-9]+(?:[.-][a-z0-9]+){1,6}$"  # ex. „about.intro.heading”
+
+
+class ContentItem(Strict):
+    key: str = Field(pattern=CONTENT_KEY, max_length=80)
+    value: str = Field(max_length=5000)
+
+
+class ContentIn(Strict):
+    """Textele paginilor de salvat, ca listă [{key, value}] (cheile au puncte, iar un obiect
+    JSON cu puncte în chei e refuzat de protecția contra injecțiilor). Cel mult 200 deodată."""
+    values: list[ContentItem] = Field(max_length=200)
+
+
 class LoginIn(Strict):
     email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
     password: str = Field(min_length=1, max_length=200)

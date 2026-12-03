@@ -1,3 +1,5 @@
+import { ContentService } from '../../core/content/content.service';
+import { EditSection } from '../../core/content/edit-section.directive';
 import { Reveal } from '../../shared/reveal/reveal';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -22,11 +24,12 @@ interface InfoColumn {
  */
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, CollageBanner, RouterLink, Icon, Reveal],
+  imports: [ReactiveFormsModule, CollageBanner, RouterLink, Icon, Reveal, EditSection],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
 export class Contact {
+  protected readonly c = inject(ContentService);
   protected readonly form = inject(FormBuilder).nonNullable.group({
     name: [''],
     email: ['', [Validators.required, Validators.email]], // doar emailul e obligatoriu, ca în temă

@@ -19,16 +19,16 @@ export interface FaqItem {
   imports: [Icon, Reveal],
   template: `
     <section class="faq" appReveal>
-      <h2 class="faq__heading">{{ heading() }}</h2>
+      <h2 class="faq__heading" data-field="heading">{{ heading() }}</h2>
       <div class="faq__list">
         @for (item of items(); track item.question; let first = $first) {
           <details class="faq__item" [open]="first">
             <summary class="faq__question">
               <app-icon class="faq__check" name="check-box" [size]="28" />
-              <span>{{ item.question }}</span>
+              <span [attr.data-field]="'items.' + ($index + 1) + '.q'">{{ item.question }}</span>
               <app-icon class="faq__caret" name="caret" [size]="14" />
             </summary>
-            <p class="faq__answer">{{ item.answer }}</p>
+            <p class="faq__answer" [attr.data-field]="'items.' + ($index + 1) + '.a'">{{ item.answer }}</p>
           </details>
         }
       </div>

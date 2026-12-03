@@ -24,7 +24,7 @@
   link="/blog"
   appEditSection="about.video" />
 
-<app-team [heading]="c.t('about.team.heading')" [members]="team" appEditSection="about.team" />
+<app-team [heading]="c.t('about.team.heading')" [members]="team()" appEditSection="about.team" />
 
 <app-featured-posts [posts]="latest()" eyebrow="" [heading]="c.t('about.explore.heading')" align="left"
                     cardVariant="feature" [showAllLink]="false" appEditSection="about.explore" />

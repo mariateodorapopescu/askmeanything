@@ -7,7 +7,7 @@ import { Step, Steps } from '../../sections/steps/steps';
 
 /**
  * Pagina „Colaborări” (în tema originală: pagina Services).
- * Ce oferi pe lângă blog: ateliere, consultanță, colaborări cu branduri.
+ * Ce ofer pe lângă blog: pagini web, fotografie, grafică și editare de carte.
  * Toate textele sunt temporare.
  */
 @Component({

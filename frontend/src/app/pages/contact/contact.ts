@@ -1,7 +1,9 @@
 import { ContentService } from '../../core/content/content.service';
 import { EditSection } from '../../core/content/edit-section.directive';
 import { Reveal } from '../../shared/reveal/reveal';
-import { Component, inject, signal } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { SITE } from '../../core/site.config';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CollageBanner } from '../../sections/collage-banner/collage-banner';
@@ -11,7 +13,9 @@ interface InfoColumn {
   title: string;
   text: string;
   cta: string;
-  link: string;
+  link?: string; // o pagină de pe site
+  href?: string; // un site extern
+  fragment?: string; // un loc de pe aceeași pagină (#formular)
 }
 
 /**
@@ -38,11 +42,25 @@ export class Contact {
   });
   protected readonly sent = signal(false);
 
-  protected readonly columns: InfoColumn[] = [
-    { title: 'Unde mă găsești', text: 'Aici poți scrie orașul tău sau locul unde ții ateliere. Textul este temporar.', cta: 'Vezi atelierele', link: '/colaborari' },
-    { title: 'Scrie-mi un email', text: 'Răspund de obicei în două-trei zile. Spune-mi pe scurt ce ai în minte.', cta: 'Trimite un email', link: '/contact' },
-    { title: 'Programează o întâlnire', text: 'Pentru consultanță sau colaborări, alegem împreună o zi și o oră.', cta: 'Programează', link: '/colaborari' },
-  ];
+  constructor() {
+    // „Mergi la formular” (#formular): oprim derularea puțin mai sus, ca headerul lipit să nu acopere titlul.
+    inject(ViewportScroller).setOffset([0, 140]);
+  }
+
+  // Cele trei carduri de jos. Textele se schimbă din Contul meu → Pagini → Contact (sau direct pe pagină);
+  // linkurile rămân: portofoliul (site extern), formularul de mai sus și pagina Colaborări.
+  protected readonly columns = computed<InfoColumn[]>(() =>
+    [
+      { href: SITE.social.find((s) => s.icon === 'globe')?.url ?? '' },
+      { fragment: 'formular' },
+      { link: '/colaborari' },
+    ].map((target, i) => ({
+      title: this.c.t(`contact.info.items.${i + 1}.title`),
+      text: this.c.t(`contact.info.items.${i + 1}.text`),
+      cta: this.c.t(`contact.info.items.${i + 1}.cta`),
+      ...target,
+    })),
+  );
 
   protected submit(): void {
     if (this.form.invalid) {

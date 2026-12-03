@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
       // Parametrii din adresă (:slug, ?categorie=) ajung direct în input()-urile paginilor.
       withComponentInputBinding(),
       // La schimbarea paginii, revenim sus.
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
     ),
     { provide: LOCALE_ID, useValue: 'ro' },
     // La fiecare pagină nouă, SeoTitleStrategy pune titlul, descrierea și restul în <head>.

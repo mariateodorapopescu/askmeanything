@@ -8,7 +8,7 @@
   badgeText="Citește blogul" />
 
 <!-- Introducerea, centrată -->
-<section class="intro container" appReveal appEditSection="contact.intro">
+<section id="formular" class="intro container" appReveal appEditSection="contact.intro">
   <h2 data-field="heading">{{ c.t('contact.intro.heading') }}</h2>
   <p data-field="text">{{ c.t('contact.intro.text') }}</p>
 </section>
@@ -49,12 +49,24 @@
 </section>
 
 <!-- Trei coloane cu alte moduri de contact -->
-<section class="info container">
-  @for (col of columns; track col.title) {
+<section class="info container" appEditSection="contact.info">
+  @for (col of columns(); track $index) {
     <div class="info__col" appReveal>
-      <h3>{{ col.title }}</h3>
-      <p>{{ col.text }}</p>
-      <a class="arrow-link" [routerLink]="col.link">{{ col.cta }} <app-icon name="arrow-long" [size]="18" /></a>
+      <h3 [attr.data-field]="'items.' + ($index + 1) + '.title'">{{ col.title }}</h3>
+      <p [attr.data-field]="'items.' + ($index + 1) + '.text'">{{ col.text }}</p>
+      @if (col.href) {
+        <a class="arrow-link" [href]="col.href" target="_blank" rel="noopener">
+          <span [attr.data-field]="'items.' + ($index + 1) + '.cta'">{{ col.cta }}</span> <app-icon name="arrow-long" [size]="18" />
+        </a>
+      } @else if (col.fragment) {
+        <a class="arrow-link" routerLink="." [fragment]="col.fragment">
+          <span [attr.data-field]="'items.' + ($index + 1) + '.cta'">{{ col.cta }}</span> <app-icon name="arrow-long" [size]="18" />
+        </a>
+      } @else {
+        <a class="arrow-link" [routerLink]="col.link">
+          <span [attr.data-field]="'items.' + ($index + 1) + '.cta'">{{ col.cta }}</span> <app-icon name="arrow-long" [size]="18" />
+        </a>
+      }
     </div>
   }
 </section>

@@ -46,7 +46,8 @@ form {
 // Cele trei coloane de sub formular: titlu, text și link cu săgeată.
 .info {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  // Trei carduri pe ecrane late; pe tabletă și telefon trec singure unul sub altul (min. 280px lățime).
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: var(--grid-gap-x);
   padding-block: 96px;
 
@@ -70,10 +71,6 @@ form {
 
 @media (max-width: 749px) {
   .row,
-  .info {
-    grid-template-columns: 1fr;
-  }
-
   .info {
     padding-block: 56px;
   }

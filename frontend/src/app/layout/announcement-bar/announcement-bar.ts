@@ -6,7 +6,7 @@ import { Marquee } from '../../sections/marquee/marquee';
 @Component({
   selector: 'app-announcement-bar',
   imports: [Marquee],
-  template: `<app-marquee [items]="announcements" tone="accent" size="small" />`,
+  template: `<app-marquee [items]="announcements" tone="accent" size="small" [speed]="26" />`,
 })
 export class AnnouncementBar {
   protected readonly announcements = SITE.announcements;

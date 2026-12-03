@@ -45,9 +45,12 @@ export class Home {
     },
   ]);
 
-  protected readonly testimonials: Testimonial[] = [
-    { quote: 'Rezumatele de laborator m-au salvat înainte de colocviu.', name: 'Cititoare 1', image: '/images/reader-1.svg' },
-    { quote: 'Răspunsurile sunt sincere și explicate pe înțelesul tuturor.', name: 'Cititoare 2', image: '/images/reader-2.svg' },
-    { quote: 'Tutorialele chiar merg din prima, pas cu pas.', name: 'Cititor 3', image: '/images/reader-3.svg' },
-  ];
+  // Părerile cititorilor: textele se schimbă din Contul meu → Pagini → Acasă (sau direct pe pagină).
+  protected readonly testimonials = computed<Testimonial[]>(() =>
+    [1, 2, 3].map((n) => ({
+      quote: this.c.t(`home.reviews.items.${n}.quote`),
+      name: this.c.t(`home.reviews.items.${n}.name`),
+      image: `/images/reader-${n}.svg`,
+    })),
+  );
 }

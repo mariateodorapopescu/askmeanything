@@ -16,12 +16,12 @@ export interface Testimonial {
       <div class="container">
         <h2 class="head" appReveal>{{ heading() }}</h2>
         <div class="grid">
-          @for (t of items(); track t.name) {
+          @for (t of items(); track $index) {
             <figure class="quote" appReveal>
               <img [src]="t.image" alt="" width="120" height="120" loading="lazy" />
               <p class="stars" aria-label="5 din 5 stele">★★★★★</p>
-              <blockquote>„{{ t.quote }}”</blockquote>
-              <figcaption>{{ t.name }}</figcaption>
+              <blockquote>„<span [attr.data-field]="'items.' + ($index + 1) + '.quote'">{{ t.quote }}</span>”</blockquote>
+              <figcaption [attr.data-field]="'items.' + ($index + 1) + '.name'">{{ t.name }}</figcaption>
             </figure>
           }
         </div>

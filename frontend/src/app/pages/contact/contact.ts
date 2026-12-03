@@ -1,25 +1,44 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ImageBanner } from '../../sections/image-banner/image-banner';
+import { RouterLink } from '@angular/router';
+import { CollageBanner } from '../../sections/collage-banner/collage-banner';
+import { Icon } from '../../shared/icon/icon';
+
+interface InfoColumn {
+  title: string;
+  text: string;
+  cta: string;
+  link: string;
+}
 
 /**
- * Formularul de contact, făcut cu „Reactive Forms”: regulile de validare
- * (câmp obligatoriu, email valid) stau în TypeScript, nu în HTML.
- * În Faza 2, submit() trimite mesajul la Flask.
+ * Pagina „Contact”, după pagina Contact din temă: banner, „Completează formularul”,
+ * formularul și trei coloane cu alte moduri de contact.
+ *
+ * Formularul e făcut cu „Reactive Forms”: regulile de validare (câmp obligatoriu,
+ * email valid) stau în TypeScript, nu în HTML.
+ * În Faza 2, submit() trimite mesajul la Flask (POST /api/contact).
  */
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, ImageBanner],
+  imports: [ReactiveFormsModule, CollageBanner, RouterLink, Icon],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
 export class Contact {
   protected readonly form = inject(FormBuilder).nonNullable.group({
-    name: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
+    name: [''],
+    email: ['', [Validators.required, Validators.email]], // doar emailul e obligatoriu, ca în temă
+    phone: [''],
     message: ['', [Validators.required, Validators.minLength(10)]],
   });
   protected readonly sent = signal(false);
+
+  protected readonly columns: InfoColumn[] = [
+    { title: 'Unde mă găsești', text: 'Aici poți scrie orașul tău sau locul unde ții ateliere. Textul este temporar.', cta: 'Vezi atelierele', link: '/colaborari' },
+    { title: 'Scrie-mi un email', text: 'Răspund de obicei în două-trei zile. Spune-mi pe scurt ce ai în minte.', cta: 'Trimite un email', link: '/contact' },
+    { title: 'Programează o întâlnire', text: 'Pentru consultanță sau colaborări, alegem împreună o zi și o oră.', cta: 'Programează', link: '/colaborari' },
+  ];
 
   protected submit(): void {
     if (this.form.invalid) {
@@ -30,7 +49,7 @@ export class Contact {
     this.form.reset();
   }
 
-  protected showError(field: 'name' | 'email' | 'message'): boolean {
+  protected showError(field: 'email' | 'message'): boolean {
     const control = this.form.controls[field];
     return control.invalid && control.touched;
   }

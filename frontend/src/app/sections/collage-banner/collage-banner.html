@@ -1,12 +1,19 @@
-<section class="cb">
+<section class="cb" [class.cb--inset]="layout() === 'inset'">
   <img class="cb__img cb__img--left" [src]="leftImage()" alt="" />
+
+  @if (layout() === 'inset') {
+    <!-- Poza mică, pusă peste marginea imaginii mari -->
+    <img class="cb__inset" [src]="rightImage()" alt="" />
+  }
 
   <div class="cb__panel">
     @if (kicker()) { <p class="cb__kicker">{{ kicker() }}</p> }
     <h1 class="cb__title">{{ heading() }}</h1>
   </div>
 
-  <img class="cb__img cb__img--right" [src]="rightImage()" alt="" />
+  @if (layout() === 'three') {
+    <img class="cb__img cb__img--right" [src]="rightImage()" alt="" />
+  }
 
   <!-- Insigna rotundă: textul merge de două ori pe cerc, despărțit de puncte -->
   <a class="cb__badge" [routerLink]="badgeLink()" [attr.aria-label]="badgeText()">

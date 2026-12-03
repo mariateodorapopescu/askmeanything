@@ -1,32 +1,59 @@
-<app-image-banner image="/images/banner.svg" eyebrow="Contact" heading="Scrie-mi" size="small" />
+<app-collage-banner
+  layout="inset"
+  leftImage="/images/post-4.svg"
+  rightImage="/images/post-2.svg"
+  kicker="scrie-mi"
+  heading="Contact"
+  badgeText="Citește blogul" />
 
-<section class="section">
-  <div class="container narrow">
-    <p class="intro">Ai o întrebare sau o idee de articol? Lasă un mesaj și îți răspund în câteva zile.</p>
+<!-- Introducerea, centrată -->
+<section class="intro container">
+  <h2>Completează formularul</h2>
+  <p>Ai o întrebare sau o idee de articol? Lasă un mesaj și îți răspund în câteva zile. Textul este temporar.</p>
+</section>
 
-    @if (sent()) {
-      <p class="thanks" role="status">Mulțumesc! Mesajul a fost trimis.</p>
-    }
+<section class="form-wrap container">
+  @if (sent()) {
+    <p class="thanks" role="status">Mulțumesc! Mesajul a fost trimis.</p>
+  }
 
-    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <div class="row">
-        <div class="field">
-          <label for="c-name">Nume</label>
-          <input id="c-name" formControlName="name" autocomplete="name" [attr.aria-invalid]="showError('name')" />
-          @if (showError('name')) { <p class="error">Scrie-ți numele.</p> }
-        </div>
-        <div class="field">
-          <label for="c-email">Email</label>
-          <input id="c-email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="showError('email')" />
-          @if (showError('email')) { <p class="error">Scrie o adresă de email validă.</p> }
-        </div>
-      </div>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
       <div class="field">
-        <label for="c-message">Mesaj</label>
-        <textarea id="c-message" rows="6" formControlName="message" [attr.aria-invalid]="showError('message')"></textarea>
-        @if (showError('message')) { <p class="error">Mesajul are nevoie de cel puțin 10 caractere.</p> }
+        <input class="field__input" id="c-name" formControlName="name" placeholder=" " autocomplete="name" />
+        <label class="field__label" for="c-name">Nume</label>
       </div>
-      <button type="submit" class="btn">Trimite</button>
-    </form>
-  </div>
+      <div class="field" [class.is-invalid]="showError('email')">
+        <input class="field__input" id="c-email" type="email" formControlName="email" placeholder=" "
+               autocomplete="email" [attr.aria-invalid]="showError('email')" aria-describedby="c-email-error" />
+        <label class="field__label" for="c-email">Email *</label>
+      </div>
+    </div>
+    @if (showError('email')) { <p class="error" id="c-email-error">Scrie o adresă de email validă.</p> }
+
+    <div class="field">
+      <input class="field__input" id="c-phone" type="tel" formControlName="phone" placeholder=" " autocomplete="tel" />
+      <label class="field__label" for="c-phone">Telefon</label>
+    </div>
+
+    <div class="field field--textarea" [class.is-invalid]="showError('message')">
+      <textarea class="field__input" id="c-message" formControlName="message" placeholder=" "
+                [attr.aria-invalid]="showError('message')" aria-describedby="c-message-error"></textarea>
+      <label class="field__label" for="c-message">Mesaj</label>
+    </div>
+    @if (showError('message')) { <p class="error" id="c-message-error">Mesajul are nevoie de cel puțin 10 caractere.</p> }
+
+    <button type="submit" class="btn">Trimite</button>
+  </form>
+</section>
+
+<!-- Trei coloane cu alte moduri de contact -->
+<section class="info container">
+  @for (col of columns; track col.title) {
+    <div class="info__col">
+      <h3>{{ col.title }}</h3>
+      <p>{{ col.text }}</p>
+      <a class="arrow-link" [routerLink]="col.link">{{ col.cta }} <app-icon name="arrow-long" [size]="18" /></a>
+    </div>
+  }
 </section>

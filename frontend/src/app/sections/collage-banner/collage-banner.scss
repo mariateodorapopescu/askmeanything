@@ -2,6 +2,9 @@
   position: relative;
   display: grid;
   grid-template-columns: 27.5% 52% 20.5%;
+  // Rândul are exact înălțimea banner-ului; fără asta, imaginile își impun
+  // înălțimea lor naturală și ies din banner peste secțiunea următoare.
+  grid-template-rows: 100%;
   height: 370px; // înălțimea măsurată în demo
 }
 
@@ -64,9 +67,50 @@
   }
 }
 
+// ── Varianta „inset” (pagina Contact) ──
+// Pozițiile sunt măsurate pe demo, în procente din lățimea banner-ului.
+.cb--inset {
+  grid-template-columns: 34% 66%;
+
+  .cb__inset {
+    position: absolute;
+    top: 5.5%;
+    bottom: 4.5%;
+    left: 27.5%;
+    z-index: 1;
+    width: 17.1%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .cb__title {
+    max-width: none; // „Contact” stă pe un singur rând, ca în demo
+    font-size: clamp(3rem, 7vw, 7rem);
+  }
+
+  .cb__kicker {
+    font-size: clamp(2rem, 4vw, 4.4rem);
+  }
+
+  // Insigna stă pe marginea din stânga a pozei mici.
+  .cb__badge {
+    z-index: 2;
+    left: 27.8%;
+  }
+}
+
 @media (max-width: 749px) {
+  .cb--inset {
+    grid-template-columns: 1fr;
+  }
+
+  .cb__inset {
+    display: none;
+  }
+
   .cb {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     height: auto;
   }
 

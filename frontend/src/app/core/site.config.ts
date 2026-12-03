@@ -101,3 +101,20 @@ export const SITE = {
     { label: 'GitHub', icon: 'github' as const, url: 'https://github.com/mariateodorapopescu' },
   ],
 };
+
+/** Materiile de la Facultate (din meniul de mai sus): eticheta și cuvântul cheie, ex. { label: 'USO', subject: 'uso' }. */
+export const SUBJECTS = (function collect(items: (NavItem | NavLink)[]): { label: string; subject: string }[] {
+  return items.flatMap((i) => [
+    ...("subject" in i && i.subject ? [{ label: i.label, subject: i.subject }] : []),
+    ...(i.children ? collect(i.children) : []),
+  ]);
+})(SITE.nav);
+
+/**
+ * Numele frumoase ale seriilor de articole (cuvântul cheie „serie-...” pus de import/doc_convert.py).
+ * O serie care nu e aici apare cu numele făcut din cuvântul cheie (fără diacritice).
+ */
+export const SERIES_NAMES: Record<string, string> = {
+  'serie-cum-stii-ca-o-relatie-o-sa-dureze': 'Cum știi că o relație o să dureze',
+  'serie-importanta-angajamentului': 'Importanța angajamentului',
+};

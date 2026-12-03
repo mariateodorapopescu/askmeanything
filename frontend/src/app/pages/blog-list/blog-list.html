@@ -10,18 +10,28 @@
   <div class="container">
     <h1 class="blog__title" appReveal>{{ heading() }}</h1>
 
+    <!-- Căutarea: caută în titlu, rezumat, cuvinte cheie și categorie, fără să conteze diacriticele -->
+    <div class="search">
+      <app-icon name="search" [size]="18" />
+      <input class="search__input" type="search" placeholder="Caută în articole…" aria-label="Caută în articole"
+             [value]="term()" (input)="search($any($event.target).value)" />
+      @if (term()) {
+        <button type="button" class="search__clear" (click)="search('')" aria-label="Șterge căutarea">×</button>
+      }
+    </div>
+
     <!-- Bara de filtre: filtre în stânga, sortare și număr de articole în dreapta -->
     <div class="toolbar">
       <div class="toolbar__group">
         <span class="toolbar__label">Filtru:</span>
 
-        <app-filter-dropdown label="Categorie" [summary]="selectedSummary()" (reset)="resetCategories()">
+        <app-filter-dropdown label="Categorie" [summary]="summary(selectedCategories().length)" (reset)="clear(selectedCategories)">
           <ul class="checks">
             @for (cat of categories(); track cat.slug) {
               <li>
                 <label class="check">
                   <input type="checkbox" [checked]="selectedCategories().includes(cat.slug)"
-                         (change)="toggleCategory(cat.slug, $any($event.target).checked)" />
+                         (change)="toggle(selectedCategories, cat.slug, $any($event.target).checked)" />
                   <span>{{ cat.name }} ({{ categoryCounts()[cat.slug] ?? 0 }})</span>
                 </label>
               </li>
@@ -29,7 +39,19 @@
           </ul>
         </app-filter-dropdown>
 
-        <app-filter-dropdown label="Timp de citire" [summary]="'Cel mai lung are ' + longest() + ' min'" (reset)="resetMinutes()">
+        <app-filter-dropdown label="Timp de citire" [summary]="'Cel mai lung are ' + longest() + ' min'" (reset)="resetDurations()">
+          <ul class="checks">
+            @for (d of durations; track d.id) {
+              <li>
+                <label class="check">
+                  <input type="checkbox" [checked]="selectedDurations().includes(d.id)"
+                         (change)="toggle(selectedDurations, d.id, $any($event.target).checked)" />
+                  <span>{{ d.label }} ({{ durationCounts()[d.id] }})</span>
+                </label>
+              </li>
+            }
+          </ul>
+          <p class="range__hint">Sau alege tu intervalul:</p>
           <div class="range">
             <div class="field">
               <input class="field__input" id="min-from" type="number" min="0" placeholder=" "
@@ -43,6 +65,38 @@
             </div>
           </div>
         </app-filter-dropdown>
+
+        @if (subjects().length) {
+          <app-filter-dropdown label="Materie" [summary]="summary(selectedSubjects().length)" (reset)="clear(selectedSubjects)">
+            <ul class="checks checks--columns">
+              @for (s of subjects(); track s.subject) {
+                <li>
+                  <label class="check">
+                    <input type="checkbox" [checked]="selectedSubjects().includes(s.subject)"
+                           (change)="toggle(selectedSubjects, s.subject, $any($event.target).checked)" />
+                    <span>{{ s.label }} ({{ s.count }})</span>
+                  </label>
+                </li>
+              }
+            </ul>
+          </app-filter-dropdown>
+        }
+
+        @if (series().length) {
+          <app-filter-dropdown label="Serie" [summary]="summary(selectedSeries().length)" (reset)="clear(selectedSeries)">
+            <ul class="checks">
+              @for (s of series(); track s.keyword) {
+                <li>
+                  <label class="check">
+                    <input type="checkbox" [checked]="selectedSeries().includes(s.keyword)"
+                           (change)="toggle(selectedSeries, s.keyword, $any($event.target).checked)" />
+                    <span>{{ s.name }} ({{ s.count }} părți)</span>
+                  </label>
+                </li>
+              }
+            </ul>
+          </app-filter-dropdown>
+        }
       </div>
 
       <div class="toolbar__group">
@@ -51,14 +105,28 @@
           <select id="sort" [ngModel]="sort()" (ngModelChange)="changeSort($event)">
             <option value="newest">Cele mai noi</option>
             <option value="oldest">Cele mai vechi</option>
+            <option value="short">Cele mai scurte</option>
+            <option value="long">Cele mai lungi</option>
             <option value="az">Alfabetic, A–Z</option>
             <option value="za">Alfabetic, Z–A</option>
           </select>
           <app-icon name="caret" [size]="14" />
         </span>
-        <span class="toolbar__count">{{ filtered().length }} articole</span>
+        <span class="toolbar__count">{{ filtered().length }} {{ filtered().length === 1 ? 'articol' : 'articole' }}</span>
       </div>
     </div>
+
+    <!-- Filtrele active: click pe „×” scoate unul -->
+    @if (chips().length) {
+      <div class="chips">
+        @for (chip of chips(); track chip.label) {
+          <button type="button" class="chip" (click)="chip.remove()" [attr.aria-label]="'Scoate filtrul ' + chip.label">
+            {{ chip.label }} <span aria-hidden="true">×</span>
+          </button>
+        }
+        <button type="button" class="chips__reset" (click)="resetAll()">Șterge toate filtrele</button>
+      </div>
+    }
 
     @if (visible().length) {
       <div class="grid">

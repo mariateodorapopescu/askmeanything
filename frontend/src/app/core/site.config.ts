@@ -34,6 +34,7 @@ export const SITE = {
         { label: 'Toate articolele', path: '/blog' },
       ],
     },
+    { label: 'Colaborări', path: '/colaborari' },
     { label: 'Despre', path: '/despre' },
     { label: 'Contact', path: '/contact' },
   ] as NavItem[],

@@ -1,0 +1,36 @@
+.steps {
+  padding-block: 48px 72px;
+  background: var(--color-accent);
+  color: var(--color-on-accent-soft);
+  text-align: center;
+}
+
+.steps__heading {
+  margin-bottom: 48px;
+  color: var(--color-on-accent);
+}
+
+.steps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap-x);
+}
+
+// Titlul fiecărui pas: fontul decorativ, cu majuscule.
+.step__title {
+  margin-bottom: 1rem;
+  color: var(--color-on-accent);
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+
+.step p {
+  max-width: 40ch;
+  margin-inline: auto;
+}
+
+@media (max-width: 749px) {
+  .steps__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,16 +4,20 @@ import { Reveal } from '../../shared/reveal/reveal';
 
 /**
  * Imagine + text pe două coloane (în tema originală: secțiunea „bun venit”).
- * tone="accent" pune fundal terracotta și text alb; arch=true dă imaginii formă de arcadă.
+ * tone:
+ *   "plain"  – fără fundal, text închis
+ *   "accent" – toată secțiunea pe terracotta, text alb, buton alb
+ *   "panel"  – textul stă într-un panou bej-maro lângă imagine (blocurile de pe pagina Servicii)
+ * arch=true dă imaginii formă de arcadă.
  */
 @Component({
   selector: 'app-image-with-text',
   imports: [RouterLink, Reveal],
   template: `
-    <section class="iwt" [class.iwt--reverse]="reverse()" [class.iwt--accent]="tone() === 'accent'" [class.iwt--arch]="arch()">
+    <section class="iwt" [class.iwt--reverse]="reverse()" [class.iwt--accent]="tone() === 'accent'" [class.iwt--panel]="tone() === 'panel'" [class.iwt--arch]="arch()">
       <div class="iwt__media"><img [src]="image()" [alt]="imageAlt()" loading="lazy" width="900" height="1100" /></div>
       <div class="iwt__text" appReveal>
-        <span class="eyebrow">{{ eyebrow() }}</span>
+        @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
         <h2>{{ heading() }}</h2>
         <p>{{ text() }}</p>
         @if (cta()) {
@@ -33,6 +37,6 @@ export class ImageWithText {
   readonly cta = input('');
   readonly link = input('/');
   readonly reverse = input(false);
-  readonly tone = input<'plain' | 'accent'>('plain');
+  readonly tone = input<'plain' | 'accent' | 'panel'>('plain');
   readonly arch = input(false);
 }

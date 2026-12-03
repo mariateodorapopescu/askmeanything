@@ -45,8 +45,49 @@
   padding: var(--section-padding-y) var(--page-gutter);
 
   img {
-    max-width: 440px;
+    max-width: 627px; // lățimea arcadei din demo
     margin-inline: auto;
     border-radius: 999px 999px 0 0;
+  }
+}
+
+// Varianta „panel”: imagine și panou colorat, de aceeași înălțime (506px în demo).
+.iwt--panel {
+  align-items: stretch;
+  min-height: 506px;
+  color: var(--color-on-accent-soft);
+
+  h2 {
+    color: var(--color-on-accent);
+  }
+
+  .iwt__media img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .iwt__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: none;
+    margin: 0;
+    padding: 66px 77px; // măsurat în demo
+    background: var(--color-footer);
+  }
+}
+
+@media (max-width: 749px) {
+  .iwt--panel {
+    min-height: 0;
+
+    .iwt__media img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .iwt__text {
+      padding: 40px 24px;
+    }
   }
 }

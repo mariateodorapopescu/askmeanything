@@ -1,0 +1,31 @@
+<!-- Introducerea: titlu și un paragraf, centrate -->
+<section class="intro container">
+  <h1>Colaborări</h1>
+  <p>Pe lângă articole, poți lucra cu mine în câteva feluri. Textul acesta e temporar: aici scrii, pe scurt, ce oferi și pentru cine.</p>
+</section>
+
+<!-- Trei blocuri imagine + panou, alternate: imaginea stânga, dreapta, stânga -->
+<div class="offers container">
+  @for (offer of offers; track offer.title; let odd = $odd) {
+    <app-image-with-text
+      tone="panel"
+      [reverse]="odd"
+      [image]="offer.image"
+      [heading]="offer.title"
+      [text]="offer.text"
+      cta="SCRIE-MI"
+      link="/contact" />
+  }
+</div>
+
+<app-steps heading="Cum funcționează" [steps]="steps" />
+
+<div class="container">
+  <app-image-with-text
+    image="/images/about.svg"
+    [arch]="true"
+    heading="Omul din spatele jurnalului"
+    text="Câteva rânduri despre tine: ce te-a adus aici și de ce îți place să-i ajuți pe alții. Textul este temporar."
+    cta="CITEȘTE MAI MULT"
+    link="/despre" />
+</div>

@@ -10,6 +10,7 @@ export const routes: Routes = [
   { path: 'blog', loadComponent: () => import('./pages/blog-list/blog-list').then((m) => m.BlogList), title: 'Blog · Jurnal Boho' },
   { path: 'blog/:slug', loadComponent: () => import('./pages/post/post').then((m) => m.PostPage), title: 'Articol · Jurnal Boho' },
   { path: 'despre', loadComponent: () => import('./pages/about/about').then((m) => m.About), title: 'Despre · Jurnal Boho' },
+  { path: 'colaborari', loadComponent: () => import('./pages/collaborations/collaborations').then((m) => m.Collaborations), title: 'Colaborări · Jurnal Boho' },
   { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact), title: 'Contact · Jurnal Boho' },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },
 ];

@@ -34,6 +34,8 @@
 }
 
 .cb__title {
+  font-family: var(--font-heading);
+  line-height: 1;
   max-width: 9ch; // titlul se rupe pe două rânduri, ca în demo
   margin: 0;
   color: var(--color-on-accent);

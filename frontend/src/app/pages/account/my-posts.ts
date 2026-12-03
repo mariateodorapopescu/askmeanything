@@ -1,7 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Post } from '../../core/models/post';
 import { PostsService } from '../../core/services/posts.service';
@@ -21,9 +20,8 @@ type SortKey = 'newest' | 'views' | 'clicks';
   templateUrl: './my-posts.html',
   styleUrl: './my-posts.scss',
 })
-export class MyPosts implements OnInit, OnDestroy {
+export class MyPosts implements OnInit {
   private readonly postsService = inject(PostsService);
-  private readonly meta = inject(Meta);
 
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
   private readonly posts = signal<Post[]>([]);
@@ -43,13 +41,9 @@ export class MyPosts implements OnInit, OnDestroy {
   }));
 
   ngOnInit(): void {
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
     this.reload();
   }
 
-  ngOnDestroy(): void {
-    this.meta.removeTag("name='robots'");
-  }
 
   protected remove(post: Post): void {
     // confirm() e fereastra simplă a browserului cu „OK / Anulează”.

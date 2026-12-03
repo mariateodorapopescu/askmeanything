@@ -19,7 +19,8 @@
       <!-- Textul, centrat peste colaj -->
       <div class="hero__content" appReveal>
         @if (slide.eyebrow) { <span class="eyebrow">{{ slide.eyebrow }}</span> }
-        <h2 class="hero__title">{{ slide.title }}</h2>
+        <!-- Primul slide are H1 (titlul principal al paginii, important pentru SEO); celelalte, H2. -->
+        @if (i === 0) { <h1 class="hero__title">{{ slide.title }}</h1> } @else { <h2 class="hero__title">{{ slide.title }}</h2> }
         @if (slide.text) { <p class="hero__text">{{ slide.text }}</p> }
         @if (slide.cta && slide.link) {
           <a class="hero__link" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>

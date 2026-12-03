@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SITE } from './core/site.config';
+import { SeoService } from './core/seo/seo.service';
 import { RouterOutlet } from '@angular/router';
 import { AnnouncementBar } from './layout/announcement-bar/announcement-bar';
 import { Footer } from './layout/footer/footer';
@@ -26,4 +28,36 @@ import { Header } from './layout/header/header';
     main:focus { outline: none; }
   `,
 })
-export class App {}
+export class App {
+  constructor() {
+    // Date structurate pentru tot site-ul: ce e site-ul, cine îl scrie și cum se caută în el.
+    // Google și asistenții AI le folosesc ca să înțeleagă despre ce e blogul.
+    const seo = inject(SeoService);
+    seo.setJsonLd('site', {
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE.url}/#website`,
+          url: SITE.url,
+          name: SITE.name,
+          description: SITE.description,
+          inLanguage: 'ro-RO',
+          publisher: { '@id': `${SITE.url}/#author` },
+          // Spune motoarelor de căutare cum se face o căutare pe site.
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${SITE.url}/blog?cauta={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        },
+        {
+          '@type': 'Person',
+          '@id': `${SITE.url}/#author`,
+          name: SITE.author,
+          url: `${SITE.url}/despre`,
+          sameAs: SITE.social.map((s) => s.url),
+        },
+      ],
+    });
+  }
+}

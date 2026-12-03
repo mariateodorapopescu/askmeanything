@@ -1,7 +1,6 @@
-import { Component, computed, effect, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { Post } from '../../core/models/post';
 import { PostsService } from '../../core/services/posts.service';
@@ -23,10 +22,9 @@ import { PostsService } from '../../core/services/posts.service';
   templateUrl: './post-editor.html',
   styleUrl: './post-editor.scss',
 })
-export class PostEditor implements OnInit, OnDestroy {
+export class PostEditor {
   private readonly postsService = inject(PostsService);
   private readonly router = inject(Router);
-  private readonly meta = inject(Meta);
 
   /** Vine din adresă (/cont/articole/<slug>/editeaza). Lipsește la articol nou. */
   readonly slug = input<string>();
@@ -89,13 +87,7 @@ export class PostEditor implements OnInit, OnDestroy {
     this.form.controls.content.valueChanges.subscribe((v) => this.contentText.set(v));
   }
 
-  ngOnInit(): void {
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
-  }
 
-  ngOnDestroy(): void {
-    this.meta.removeTag("name='robots'");
-  }
 
   protected onSlugInput(): void {
     this.slugEditedByHand = true;

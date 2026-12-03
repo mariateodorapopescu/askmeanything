@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { afterNextRender, Component, inject } from '@angular/core';
+import { SeoService } from '../../core/seo/seo.service';
 import { Faq, FaqItem } from '../../sections/faq/faq';
 
 /** Pagina „Întrebări” (în tema originală: pagina FAQ). Răspunsurile sunt temporare. */
@@ -6,6 +7,8 @@ import { Faq, FaqItem } from '../../sections/faq/faq';
   selector: 'app-faq-page',
   imports: [Faq],
   template: `
+    <!-- Titlul paginii: invizibil pe ecran (ca în demo), dar citit de Google și de cititoarele de ecran. -->
+    <h1 class="visually-hidden">Întrebări frecvente</h1>
     <div class="container groups">
       <app-faq heading="Întrebări despre blog" [items]="blog" />
       <app-faq heading="Întrebări despre colaborări" [items]="collaborations" />
@@ -18,6 +21,23 @@ import { Faq, FaqItem } from '../../sections/faq/faq';
   `,
 })
 export class FaqPage {
+  constructor() {
+    // FAQPage: întrebările și răspunsurile ca date structurate. Google nu le mai arată
+    // ca „rich result” din 2026, dar ajută alți asistenți AI să găsească răspunsul exact.
+    // afterNextRender: le punem după ce pagina e afișată (după ce s-a terminat schimbarea de pagină).
+    const seo = inject(SeoService);
+    afterNextRender(() => {
+      seo.setJsonLd('faq', {
+        '@type': 'FAQPage',
+        mainEntity: [...this.blog, ...this.collaborations].map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      });
+    });
+  }
+
   protected readonly blog: FaqItem[] = [
     { question: 'Cât de des apar articole noi?', answer: 'Aici scrii ritmul tău, de exemplu un articol nou în fiecare joi. Textul este temporar.' },
     { question: 'Pot folosi pozele de pe blog?', answer: 'Spune ce permiți: de exemplu, poți distribui pozele cu link către articol.' },

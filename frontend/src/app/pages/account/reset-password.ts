@@ -1,6 +1,5 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 /**
@@ -32,20 +31,13 @@ import { RouterLink } from '@angular/router';
   `,
   styles: `.reset__intro { margin: -1.5rem 0 0.5rem; text-align: center; }`,
 })
-export class ResetPassword implements OnInit, OnDestroy {
+export class ResetPassword {
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
   });
   protected readonly sent = signal(false);
-  private readonly meta = inject(Meta);
 
-  ngOnInit(): void {
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
-  }
 
-  ngOnDestroy(): void {
-    this.meta.removeTag("name='robots'");
-  }
 
   protected submit(): void {
     if (this.form.invalid) {

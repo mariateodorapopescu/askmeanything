@@ -20,6 +20,11 @@ export interface NavItem {
 export const SITE = {
   name: 'Jurnal Boho',
   tagline: 'Casă, stil și lucruri făcute cu grijă',
+  // Adresa finală a site-ului. SCHIMB-O când ai domeniul: o folosesc Google și rețelele sociale.
+  url: 'https://jurnalboho.ro',
+  description: 'Un jurnal despre casă, stil și lucruri făcute cu grijă: idei de decor, proiecte handmade și sfaturi simple.',
+  author: 'Autoarea', // numele tău, cum vrei să apară la articole
+  defaultImage: '/images/hero-1.svg', // imaginea arătată când distribui un link (ideal 1200×630, JPG/PNG)
   announcements: ['Articol nou în fiecare joi', 'Abonează-te la newsletter', 'Idei de cadouri făcute de mână'],
   // „Categorii” e un dropdown, ca „Shop” din temă.
   nav: [

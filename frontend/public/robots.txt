@@ -1,0 +1,27 @@
+# robots.txt: le spune roboților ce pot citi de pe site.
+# Totul e permis, în afară de paginile private (cont, autentificare).
+
+User-agent: *
+Allow: /
+Disallow: /cont
+Disallow: /autentificare
+Disallow: /inregistrare
+Disallow: /resetare-parola
+
+# Roboții asistenților AI. Îi lăsăm să citească blogul, ca articolele să poată fi
+# citate în răspunsuri (ChatGPT, Claude, Perplexity, Gemini). Dacă vreodată nu mai vrei,
+# schimbă „Allow: /” în „Disallow: /” la cel pe care vrei să-l oprești.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /cont
+Disallow: /autentificare
+
+# SCHIMBĂ adresa când ai domeniul.
+Sitemap: https://jurnalboho.ro/sitemap.xml

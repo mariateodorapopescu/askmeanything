@@ -8,7 +8,12 @@
 
   <div class="cb__panel" appReveal>
     @if (kicker()) { <p class="cb__kicker">{{ kicker() }}</p> }
-    <h1 class="cb__title">{{ heading() }}</h1>
+    <!-- O pagină are un singur H1. Pe Blog, H1-ul e titlul listei, deci aici punem un paragraf. -->
+    @if (headingIsH1()) {
+      <h1 class="cb__title">{{ heading() }}</h1>
+    } @else {
+      <p class="cb__title">{{ heading() }}</p>
+    }
   </div>
 
   @if (layout() === 'three') {

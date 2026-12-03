@@ -1,6 +1,5 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 /**
@@ -47,7 +46,7 @@ import { RouterLink } from '@angular/router';
     </form>
   `,
 })
-export class Register implements OnInit, OnDestroy {
+export class Register {
   protected readonly form = inject(FormBuilder).nonNullable.group({
     firstName: [''],
     lastName: [''],
@@ -55,16 +54,8 @@ export class Register implements OnInit, OnDestroy {
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
   protected readonly submitted = signal(false);
-  private readonly meta = inject(Meta);
 
-  ngOnInit(): void {
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
-  }
 
-  ngOnDestroy(): void {
-    // Când pleci de pe pagină, scoatem eticheta, ca celelalte pagini să apară în Google.
-    this.meta.removeTag("name='robots'");
-  }
 
   protected submit(): void {
     if (this.form.invalid) {

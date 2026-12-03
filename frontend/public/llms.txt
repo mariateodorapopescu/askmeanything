@@ -1,0 +1,20 @@
+# Jurnal Boho
+
+> Un jurnal în limba română despre casă, stil și lucruri făcute cu grijă: idei de decor pentru casă, proiecte handmade simple, explicate pas cu pas, și sfaturi de stil.
+
+Fișierul ăsta (llms.txt) e un rezumat al site-ului pentru asistenții AI care îl citesc.
+Google Search nu îl folosește; alte unelte AI pot să-l folosească.
+
+## Pagini principale
+
+- [Blog](https://jurnalboho.ro/blog): toate articolele, pe categorii (Casă, Stil, Handmade)
+- [Despre](https://jurnalboho.ro/despre): cine scrie blogul și de ce
+- [Colaborări](https://jurnalboho.ro/colaborari): ateliere, consultanță, colaborări cu branduri
+- [Întrebări frecvente](https://jurnalboho.ro/intrebari): răspunsuri despre blog și colaborări
+- [Contact](https://jurnalboho.ro/contact)
+
+## Categorii
+
+- [Casă](https://jurnalboho.ro/blog?categorie=casa): idei pentru camere calde și luminoase
+- [Stil](https://jurnalboho.ro/blog?categorie=stil): haine, culori și combinații simple
+- [Handmade](https://jurnalboho.ro/blog?categorie=handmade): proiecte mici, făcute cu mâna

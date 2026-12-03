@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml: lista paginilor publice, pentru Google și Bing.
+     Acum e scrisă de mână. În Faza 2 o generează Flask din MongoDB (cu articolele noi). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jurnalboho.ro</loc></url>
+  <url><loc>https://jurnalboho.ro/blog</loc></url>
+  <url><loc>https://jurnalboho.ro/despre</loc></url>
+  <url><loc>https://jurnalboho.ro/colaborari</loc></url>
+  <url><loc>https://jurnalboho.ro/galerie</loc></url>
+  <url><loc>https://jurnalboho.ro/intrebari</loc></url>
+  <url><loc>https://jurnalboho.ro/contact</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/zece-idei-pentru-un-living-cald</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/paleta-de-culori-a-toamnei</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/cum-alegi-plantele-de-interior</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/un-cos-din-sfoara-in-o-dupa-amiaza</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/garderoba-capsula-in-cinci-pasi</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/lumina-naturala-in-camere-mici</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/lumanari-din-ceara-de-soia</loc></url>
+  <url><loc>https://jurnalboho.ro/blog/texturi-care-se-potrivesc</loc></url>
+</urlset>

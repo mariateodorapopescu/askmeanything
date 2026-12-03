@@ -1,7 +1,6 @@
-import { Component, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { AuthService } from '../../core/auth/auth.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
 /**
@@ -46,27 +45,18 @@ import { Router, RouterLink } from '@angular/router';
     </form>
   `,
 })
-export class Login implements OnInit, OnDestroy {
+export class Login {
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
   protected readonly submitted = signal(false);
-  private readonly meta = inject(Meta);
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   // Unde te duc după login (vine din adresă: ?inapoi=/cont/articole).
   readonly inapoi = input<string>();
 
-  ngOnInit(): void {
-    // Îi spunem lui Google să nu pună pagina în rezultatele căutării.
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
-  }
 
-  ngOnDestroy(): void {
-    // Când pleci de pe pagină, scoatem eticheta, ca celelalte pagini să apară în Google.
-    this.meta.removeTag("name='robots'");
-  }
 
   protected submit(): void {
     if (this.form.invalid) {

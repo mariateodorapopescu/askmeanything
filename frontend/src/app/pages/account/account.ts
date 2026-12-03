@@ -1,5 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { Icon } from '../../shared/icon/icon';
@@ -48,8 +47,7 @@ import { Reveal } from '../../shared/reveal/reveal';
     @media (max-width: 749px) { .account__grid { flex-direction: column; margin-top: 2.5rem; } }
   `,
 })
-export class Account implements OnInit, OnDestroy {
-  private readonly meta = inject(Meta);
+export class Account {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
@@ -58,11 +56,5 @@ export class Account implements OnInit, OnDestroy {
     this.router.navigate(['/autentificare']);
   }
 
-  ngOnInit(): void {
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
-  }
 
-  ngOnDestroy(): void {
-    this.meta.removeTag("name='robots'");
-  }
 }

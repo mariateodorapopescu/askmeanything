@@ -25,4 +25,5 @@ export class CollageBanner {
   readonly badgeText = input('Citește acum'); // textul de pe cercul insignei
   readonly badgeLink = input('/blog');
   readonly layout = input<'three' | 'inset'>('three');
+  readonly headingIsH1 = input(true);
 }

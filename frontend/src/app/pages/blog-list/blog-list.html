@@ -9,6 +9,56 @@
   <div class="container">
     <h1 class="blog__title">{{ heading() }}</h1>
 
+    <!-- Bara de filtre: filtre în stânga, sortare și număr de articole în dreapta -->
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <span class="toolbar__label">Filtru:</span>
+
+        <app-filter-dropdown label="Categorie" [summary]="selectedSummary()" (reset)="resetCategories()">
+          <ul class="checks">
+            @for (cat of categories(); track cat.slug) {
+              <li>
+                <label class="check">
+                  <input type="checkbox" [checked]="selectedCategories().includes(cat.slug)"
+                         (change)="toggleCategory(cat.slug, $any($event.target).checked)" />
+                  <span>{{ cat.name }} ({{ categoryCounts()[cat.slug] ?? 0 }})</span>
+                </label>
+              </li>
+            }
+          </ul>
+        </app-filter-dropdown>
+
+        <app-filter-dropdown label="Timp de citire" [summary]="'Cel mai lung are ' + longest() + ' min'" (reset)="resetMinutes()">
+          <div class="range">
+            <div class="field">
+              <input class="field__input" id="min-from" type="number" min="0" placeholder=" "
+                     [value]="minMinutes() ?? ''" (input)="setMinutes('min', $any($event.target).value)" />
+              <label class="field__label" for="min-from">De la (min)</label>
+            </div>
+            <div class="field">
+              <input class="field__input" id="min-to" type="number" min="0" placeholder=" "
+                     [value]="maxMinutes() ?? ''" (input)="setMinutes('max', $any($event.target).value)" />
+              <label class="field__label" for="min-to">Până la (min)</label>
+            </div>
+          </div>
+        </app-filter-dropdown>
+      </div>
+
+      <div class="toolbar__group">
+        <label class="toolbar__label" for="sort">Sortează:</label>
+        <span class="select">
+          <select id="sort" [ngModel]="sort()" (ngModelChange)="changeSort($event)">
+            <option value="newest">Cele mai noi</option>
+            <option value="oldest">Cele mai vechi</option>
+            <option value="az">Alfabetic, A–Z</option>
+            <option value="za">Alfabetic, Z–A</option>
+          </select>
+          <app-icon name="caret" [size]="14" />
+        </span>
+        <span class="toolbar__count">{{ filtered().length }} articole</span>
+      </div>
+    </div>
+
     @if (visible().length) {
       <div class="grid">
         @for (post of visible(); track post.slug) {
@@ -16,7 +66,7 @@
         }
       </div>
     } @else {
-      <p class="empty">Nu am găsit articole. Încearcă alt cuvânt sau altă categorie.</p>
+      <p class="empty">Nu am găsit articole. Încearcă alt cuvânt sau alte filtre.</p>
     }
 
     <app-pagination [current]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />

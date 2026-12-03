@@ -22,3 +22,81 @@
 .empty {
   text-align: center;
 }
+
+// ── Bara de filtre ──
+.toolbar {
+  position: relative; // panourile filtrelor se poziționează față de bară pe telefon
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.toolbar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+}
+
+// „Filtru:” și „Sortează:” în fontul decorativ, mai mici.
+.toolbar__label,
+.toolbar__count {
+  color: var(--color-text-soft);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+}
+
+// Căsuțele de bifat: pătrate simple, cu chenar subțire.
+.checks {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-text);
+  }
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  color: var(--color-text);
+}
+
+// Lista de sortare: fără chenar, cu săgeata noastră în locul celei a browserului.
+.select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  select {
+    padding: 0.5rem 1.5rem 0.5rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  app-icon {
+    position: absolute;
+    right: 0;
+    pointer-events: none;
+  }
+}

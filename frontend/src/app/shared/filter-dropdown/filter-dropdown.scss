@@ -1,0 +1,84 @@
+:host {
+  position: relative;
+  display: inline-block;
+}
+
+.fd__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+.fd__caret {
+  transition: transform var(--transition-fast);
+
+  [aria-expanded='true'] > & {
+    transform: rotate(180deg);
+  }
+}
+
+// Panoul: fundalul paginii, chenar subțire, umbră discretă (ca în demo).
+.fd__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: -15px;
+  z-index: 20;
+  min-width: 432px;
+  border: var(--border-width) solid rgba(35, 34, 34, 0.1);
+  background: var(--color-bg);
+  box-shadow: 0 4px 5px rgba(18, 18, 18, 0.05);
+  animation: fd-open 0.2s ease;
+}
+
+.fd__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 25px;
+  border-bottom: var(--border-width) solid rgba(35, 34, 34, 0.1);
+}
+
+.fd__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.fd__body {
+  padding: 18px 25px;
+}
+
+@keyframes fd-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+
+// Pe telefon, panoul se întinde pe toată lățimea barei de filtre
+// (care are position: relative), ca să nu iasă din ecran.
+@media (max-width: 749px) {
+  :host {
+    position: static;
+  }
+
+  .fd__panel {
+    right: 0;
+    left: 0;
+    min-width: 0;
+  }
+}

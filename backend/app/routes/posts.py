@@ -164,6 +164,8 @@ def admin_get(slug: str):
     doc = get_db().posts.find_one({"slug": _check_slug(slug)})
     if not doc:
         abort(404, description="Articolul nu există.")
+    # Și varianta HTML, curățată exact ca pe site: pentru previzualizarea din editor.
+    doc["content_html"] = render_markdown(doc.get("content", ""))
     return jsonify(_public(doc))
 
 

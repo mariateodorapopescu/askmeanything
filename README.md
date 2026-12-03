@@ -80,6 +80,18 @@ API-ul e la http://localhost:5000/api (de ex. http://localhost:5000/api/posts). 
 - **Cache pe server (Redis)**: lista de articole stă în Redis 1 minut, iar un articol deschis 5 minute; la orice modificare din admin, cache-ul se golește singur.
 - **Mai multe procese**: `gunicorn` cu 4 procese, care împart același Redis (deci și aceleași limite de cereri).
 
+## API-ul, din programe (curl, Postman, scripturi)
+
+Tot ce faci pe site poți face și din programe, cu o **cheie API** (Contul meu → Chei API).
+Exemplele cu `curl` și Python, lista rutelor și codurile de răspuns sunt în [`docs/api.md`](docs/api.md).
+Pentru Postman, importă [`docs/postman_collection.json`](docs/postman_collection.json).
+
+Testul de securitate încearcă atacurile obișnuite (injecții, cod strecurat, fișiere deghizate, ghicitul parolei) și spune dacă sunt blocate:
+
+```bash
+cd backend && .venv/bin/python scripts/security_check.py
+```
+
 ## Newsletterul
 
 Cum merge, pe scurt:

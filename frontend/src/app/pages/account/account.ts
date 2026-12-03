@@ -28,6 +28,9 @@ import { Reveal } from '../../shared/reveal/reveal';
             <h2 class="account__second">Statistici</h2>
             <p>Vizualizări, click-uri, de unde vin cititorii, abonați și churn.</p>
             <a class="account__link" routerLink="/cont/statistici">Vezi statisticile</a>
+            <h2 class="account__second">Chei API</h2>
+            <p>Pentru curl, Postman sau scripturi care publică articole fără browser.</p>
+            <a class="account__link" routerLink="/cont/chei-api">Gestionează cheile</a>
           </div>
         } @else {
           <div>

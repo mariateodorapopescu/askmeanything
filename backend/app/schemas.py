@@ -114,6 +114,11 @@ class EventIn(Strict):
     landing: bool = False
 
 
+class ApiKeyIn(Strict):
+    name: str = Field(min_length=1, max_length=60)  # ca să știi la ce o folosești, ex. „script de import”
+    scope: Literal["read", "write"] = "read"
+
+
 class LoginIn(Strict):
     email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
     password: str = Field(min_length=1, max_length=200)

@@ -1,15 +1,63 @@
-"""Decorator pentru rutele de administrare: cer token valid ȘI rolul „admin”."""
-from datetime import timezone
+"""Cine are voie la rutele de administrare.
+
+Două feluri de a dovedi că ești administratoarea:
+  1. din browser: sesiunea din cookie (JWT) + antetul CSRF;
+  2. din programe (curl, Postman, scripturi): o cheie API în antetul
+     „Authorization: Bearer ama_...”. Cheia are drept fie doar de citire (GET),
+     fie și de scriere. Fără cookie-uri, deci fără risc de CSRF.
+"""
+import hashlib
+from datetime import datetime, timezone
 from functools import wraps
 
-from flask import abort
+from flask import abort, g, request
 from flask_jwt_extended import get_jwt, verify_jwt_in_request
+
+API_KEY_PREFIX = "ama_"
+READ_METHODS = {"GET", "HEAD", "OPTIONS"}
+
+
+def hash_key(key: str) -> str:
+    return hashlib.sha256(key.encode()).hexdigest()
+
+
+def _check_api_key(key: str) -> None:
+    from .db import get_db
+
+    db = get_db()
+    doc = db.api_keys.find_one({"hash": hash_key(key), "revoked_at": None})
+    if not doc:
+        abort(401, description="Cheie API greșită sau revocată.")
+    owner = db.users.find_one({"_id": doc["user_id"]}, {"role": 1})
+    if not owner or owner.get("role") != "admin":
+        abort(403, description="Cheia nu mai aparține unui administrator.")
+    if doc["scope"] == "read" and request.method not in READ_METHODS:
+        abort(403, description="Cheia are doar drept de citire.")
+    db.api_keys.update_one({"_id": doc["_id"]}, {"$set": {"last_used_at": datetime.now(timezone.utc)}})
+    g.api_key = doc
 
 
 def admin_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
-        verify_jwt_in_request()  # token valid + antet CSRF la cererile care schimbă ceva
+        auth = request.headers.get("Authorization", "")
+        if auth.startswith(f"Bearer {API_KEY_PREFIX}"):
+            _check_api_key(auth.removeprefix("Bearer ").strip())
+        else:
+            verify_jwt_in_request()  # token valid + antet CSRF la cererile care schimbă ceva
+            if get_jwt().get("role") != "admin":
+                abort(403, description="Doar administratorul poate face asta.")
+        return fn(*args, **kwargs)
+
+    return wrapper
+
+
+def session_admin_required(fn):
+    """Doar din browser, cu sesiune (nu cu cheie API). Folosit la gestionarea cheilor:
+    o cheie furată nu poate crea alte chei."""
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        verify_jwt_in_request()
         if get_jwt().get("role") != "admin":
             abort(403, description="Doar administratorul poate face asta.")
         return fn(*args, **kwargs)

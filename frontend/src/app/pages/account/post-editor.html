@@ -103,7 +103,12 @@
 
       <div class="panel">
         <h2>Imagine</h2>
-        <img class="editor__preview" [src]="image()" alt="" />
+        <img class="editor__preview" [src]="preview()" alt="" />
+        @if (!image()) {
+          <p class="editor__hint">Fără poză, articolul primește ilustrația categoriei (ca aici).</p>
+        } @else {
+          <button type="button" class="editor__remove" (click)="image.set('')">Scoate poza (folosește ilustrația)</button>
+        }
         <label class="btn btn--outline editor__upload">
           {{ uploading() ? 'Se încarcă…' : 'Alege o imagine' }}
           <input type="file" accept="image/*" (change)="onImagePicked($event)" />

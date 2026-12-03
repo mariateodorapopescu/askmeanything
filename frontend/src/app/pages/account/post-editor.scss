@@ -188,3 +188,15 @@
 .editor__error--top {
   margin: -0.5rem 0 1.5rem;
 }
+
+.editor__remove {
+  margin: 0.5rem 0 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}

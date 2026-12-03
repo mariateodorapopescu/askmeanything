@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Post } from '../../core/models/post';
 import { PostInput, PostsService } from '../../core/services/posts.service';
+import { defaultImage } from '../../core/categories';
 
 /**
  * Editorul de articole: /cont/articole/nou (articol nou) și
@@ -48,7 +49,11 @@ export class PostEditor implements OnInit {
   });
 
   protected readonly keywords = signal<string[]>([]);
-  protected readonly image = signal('/images/post-1.svg');
+  /** Poza încărcată ('' = fără poză: se folosește ilustrația categoriei). */
+  protected readonly image = signal('');
+  private readonly categoryValue = signal('');
+  /** Ce se vede în previzualizare: poza ta sau imaginea implicită a categoriei. */
+  protected readonly preview = computed(() => this.image() || defaultImage(this.categoryValue()));
   protected readonly imageError = signal('');
   protected readonly slugTaken = signal(false);
 
@@ -84,7 +89,9 @@ export class PostEditor implements OnInit {
       featured: !!p.featured,
     });
     this.keywords.set([...p.keywords]);
-    this.image.set(p.image);
+    // Imaginile implicite (ilustrațiile) nu se salvează: articolul rămâne „fără poză”.
+    this.image.set(p.image.startsWith('/images/default/') ? '' : p.image);
+    this.categoryValue.set(p.category);
     this.contentText.set(p.content);
     this.slugEditedByHand = true; // la editare, nu schimbăm adresa singuri
   }
@@ -94,6 +101,7 @@ export class PostEditor implements OnInit {
       if (!this.slugEditedByHand) this.form.controls.slug.setValue(PostsService.slugify(title));
     });
     this.form.controls.content.valueChanges.subscribe((v) => this.contentText.set(v));
+    this.form.controls.category.valueChanges.subscribe((v) => this.categoryValue.set(v));
   }
 
 
@@ -176,7 +184,7 @@ export class PostEditor implements OnInit {
       category: v.category,
       excerpt: v.excerpt,
       content: v.content,
-      image: this.image().startsWith('/') ? this.image() : '',
+      image: this.image().startsWith('/uploads/') || this.image().startsWith('/images/post-') ? this.image() : '',
       image_alt: v.imageAlt || v.title,
       featured: v.featured,
       keywords: this.keywords(),

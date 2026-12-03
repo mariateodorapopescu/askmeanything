@@ -106,6 +106,13 @@ def _send_new_post(post: dict) -> None:
     db = get_db()
     site = current_app.config["SITE_URL"].rstrip("/")
     image = post.get("image") or ""
+    if not image or image.endswith(".svg"):
+        # Fără poză (sau cu o ilustrație SVG, pe care Gmail și Outlook n-o arată):
+        # folosim ilustrația categoriei, în varianta JPG.
+        category = post.get("category") or "articol"
+        image = f"/images/default/{category}-email.jpg"
+    elif image.startswith("/uploads/") and image.endswith(".webp"):
+        image = image.rsplit("/", 1)[0] + "/email.jpg"  # copia JPG făcută la încărcare
     context_post = {
         "title": post["title"],
         "excerpt": post.get("excerpt", ""),

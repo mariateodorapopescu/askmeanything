@@ -37,7 +37,7 @@ export const SITE = {
   description:
     'Ask Me Anything: blogul unei studente la master la Poli. Întrebări și răspunsuri, story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predau.',
   author: 'PMT', // numele tău, cum vrei să apară la articole
-  defaultImage: '/images/hero-1.svg', // imaginea arătată când distribui un link (ideal 1200×630, JPG/PNG)
+  defaultImage: '/images/og-default.jpg', // imaginea arătată când distribui un link (1200×630, JPG: rețelele nu arată SVG)
   announcements: ['Ask me anything', 'Articole noi în fiecare săptămână', 'Rezumate de laborator în School', 'Abonează-te la newsletter'],
   // Textul din footer, la „Cine sunt eu?” (preluat de pe prima versiune a blogului).
   about:

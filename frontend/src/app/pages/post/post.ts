@@ -1,3 +1,5 @@
+import { defaultImageJpg } from '../../core/categories';
+import { Post } from '../../core/models/post';
 import { DatePipe } from '@angular/common';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -13,6 +15,14 @@ import { Icon } from '../../shared/icon/icon';
  * input() „slug” vine direct din adresă. Când slug-ul se schimbă,
  * switchMap cere automat articolul nou de la serviciu.
  */
+/** Imaginea pentru distribuire: poza articolului sau, dacă e o ilustrație SVG, varianta JPG a categoriei. */
+function shareImage(p: Post): string {
+  if (p.image.endsWith('.svg')) return defaultImageJpg(p.category);
+  // Pozele încărcate sunt WebP; serverul face la încărcare și o copie JPG (email.jpg).
+  if (p.image.startsWith('/uploads/') && p.image.endsWith('.webp')) return p.image.replace(/[^/]+$/, 'email.jpg');
+  return p.image;
+}
+
 @Component({
   selector: 'app-post',
   imports: [RouterLink, DatePipe, Icon],
@@ -44,7 +54,8 @@ export class PostPage {
         title: p.title,
         description: p.excerpt,
         path,
-        image: p.image,
+        // Rețelele sociale nu arată SVG: pentru imaginile implicite trimitem varianta JPG.
+        image: shareImage(p),
         type: 'article',
         publishedTime: p.publishedAt,
         keywords: p.keywords,
@@ -57,7 +68,7 @@ export class PostPage {
         mainEntityOfPage: `${SITE.url}${path}`,
         headline: p.title,
         description: p.excerpt,
-        image: seo.absolute(p.image),
+        image: seo.absolute(shareImage(p)),
         datePublished: p.publishedAt,
         dateModified: p.publishedAt,
         author: { '@id': `${SITE.url}/#author`, '@type': 'Person', name: p.author },

@@ -57,6 +57,11 @@ def upload_image():
         copy.save(os.path.join(folder, name), "WEBP", quality=80, method=6)  # salvarea nouă nu păstrează EXIF
         sizes.append((copy.width, f"/uploads/{folder_id}/{name}"))
 
+    # Încă o copie, JPG de 800 px, pentru emailuri și rețele sociale (Outlook nu arată WebP).
+    email_copy = image.convert("RGB")
+    email_copy.thumbnail((800, 3200))
+    email_copy.save(os.path.join(folder, "email.jpg"), "JPEG", quality=82, optimize=True)
+
     largest = sizes[-1][1]
     return jsonify(
         src=largest,

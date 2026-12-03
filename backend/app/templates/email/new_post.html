@@ -3,8 +3,8 @@
 {% set preheader = post.excerpt %}
 {% set band = "Articol nou ✶ ask me anything" %}
 {% block content %}
-{% if post.image and not post.image.endswith('.svg') %}
-{#- Pozele SVG nu apar în Gmail și Outlook, așa că le sărim; pozele încărcate de tine sunt WebP/JPG. -#}
+{% if post.image %}
+{#- Imaginea: poza ta (în JPG, pentru că Outlook nu arată WebP) sau ilustrația JPG a categoriei. -#}
 <tr>
   <td align="center" class="px" style="padding:0 40px 28px;">
     <a href="{{ post.url }}"><img src="{{ post.image }}" alt="{{ post.image_alt }}" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;"></a>

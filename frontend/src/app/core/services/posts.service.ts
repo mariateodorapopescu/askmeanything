@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { EMPTY, Observable, catchError, expand, map, of, reduce, shareReplay, throwError } from 'rxjs';
-import { CATEGORIES } from '../categories';
+import { CATEGORIES, defaultImage } from '../categories';
 import { AnalyticsService } from './analytics.service';
 import { Category, Post } from '../models/post';
 
@@ -54,7 +54,7 @@ function toPost(p: ApiPost): Post {
     excerpt: p.excerpt,
     content: p.content ?? '',
     contentHtml: p.content_html,
-    image: p.image || '/images/post-1.svg',
+    image: p.image || defaultImage(p.category), // fără poză: imaginea categoriei
     imageAlt: p.image_alt || p.title,
     category: p.category,
     publishedAt: p.published_at,

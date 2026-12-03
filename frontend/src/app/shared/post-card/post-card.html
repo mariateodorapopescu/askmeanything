@@ -1,10 +1,10 @@
 <article class="card" [class.card--feature]="variant() === 'feature'">
-  <a class="card__media zoom-frame" [routerLink]="['/blog', post().slug]" tabindex="-1" aria-hidden="true">
+  <a class="card__media zoom-frame" [routerLink]="['/blog', post().slug]" (click)="trackClick()" tabindex="-1" aria-hidden="true">
     <img [src]="post().image" [alt]="post().imageAlt" loading="lazy" width="800" height="1000" />
   </a>
   <div class="card__body">
     <h3 class="card__title">
-      <a [routerLink]="['/blog', post().slug]">{{ post().title }}</a>
+      <a [routerLink]="['/blog', post().slug]" (click)="trackClick()">{{ post().title }}</a>
     </h3>
     <p class="card__meta">
       <time [attr.datetime]="post().publishedAt">{{ post().publishedAt | date: 'd MMMM y' : '' : 'ro' }}</time>
@@ -14,7 +14,7 @@
       <p class="card__excerpt">{{ post().excerpt }}</p>
     }
     @if (variant() === 'feature') {
-      <a class="card__more" [routerLink]="['/blog', post().slug]">
+      <a class="card__more" [routerLink]="['/blog', post().slug]" (click)="trackClick()">
         Citește<span class="visually-hidden"> „{{ post().title }}”</span>
       </a>
     }

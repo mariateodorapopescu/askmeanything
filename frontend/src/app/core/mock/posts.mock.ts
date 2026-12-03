@@ -17,6 +17,18 @@ export const CATEGORIES: Category[] = [
   { slug: 'handmade', name: 'Handmade', description: 'Proiecte mici, făcute cu mâna.', image: '/images/category-3.svg' },
 ];
 
+// Cuvinte cheie inventate, câte trei pentru fiecare articol (în aceeași ordine ca TITLES).
+const KEYWORDS: string[][] = [
+  ['living', 'decor', 'textile'],
+  ['culori', 'toamnă', 'stil'],
+  ['plante', 'interior', 'lumină'],
+  ['sfoară', 'coș', 'diy'],
+  ['garderobă', 'capsulă', 'haine'],
+  ['lumină', 'camere mici', 'decor'],
+  ['lumânări', 'ceară de soia', 'diy'],
+  ['texturi', 'decor', 'stil'],
+];
+
 const TITLES: [string, string, string][] = [
   ['zece-idei-pentru-un-living-cald', 'Zece idei pentru un living cald', 'casa'],
   ['paleta-de-culori-a-toamnei', 'Paleta de culori a toamnei', 'stil'],
@@ -41,4 +53,9 @@ export const POSTS: Post[] = TITLES.map(([slug, title, category], i) => ({
   readingMinutes: 4 + (i % 4),
   author: 'Autoarea',
   featured: i === 0,
+  keywords: KEYWORDS[i],
+  status: 'published' as const,
+  // Numere inventate, ca să ai ce vedea în „Articolele mele”.
+  views: 1240 - i * 137,
+  clicks: 312 - i * 31,
 }));

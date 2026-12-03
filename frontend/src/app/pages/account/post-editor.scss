@@ -1,0 +1,186 @@
+.editor {
+  padding-block: 40px 88px;
+  color: var(--color-text);
+
+  h1 {
+    margin-bottom: 2rem;
+    font-size: var(--text-2xl);
+  }
+}
+
+.editor__back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--color-text);
+  text-underline-offset: 4px;
+}
+
+// Două coloane: textul (lat) și setările (îngust).
+.editor__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.editor__main,
+.editor__side {
+  display: grid;
+  gap: 22px;
+}
+
+.editor__excerpt {
+  height: 96px;
+}
+
+.editor__content {
+  height: 420px;
+}
+
+.editor__hint {
+  margin: -12px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.editor__error {
+  margin: -12px 0 0;
+  color: #9b2c2c;
+  font-size: var(--text-sm);
+}
+
+// Panourile din dreapta: fundal puțin mai închis, ca la Contact.
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  background: color-mix(in srgb, var(--color-bg) 94%, var(--color-text));
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+
+  .editor__error,
+  .editor__hint {
+    margin: 0;
+  }
+}
+
+.editor__status {
+  margin: 0;
+}
+
+.editor__check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--color-text);
+  }
+}
+
+.editor__buttons {
+  display: grid;
+  gap: 12px;
+}
+
+.editor__link {
+  color: var(--color-text);
+  text-underline-offset: 4px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+
+  div {
+    padding: 12px;
+    background: var(--color-bg);
+  }
+
+  dt {
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+  }
+}
+
+.editor__select,
+.editor__kw {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  box-shadow: 0 0 0 var(--border-width) color-mix(in srgb, currentColor 55%, transparent);
+  color: inherit;
+
+  &.is-invalid {
+    box-shadow: 0 0 0 var(--border-width) #9b2c2c;
+  }
+}
+
+// Cuvintele cheie ca „pastile” cu ✕.
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 12px;
+  background: var(--color-footer);
+  color: var(--color-on-accent);
+  font-size: var(--text-sm);
+
+  button {
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.editor__preview {
+  width: 100%;
+  aspect-ratio: 770 / 350;
+  object-fit: cover;
+}
+
+// Butonul de încărcare: input-ul de fișier e ascuns, dar rămâne clicabil prin etichetă.
+.editor__upload {
+  position: relative;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 989px) {
+  .editor__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,11 @@
   }
 }
 
+.mp__link {
+  color: var(--color-text);
+  text-underline-offset: 4px;
+}
+
 .mp__back {
   margin-bottom: 2.5rem;
 }
@@ -19,85 +24,25 @@
   margin-bottom: 3rem;
 }
 
-// Formularul: 555px, aliniat la stânga, ca formularul de adresă din temă.
-.mp__form {
-  display: grid;
-  gap: 25px;
-  width: 100%;
-  max-width: 555px;
-  margin-bottom: 4rem;
-  text-align: left;
-
-  h2 {
-    margin-bottom: 0.5rem;
-    font-size: var(--text-xl);
-  }
-}
-
-.mp__content .field__input {
-  height: 220px;
-}
-
-.mp__row {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 25px;
-}
-
-// Lista de categorii: eticheta deasupra, cutia cu chenar, săgeata browserului.
-.mp__select {
-  display: grid;
-  gap: 0.5rem;
-
-  label {
-    font-size: var(--text-sm);
-  }
-
-  select {
-    height: 52px;
-    padding: 0 16.5px;
-    border: 0;
-    border-radius: var(--radius);
-    background: transparent;
-    box-shadow: 0 0 0 var(--border-width) color-mix(in srgb, currentColor 55%, transparent);
-    color: inherit;
-
-    &.is-invalid {
-      box-shadow: 0 0 0 var(--border-width) #9b2c2c;
-    }
-  }
-}
-
-.mp__check {
+.mp__summary {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-
-  input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--color-text);
-  }
-}
-
-.mp__actions {
-  display: flex;
-  gap: 18px;
-  margin-top: 1rem;
-}
-
-.mp__actions--center {
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin-bottom: 3.5rem;
+
+  p {
+    margin: 0;
+  }
 }
 
-// Butoanele cu contur au chenarul terracotta, ca „Edit / Delete” din temă.
-.mp__cancel {
-  --btn-ring: var(--color-accent);
-
-  min-width: 150px;
-  color: var(--color-text);
+.mp__sort select {
+  margin-left: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border: var(--border-width) solid var(--color-border);
+  background: transparent;
+  color: inherit;
 }
 
 .mp__list {
@@ -116,23 +61,51 @@
   }
 
   p {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
   }
 }
 
-.account-form__error {
-  margin: -14px 0 0;
-  color: #9b2c2c;
+.mp__badge {
+  margin-left: 0.4rem;
+  padding: 2px 8px;
+  background: var(--color-footer);
+  color: var(--color-on-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.mp__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
-.account-form__link {
-  color: var(--color-text);
-  text-underline-offset: 4px;
+.mp__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
-@media (max-width: 749px) {
-  .mp__row {
-    grid-template-columns: 1fr;
-  }
+.mp__actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 1rem;
+}
+
+// Butoanele cu contur au chenarul terracotta, ca „Edit / Delete” din temă.
+.mp__outline {
+  --btn-ring: var(--color-accent);
+
+  min-width: 150px;
+  color: var(--color-text);
 }

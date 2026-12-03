@@ -16,21 +16,55 @@ import { Category, Post } from '../models/post';
  */
 @Injectable({ providedIn: 'root' })
 export class PostsService {
+  /** Doar articolele publicate: ciornele nu apar pe site. */
+  private published(): Post[] {
+    return POSTS.filter((p) => p.status === 'published');
+  }
+
   getPosts(category?: string): Observable<Post[]> {
-    const posts = category ? POSTS.filter((p) => p.category === category) : POSTS;
-    return of(posts);
+    const posts = this.published();
+    return of(category ? posts.filter((p) => p.category === category) : posts);
   }
 
   getLatest(count: number): Observable<Post[]> {
-    return of(POSTS.slice(0, count));
+    return of(this.published().slice(0, count));
   }
 
   getFeatured(): Observable<Post[]> {
-    return of(POSTS.filter((p) => p.featured).concat(POSTS.slice(1, 3)));
+    const posts = this.published();
+    return of(posts.filter((p) => p.featured).concat(posts.slice(1, 3)));
   }
 
   getPost(slug: string): Observable<Post | undefined> {
-    return of(POSTS.find((p) => p.slug === slug));
+    return of(this.published().find((p) => p.slug === slug));
+  }
+
+  /** Toate articolele, inclusiv ciornele (pentru „Articolele mele” și editor). */
+  getAllPosts(): Observable<Post[]> {
+    return of(POSTS);
+  }
+
+  // ── Statistici ──
+  // Faza 1: numărăm doar în memorie. Faza 2: POST /api/posts/<slug>/view și /click,
+  // iar Flask adună în MongoDB (cu $inc, care mărește un număr direct în baza de date).
+
+  /** Cineva a deschis articolul. Numărăm o singură dată pe tab, ca refresh-ul să nu umfle cifra. */
+  recordView(slug: string): void {
+    const key = `viewed:${slug}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // fără sessionStorage numărăm la fiecare deschidere
+    }
+    const post = POSTS.find((p) => p.slug === slug);
+    if (post) post.views++;
+  }
+
+  /** Cineva a dat click pe card (din prima pagină, blog etc.). */
+  recordClick(slug: string): void {
+    const post = POSTS.find((p) => p.slug === slug);
+    if (post) post.clicks++;
   }
 
   getCategories(): Observable<Category[]> {

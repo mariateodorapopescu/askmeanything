@@ -17,6 +17,10 @@ export interface Post {
   readingMinutes: number;
   author: string;
   featured?: boolean;    // articolul recomandat din hero
+  keywords: string[];    // cuvinte cheie: ajută la căutare și la Google
+  status: 'draft' | 'published'; // ciornă (o vezi doar tu) sau publicat
+  views: number;         // de câte ori a fost deschis articolul
+  clicks: number;        // de câte ori s-a dat click pe el din liste (prima pagină, blog...)
 }
 
 export interface Category {

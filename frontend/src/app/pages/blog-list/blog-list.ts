@@ -77,7 +77,7 @@ export class BlogList {
       .filter((p) => cats.length === 0 || cats.includes(p.category))
       .filter((p) => min === null || p.readingMinutes >= min)
       .filter((p) => max === null || p.readingMinutes <= max)
-      .filter((p) => !term || `${p.title} ${p.excerpt}`.toLowerCase().includes(term));
+      .filter((p) => !term || `${p.title} ${p.excerpt} ${p.keywords.join(' ')}`.toLowerCase().includes(term));
 
     // Sortarea: facem o copie ([...]) ca să nu schimbăm lista originală.
     const sorters: Record<SortOrder, (a: (typeof result)[0], b: (typeof result)[0]) => number> = {

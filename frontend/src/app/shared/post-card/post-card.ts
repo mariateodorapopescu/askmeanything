@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { PostsService } from '../../core/services/posts.service';
 import { RouterLink } from '@angular/router';
 import { Post } from '../../core/models/post';
 
@@ -20,4 +21,11 @@ export class PostCard {
   // 'default' = cardul din lista de blog a temei: imagine lată într-o ramă subțire, titlu, dată, rezumat.
   // 'feature' = text centrat și buton pe toată lățimea, ca produsele din pagina principală a temei.
   readonly variant = input<'default' | 'feature'>('default');
+
+  private readonly postsService = inject(PostsService);
+
+  /** Numărăm click-ul înainte să se deschidă articolul. */
+  protected trackClick(): void {
+    this.postsService.recordClick(this.post().slug);
+  }
 }

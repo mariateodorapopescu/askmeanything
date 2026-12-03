@@ -33,7 +33,10 @@ export class PostPage {
     const title = inject(Title);
     effect(() => {
       const p = this.post();
-      if (p) title.setTitle(`${p.title} · Jurnal Boho`);
+      if (p) {
+        title.setTitle(`${p.title} · Jurnal Boho`);
+        this.postsService.recordView(p.slug); // +1 vizualizare
+      }
     });
   }
 

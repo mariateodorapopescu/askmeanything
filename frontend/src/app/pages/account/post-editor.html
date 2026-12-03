@@ -1,0 +1,113 @@
+<section class="editor container">
+  <a class="editor__back" routerLink="/cont/articole">← Articolele mele</a>
+  <h1>{{ original() ? 'Editează articolul' : 'Articol nou' }}</h1>
+
+  <form class="editor__grid" [formGroup]="form" (ngSubmit)="save(form.controls.status.value)" novalidate>
+    <!-- ── Stânga: textul articolului ── -->
+    <div class="editor__main">
+      <div class="field" [class.is-invalid]="showError('title')">
+        <input class="field__input" id="e-title" formControlName="title" placeholder=" " />
+        <label class="field__label" for="e-title">Titlu</label>
+      </div>
+      @if (showError('title')) { <p class="editor__error">Scrie un titlu.</p> }
+
+      <div class="field" [class.is-invalid]="showError('slug') || slugTaken()">
+        <input class="field__input" id="e-slug" formControlName="slug" placeholder=" " (input)="onSlugInput()" />
+        <label class="field__label" for="e-slug">Adresa articolului (/blog/…)</label>
+      </div>
+      @if (slugTaken()) {
+        <p class="editor__error">Mai există un articol cu adresa asta. Alege alta.</p>
+      } @else if (showError('slug')) {
+        <p class="editor__error">Doar litere mici fără diacritice, cifre și cratime, de ex. „coronita-de-toamna”.</p>
+      }
+
+      <div class="field field--textarea" [class.is-invalid]="showError('excerpt')">
+        <textarea class="field__input editor__excerpt" id="e-excerpt" formControlName="excerpt" placeholder=" "></textarea>
+        <label class="field__label" for="e-excerpt">Rezumat (apare pe card și în Google)</label>
+      </div>
+      <p class="editor__hint" [class.editor__error]="showError('excerpt')">
+        {{ form.controls.excerpt.value.length }} / 200 de caractere
+      </p>
+
+      <div class="field field--textarea" [class.is-invalid]="showError('content')">
+        <textarea class="field__input editor__content" id="e-content" formControlName="content" placeholder=" "></textarea>
+        <label class="field__label" for="e-content">Conținutul articolului</label>
+      </div>
+      <p class="editor__hint" [class.editor__error]="showError('content')">
+        Lasă un rând gol între paragrafe. {{ wordCount() }} cuvinte · aproximativ {{ readingMinutes() }} min de citit.
+      </p>
+    </div>
+
+    <!-- ── Dreapta: setările ── -->
+    <aside class="editor__side">
+      <div class="panel">
+        <h2>Publicare</h2>
+        <p class="editor__status">
+          Stare: <strong>{{ form.controls.status.value === 'published' ? 'publicat' : 'ciornă' }}</strong>
+        </p>
+        <label class="editor__check">
+          <input type="checkbox" formControlName="featured" /> Recomandat pe prima pagină
+        </label>
+        <div class="editor__buttons">
+          <button type="button" class="btn" (click)="save('published')">Publică</button>
+          <button type="button" class="btn btn--outline" (click)="save('draft')">Salvează ca ciornă</button>
+        </div>
+        @if (original(); as p) {
+          @if (p.status === 'published') {
+            <a class="editor__link" [routerLink]="['/blog', p.slug]" target="_blank">Vezi articolul pe site ↗</a>
+          }
+        }
+      </div>
+
+      @if (original(); as p) {
+        <div class="panel">
+          <h2>Statistici</h2>
+          <dl class="stats">
+            <div><dt>Vizualizări</dt><dd>{{ p.views }}</dd></div>
+            <div><dt>Click-uri din liste</dt><dd>{{ p.clicks }}</dd></div>
+          </dl>
+        </div>
+      }
+
+      <div class="panel">
+        <h2>Categorie</h2>
+        <select class="editor__select" formControlName="category" [class.is-invalid]="showError('category')" aria-label="Categorie">
+          <option value="" disabled>Alege o categorie</option>
+          @for (cat of categories(); track cat.slug) {
+            <option [value]="cat.slug">{{ cat.name }}</option>
+          }
+        </select>
+        @if (showError('category')) { <p class="editor__error">Alege o categorie.</p> }
+      </div>
+
+      <div class="panel">
+        <h2><label for="e-keyword">Cuvinte cheie</label></h2>
+        <ul class="chips">
+          @for (kw of keywords(); track kw) {
+            <li class="chip">
+              {{ kw }}
+              <button type="button" (click)="removeKeyword(kw)" [attr.aria-label]="'Șterge ' + kw">✕</button>
+            </li>
+          }
+        </ul>
+        <input #kwInput id="e-keyword" class="editor__kw" placeholder="Scrie și apasă Enter"
+               (keydown)="onKeywordKey($event, kwInput)" (blur)="addKeyword(kwInput)" />
+        <p class="editor__hint">Ajută la căutarea de pe blog și la Google. 3–6 sunt de ajuns.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Imagine</h2>
+        <img class="editor__preview" [src]="image()" alt="" />
+        <label class="btn btn--outline editor__upload">
+          Alege o imagine
+          <input type="file" accept="image/*" (change)="onImagePicked($event)" />
+        </label>
+        @if (imageError()) { <p class="editor__error">{{ imageError() }}</p> }
+        <div class="field">
+          <input class="field__input" id="e-alt" formControlName="imageAlt" placeholder=" " />
+          <label class="field__label" for="e-alt">Descrierea imaginii (pentru nevăzători)</label>
+        </div>
+      </div>
+    </aside>
+  </form>
+</section>

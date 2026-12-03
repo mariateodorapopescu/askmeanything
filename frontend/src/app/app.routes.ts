@@ -20,6 +20,8 @@ export const routes: Routes = [
   { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont · Jurnal Boho' },
   { path: 'resetare-parola', loadComponent: () => import('./pages/account/reset-password').then((m) => m.ResetPassword), title: 'Resetează parola · Jurnal Boho' },
   // canActivate: [authGuard] = pagina se deschide doar dacă ești logată.
+  { path: 'cont/articole/nou', canActivate: [authGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Articol nou · Jurnal Boho' },
+  { path: 'cont/articole/:slug/editeaza', canActivate: [authGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Editează articolul · Jurnal Boho' },
   { path: 'cont/articole', canActivate: [authGuard], loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele · Jurnal Boho' },
   { path: 'cont', canActivate: [authGuard], loadComponent: () => import('./pages/account/account').then((m) => m.Account), title: 'Contul meu · Jurnal Boho' },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },

@@ -15,6 +15,15 @@
         <p>{{ paragraph }}</p>
       }
 
+      @if (p.keywords.length) {
+        <!-- Cuvintele cheie: fiecare duce la căutarea după el -->
+        <ul class="post__tags" aria-label="Cuvinte cheie">
+          @for (kw of p.keywords; track kw) {
+            <li><a routerLink="/blog" [queryParams]="{ cauta: kw }">#{{ kw }}</a></li>
+          }
+        </ul>
+      }
+
       <div class="post__footer">
         <button type="button" class="btn btn--outline" (click)="share()">
           <app-icon name="share" [size]="16" /> {{ copied() ? 'Link copiat' : 'Distribuie' }}

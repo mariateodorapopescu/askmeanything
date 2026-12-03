@@ -21,7 +21,7 @@ export class Collaborations {
 
   // Textele vin din content (editabile); pozele rămân aici.
   protected readonly offers = computed(() =>
-    ['/images/post-3.svg', '/images/post-6.svg', '/images/post-1.svg'].map((image, i) => ({
+    ['/images/post-3.svg', '/images/post-6.svg', '/images/post-1.svg', '/images/post-8.svg'].map((image, i) => ({
       key: `collab.offer${i + 1}`,
       title: this.c.t(`collab.offer${i + 1}.heading`),
       text: this.c.t(`collab.offer${i + 1}.text`),

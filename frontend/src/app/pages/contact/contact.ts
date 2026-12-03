@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -21,7 +22,7 @@ interface InfoColumn {
  */
 @Component({
   selector: 'app-contact',
-  imports: [ReactiveFormsModule, CollageBanner, RouterLink, Icon],
+  imports: [ReactiveFormsModule, CollageBanner, RouterLink, Icon, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

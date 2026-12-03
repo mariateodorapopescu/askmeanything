@@ -17,7 +17,7 @@
            [attr.tabindex]="i === current() ? null : -1">{{ links[1].label }}</a>
       }
       <!-- Textul, centrat peste colaj -->
-      <div class="hero__content">
+      <div class="hero__content" appReveal>
         @if (slide.eyebrow) { <span class="eyebrow">{{ slide.eyebrow }}</span> }
         <h2 class="hero__title">{{ slide.title }}</h2>
         @if (slide.text) { <p class="hero__text">{{ slide.text }}</p> }

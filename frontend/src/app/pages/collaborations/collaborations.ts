@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component } from '@angular/core';
 import { ImageWithText } from '../../sections/image-with-text/image-with-text';
 import { Step, Steps } from '../../sections/steps/steps';
@@ -15,7 +16,7 @@ interface Offer {
  */
 @Component({
   selector: 'app-collaborations',
-  imports: [ImageWithText, Steps],
+  imports: [ImageWithText, Steps, Reveal],
   templateUrl: './collaborations.html',
   styleUrl: './collaborations.scss',
 })

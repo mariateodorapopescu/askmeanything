@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -7,14 +8,14 @@ import { RouterLink } from '@angular/router';
  */
 @Component({
   selector: 'app-image-banner',
-  imports: [RouterLink],
+  imports: [RouterLink, Reveal],
   template: `
     <section class="banner" [class.banner--small]="size() === 'small'" [class.banner--parallax]="parallax()"
              [style.--banner-image]="'url(' + image() + ')'">
       @if (!parallax()) {
         <img class="banner__image" [src]="image()" alt="" loading="lazy" />
       }
-      <div class="banner__content">
+      <div class="banner__content" appReveal>
         @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
         @if (size() === 'small') { <h1>{{ heading() }}</h1> } @else { <h2>{{ heading() }}</h2> }
         @if (text()) { <p>{{ text() }}</p> }

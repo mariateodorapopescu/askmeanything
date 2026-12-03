@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, OnDestroy, OnInit, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
@@ -32,7 +33,7 @@ export interface HeroSideLink {
  */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, Reveal],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

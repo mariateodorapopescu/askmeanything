@@ -1,4 +1,5 @@
 import { DOCUMENT } from '@angular/common';
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { Icon } from '../../shared/icon/icon';
 
@@ -16,7 +17,7 @@ export interface GalleryImage {
  */
 @Component({
   selector: 'app-gallery',
-  imports: [Icon],
+  imports: [Icon, Reveal],
   templateUrl: './gallery.html',
   styleUrl: './gallery.scss',
   host: { '(document:keydown)': 'onKey($event)' },

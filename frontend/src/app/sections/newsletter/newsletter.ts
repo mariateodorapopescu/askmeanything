@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Icon } from '../../shared/icon/icon';
@@ -8,10 +9,10 @@ import { Icon } from '../../shared/icon/icon';
  */
 @Component({
   selector: 'app-newsletter',
-  imports: [FormsModule, Icon],
+  imports: [FormsModule, Icon, Reveal],
   template: `
     <section class="nl" [class.nl--compact]="compact()">
-      <div class="nl__inner">
+      <div class="nl__inner" appReveal>
         @if (!compact()) {
           <span class="eyebrow">Newsletter</span>
           <h2>{{ heading() }}</h2>

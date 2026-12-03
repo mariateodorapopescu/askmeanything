@@ -92,13 +92,25 @@
   white-space: nowrap;
 }
 
-// Apariție la scroll (vezi directiva appReveal).
+// Apariție la scroll, „fade-in up” (vezi directiva appReveal).
+// Valorile sunt măsurate în temă: 2rem mai jos, 0,6 s, curba cubic-bezier(0, 0, 0.3, 1)
+// (pornește repede și încetinește la final, ca o ceață care se ridică).
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  opacity: 0.01;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.6s cubic-bezier(0, 0, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0, 0, 0.3, 1) var(--reveal-delay, 0ms);
 
   &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Cine a cerut „mai puțină mișcare” vede elementele direct, fără animație.
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
     opacity: 1;
     transform: none;
   }

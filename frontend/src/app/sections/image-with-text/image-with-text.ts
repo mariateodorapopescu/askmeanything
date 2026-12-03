@@ -15,7 +15,7 @@ import { Reveal } from '../../shared/reveal/reveal';
   imports: [RouterLink, Reveal],
   template: `
     <section class="iwt" [class.iwt--reverse]="reverse()" [class.iwt--accent]="tone() === 'accent'" [class.iwt--panel]="tone() === 'panel'" [class.iwt--arch]="arch()">
-      <div class="iwt__media"><img [src]="image()" [alt]="imageAlt()" loading="lazy" width="900" height="1100" /></div>
+      <div class="iwt__media" appReveal><img [src]="image()" [alt]="imageAlt()" loading="lazy" width="900" height="1100" /></div>
       <div class="iwt__text" appReveal>
         @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
         <h2>{{ heading() }}</h2>

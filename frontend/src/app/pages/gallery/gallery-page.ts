@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Gallery, GalleryImage } from '../../sections/gallery/gallery';
@@ -8,7 +9,7 @@ import { Gallery, GalleryImage } from '../../sections/gallery/gallery';
  */
 @Component({
   selector: 'app-gallery-page',
-  imports: [Gallery, RouterLink],
+  imports: [Gallery, RouterLink, Reveal],
   templateUrl: './gallery-page.html',
   styleUrl: './gallery-page.scss',
 })

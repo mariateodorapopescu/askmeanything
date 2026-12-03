@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -12,7 +13,7 @@ import { RouterLink } from '@angular/router';
  */
 @Component({
   selector: 'app-collage-banner',
-  imports: [RouterLink],
+  imports: [RouterLink, Reveal],
   templateUrl: './collage-banner.html',
   styleUrl: './collage-banner.scss',
 })

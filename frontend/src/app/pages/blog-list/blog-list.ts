@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,7 @@ type SortOrder = 'newest' | 'oldest' | 'az' | 'za';
  */
 @Component({
   selector: 'app-blog-list',
-  imports: [CollageBanner, PostCard, Pagination, FilterDropdown, FormsModule, Icon],
+  imports: [CollageBanner, PostCard, Pagination, FilterDropdown, FormsModule, Icon, Reveal],
   templateUrl: './blog-list.html',
   styleUrl: './blog-list.scss',
 })

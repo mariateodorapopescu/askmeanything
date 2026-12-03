@@ -1,11 +1,11 @@
 <section class="gallery container">
   @if (heading()) {
-    <h2 class="gallery__heading">{{ heading() }}</h2>
+    <h2 class="gallery__heading" appReveal>{{ heading() }}</h2>
   }
 
   <ul class="gallery__grid">
     @for (image of images(); track image.src; let i = $index) {
-      <li>
+      <li appReveal>
         <button type="button" class="gallery__item" (click)="open(i)" [attr.aria-label]="'Deschide poza: ' + image.alt">
           <img [src]="image.src" [alt]="image.alt" loading="lazy" width="400" height="400" />
         </button>

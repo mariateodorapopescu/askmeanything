@@ -7,12 +7,12 @@
   badgeText="Citește blogul" />
 
 <!-- Introducerea, centrată -->
-<section class="intro container">
+<section class="intro container" appReveal>
   <h2>Completează formularul</h2>
   <p>Ai o întrebare sau o idee de articol? Lasă un mesaj și îți răspund în câteva zile. Textul este temporar.</p>
 </section>
 
-<section class="form-wrap container">
+<section class="form-wrap container" appReveal>
   @if (sent()) {
     <p class="thanks" role="status">Mulțumesc! Mesajul a fost trimis.</p>
   }
@@ -50,7 +50,7 @@
 <!-- Trei coloane cu alte moduri de contact -->
 <section class="info container">
   @for (col of columns; track col.title) {
-    <div class="info__col">
+    <div class="info__col" appReveal>
       <h3>{{ col.title }}</h3>
       <p>{{ col.text }}</p>
       <a class="arrow-link" [routerLink]="col.link">{{ col.cta }} <app-icon name="arrow-long" [size]="18" /></a>

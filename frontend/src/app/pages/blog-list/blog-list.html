@@ -7,7 +7,7 @@
 
 <section class="section">
   <div class="container">
-    <h1 class="blog__title">{{ heading() }}</h1>
+    <h1 class="blog__title" appReveal>{{ heading() }}</h1>
 
     <!-- Bara de filtre: filtre în stânga, sortare și număr de articole în dreapta -->
     <div class="toolbar">
@@ -62,7 +62,7 @@
     @if (visible().length) {
       <div class="grid">
         @for (post of visible(); track post.slug) {
-          <app-post-card [post]="post" />
+          <app-post-card [post]="post" appReveal />
         }
       </div>
     } @else {

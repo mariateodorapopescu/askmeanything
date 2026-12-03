@@ -6,7 +6,7 @@
     <img class="cb__inset" [src]="rightImage()" alt="" />
   }
 
-  <div class="cb__panel">
+  <div class="cb__panel" appReveal>
     @if (kicker()) { <p class="cb__kicker">{{ kicker() }}</p> }
     <h1 class="cb__title">{{ heading() }}</h1>
   </div>

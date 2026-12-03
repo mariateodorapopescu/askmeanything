@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, input } from '@angular/core';
 import { Icon } from '../../shared/icon/icon';
 
@@ -15,9 +16,9 @@ export interface FaqItem {
  */
 @Component({
   selector: 'app-faq',
-  imports: [Icon],
+  imports: [Icon, Reveal],
   template: `
-    <section class="faq">
+    <section class="faq" appReveal>
       <h2 class="faq__heading">{{ heading() }}</h2>
       <div class="faq__list">
         @for (item of items(); track item.question; let first = $first) {

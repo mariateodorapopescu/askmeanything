@@ -1,3 +1,4 @@
+import { Reveal } from '../../shared/reveal/reveal';
 import { Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
@@ -13,7 +14,7 @@ import { Icon } from '../../shared/icon/icon';
  */
 @Component({
   selector: 'app-video-banner',
-  imports: [Icon, RouterLink],
+  imports: [Icon, RouterLink, Reveal],
   template: `
     <section class="vb">
       @if (video()) {
@@ -29,7 +30,7 @@ import { Icon } from '../../shared/icon/icon';
           <app-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />
         </button>
       }
-      <div class="vb__content">
+      <div class="vb__content" appReveal>
         <h2>{{ heading() }}</h2>
         <p>{{ text() }}</p>
         @if (cta()) {

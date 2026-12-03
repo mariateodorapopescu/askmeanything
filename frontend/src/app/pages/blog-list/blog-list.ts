@@ -19,6 +19,7 @@ import { PostCard } from '../../shared/post-card/post-card';
 export class BlogList {
   private readonly postsService = inject(PostsService);
   readonly categorie = input<string>();
+  readonly cauta = input<string>(); // textul căutat din header (?cauta=...)
 
   private readonly allPosts = toSignal(this.postsService.getPosts(), { initialValue: [] });
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
@@ -29,16 +30,20 @@ export class BlogList {
   // computed() recalculează automat când se schimbă ce citește înăuntru.
   protected readonly filtered = computed(() => {
     const cat = this.categorie();
-    return cat ? this.allPosts().filter((p) => p.category === cat) : this.allPosts();
+    const term = this.cauta()?.toLowerCase().trim();
+    return this.allPosts()
+      .filter((p) => !cat || p.category === cat)
+      .filter((p) => !term || `${p.title} ${p.excerpt}`.toLowerCase().includes(term));
   });
   protected readonly totalPages = computed(() => Math.max(1, Math.ceil(this.filtered().length / this.pageSize)));
   protected readonly visible = computed(() => {
     const start = (this.page() - 1) * this.pageSize;
     return this.filtered().slice(start, start + this.pageSize);
   });
-  protected readonly heading = computed(
-    () => this.categories().find((c) => c.slug === this.categorie())?.name ?? 'Din jurnal',
-  );
+  protected readonly heading = computed(() => {
+    if (this.cauta()) return `Rezultate pentru „${this.cauta()}”`;
+    return this.categories().find((c) => c.slug === this.categorie())?.name ?? 'Din jurnal';
+  });
 
   protected changePage(page: number): void {
     this.page.set(page);

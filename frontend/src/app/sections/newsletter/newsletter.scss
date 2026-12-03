@@ -28,24 +28,6 @@
 
 // Stilurile câmpului (.field) sunt comune, în styles/_utilities.scss.
 
-// Butonul de trimitere: doar o săgeată, fără fundal.
-.field__button {
-  position: absolute;
-  top: 0;
-  right: 1px;
-  bottom: 0;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  opacity: 0.75;
-  cursor: pointer;
-  // Săgeata se lungește la hover: regula e în _utilities.scss (.arrow-link, .field__button).
-
-}
-
 .nl__thanks {
   margin-top: 1.5rem;
 }

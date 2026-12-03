@@ -178,6 +178,24 @@
   font-size: 0.75rem;
 }
 
+// Butonul din interiorul câmpului (săgeata de la newsletter, lupa de la căutare): fără fundal, în dreapta.
+.field__button {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+  // Săgeata se lungește la hover: regula e în _utilities.scss (.arrow-link, .field__button).
+
+}
+
 // Câmp mai înalt, pentru mesaje lungi.
 .field--textarea .field__input {
   height: 110px;

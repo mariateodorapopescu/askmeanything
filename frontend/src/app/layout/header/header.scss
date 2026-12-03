@@ -90,21 +90,50 @@
   display: none;
 }
 
-.header__search {
-  display: flex;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 0 var(--page-gutter) 1.25rem;
+// ── Căutarea ──
+// Stă peste header (position: absolute, inset: 0), deci ascunde logo-ul și meniul.
+.header {
+  position: relative;
+}
 
-  input {
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    padding: 0 1rem;
-    border: var(--border-width) solid var(--color-text);
-    border-right: 0;
-    border-radius: var(--radius);
-    background: transparent;
+.search-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: var(--page-gutter);
+  background: var(--color-bg);
+  animation: search-open 0.2s ease;
+}
+
+.search-modal__form {
+  flex: 0 1 918px; // lățimea câmpului din demo
+  color: var(--color-text);
+}
+
+// Lupa din câmp: aceeași poziție ca săgeata de la newsletter, fără animație.
+.field__button--icon {
+  opacity: 1;
+}
+
+// Restul paginii se întunecă, de sub header în jos (banda de anunț de sus rămâne normală).
+.search-backdrop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 40;
+  height: 100vh;
+  background: rgba(35, 34, 34, 0.5);
+  animation: search-open 0.2s ease;
+}
+
+@keyframes search-open {
+  from {
+    opacity: 0;
   }
 }
 

@@ -53,13 +53,28 @@
   </nav>
 
   @if (searchOpen()) {
-    <form id="site-search" class="header__search" role="search" (submit)="$event.preventDefault()">
-      <label class="visually-hidden" for="search-input">Caută în blog</label>
-      <input id="search-input" type="search" placeholder="Caută un articol..." autofocus />
-      <button type="submit" class="btn">Caută</button>
-    </form>
+    <!-- Căutarea acoperă tot header-ul (logo și meniu), ca în demo -->
+    <div class="search-modal">
+      <form id="site-search" class="search-modal__form" role="search" (submit)="search($event, searchInput.value)">
+        <div class="field">
+          <input #searchInput class="field__input" id="search-input" type="search" placeholder=" " autocomplete="off" />
+          <label class="field__label" for="search-input">Caută</label>
+          <button type="submit" class="field__button field__button--icon" aria-label="Caută">
+            <app-icon name="search" [size]="20" />
+          </button>
+        </div>
+      </form>
+      <button type="button" class="header__icon" (click)="searchOpen.set(false)" aria-label="Închide căutarea">
+        <app-icon name="close" [size]="24" />
+      </button>
+    </div>
   }
 </header>
+
+<!-- Fundalul întunecat de sub căutare; un click pe el închide căutarea -->
+@if (searchOpen()) {
+  <div class="search-backdrop" (click)="searchOpen.set(false)"></div>
+}
 
 <!-- Meniul de pe telefon: un panou care intră din stânga, peste un fundal întunecat. -->
 <div class="drawer-backdrop" [class.is-open]="menuOpen()" (click)="menuOpen.set(false)"></div>

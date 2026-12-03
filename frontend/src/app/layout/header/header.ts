@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, effect, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
 import { SITE } from '../../core/site.config';
@@ -23,9 +23,18 @@ export class Header {
   protected readonly openSubmenu = signal<string | null>(null);
   private readonly host = inject(ElementRef<HTMLElement>);
 
+  private readonly router = inject(Router);
+
   constructor() {
+    // Când se deschide căutarea, punem cursorul direct în câmp.
+    effect(() => {
+      if (this.searchOpen()) {
+        setTimeout(() => (this.host.nativeElement.querySelector('#search-input') as HTMLInputElement | null)?.focus());
+      }
+    });
+
     // Închidem meniul mobil după ce utilizatorul a ales o pagină.
-    inject(Router)
+    this.router
       .events.pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe(() => {
         this.menuOpen.set(false);
@@ -45,6 +54,13 @@ export class Header {
   @HostListener('document:click', ['$event'])
   protected onDocumentClick(event: MouseEvent): void {
     if (!this.host.nativeElement.contains(event.target as Node)) this.openSubmenu.set(null);
+  }
+
+  /** Trimite căutarea: lista de blog filtrează articolele după ?cauta=... */
+  protected search(event: Event, term: string): void {
+    event.preventDefault();
+    const q = term.trim();
+    this.router.navigate(['/blog'], { queryParams: q ? { cauta: q } : {} });
   }
 
   protected toggleSubmenu(label: string): void {

@@ -16,7 +16,7 @@
         }
       </div>
     } @else {
-      <p class="empty">Nu există încă articole în această categorie.</p>
+      <p class="empty">Nu am găsit articole. Încearcă alt cuvânt sau altă categorie.</p>
     }
 
     <app-pagination [current]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />

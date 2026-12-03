@@ -3,9 +3,13 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
 
 /**
- * Banner video. Până ai un video al tău, afișează doar imaginea (poster).
- * Când ai unul, dă-i calea în [video]: pornește fără sunet, în buclă,
- * iar butonul îl oprește sau îl repornește.
+ * Banner video, ca în temă: un clip scurt care rulează singur, fără sunet, în buclă.
+ *
+ * Până ai un video al tău, imaginea (poster) se mișcă încet, într-o buclă de 9 s
+ * (zoom și deplasare ușoară), ca să dea aceeași senzație.
+ * Când ai un clip, pune-l în public/videos/ și dă-i calea în [video], de ex.
+ *   video="/videos/atelier.mp4"
+ * Butonul din colț oprește mișcarea (util pentru cine nu vrea animații).
  */
 @Component({
   selector: 'app-video-banner',
@@ -16,10 +20,14 @@ import { Icon } from '../../shared/icon/icon';
         <video #player class="vb__media" [src]="video()" [poster]="poster()" autoplay muted loop playsinline></video>
         <button type="button" class="vb__toggle" (click)="toggle(player)"
                 [attr.aria-label]="playing() ? 'Oprește video-ul' : 'Pornește video-ul'">
-          <app-icon [name]="playing() ? 'close' : 'play'" />
+          <app-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />
         </button>
       } @else {
-        <img class="vb__media" [src]="poster()" alt="" loading="lazy" />
+        <img class="vb__media vb__media--loop" [class.is-paused]="!playing()" [src]="poster()" alt="" loading="lazy" />
+        <button type="button" class="vb__toggle" (click)="playing.set(!playing())"
+                [attr.aria-label]="playing() ? 'Oprește animația' : 'Pornește animația'">
+          <app-icon [name]="playing() ? 'pause' : 'play'" [size]="16" />
+        </button>
       }
       <div class="vb__content">
         <h2>{{ heading() }}</h2>

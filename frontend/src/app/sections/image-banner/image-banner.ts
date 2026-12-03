@@ -9,8 +9,11 @@ import { RouterLink } from '@angular/router';
   selector: 'app-image-banner',
   imports: [RouterLink],
   template: `
-    <section class="banner" [class.banner--small]="size() === 'small'">
-      <img class="banner__image" [src]="image()" alt="" loading="lazy" />
+    <section class="banner" [class.banner--small]="size() === 'small'" [class.banner--parallax]="parallax()"
+             [style.--banner-image]="'url(' + image() + ')'">
+      @if (!parallax()) {
+        <img class="banner__image" [src]="image()" alt="" loading="lazy" />
+      }
       <div class="banner__content">
         @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
         @if (size() === 'small') { <h1>{{ heading() }}</h1> } @else { <h2>{{ heading() }}</h2> }
@@ -29,4 +32,6 @@ export class ImageBanner {
   readonly cta = input('');
   readonly link = input('/');
   readonly size = input<'large' | 'small'>('large');
+  // Efect parallax: imaginea stă pe loc în timp ce pagina se derulează.
+  readonly parallax = input(false);
 }

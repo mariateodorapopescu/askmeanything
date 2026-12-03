@@ -46,3 +46,15 @@
   text-transform: uppercase;
   text-underline-offset: 4px;
 }
+
+// Imagine ovală și text centrat.
+.card--oval {
+  text-align: center;
+
+  .card__media {
+    width: 78%;
+    margin-inline: auto;
+    aspect-ratio: 2 / 3;
+    border-radius: 50%;
+  }
+}

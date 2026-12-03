@@ -1,9 +1,8 @@
 .hero {
   position: relative;
   display: grid;
-  min-height: min(85vh, 760px);
   overflow: hidden;
-  color: var(--color-on-accent);
+  background: var(--color-bg);
 }
 
 // Toate slide-urile stau unul peste altul în aceeași celulă a grilei;
@@ -11,8 +10,7 @@
 .hero__slide {
   grid-area: 1 / 1;
   position: relative;
-  display: flex;
-  align-items: center;
+  display: grid;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.8s ease, visibility 0.8s;
@@ -21,49 +19,84 @@
     opacity: 1;
     visibility: visible;
   }
-
-  // Un strat întunecat peste imagine, ca textul alb să se citească.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(35, 34, 34, 0.45), rgba(35, 34, 34, 0.05));
-  }
 }
 
-.hero__image {
-  position: absolute;
-  inset: 0;
+// Colajul: coloană mică | coloană mare | coloană mică.
+.hero__collage {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  gap: var(--grid-gap-x);
+  padding: 2rem var(--page-gutter) 4.5rem;
+}
+
+.hero__side {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
+// Imaginea vedetă: mai sus, cu partea de sus rotunjită ca o arcadă.
+.hero__side--left {
+  align-self: start;
+  margin-top: 2rem;
+}
+
+.hero__side--right {
+  align-self: end;
+}
+
+.hero__arch {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 999px 999px 0 0;
+}
+
+// Textul stă în aceeași celulă ca și colajul, deci peste el.
 .hero__content {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 1;
-  max-width: 640px;
-  padding: var(--section-padding-y) var(--page-gutter);
+  align-self: center;
+  justify-self: center;
+  max-width: 820px;
+  padding: 2rem var(--page-gutter) 5rem;
+  color: var(--color-on-accent);
+  text-align: center;
+  text-shadow: 0 1px 18px rgba(35, 34, 34, 0.35);
 }
 
 .hero__title {
   font-size: var(--text-hero);
+  font-style: italic;
 }
 
 .hero__text {
-  max-width: 46ch;
-  margin-bottom: 2rem;
+  margin-inline: auto;
+  max-width: 40ch;
+  margin-bottom: 1.5rem;
   font-size: var(--text-lg);
+}
+
+// Link simplu, subliniat, ca „SHOP NOW” din temă.
+.hero__link {
+  font-size: var(--text-sm);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  text-underline-offset: 6px;
 }
 
 .hero__controls {
   position: absolute;
-  right: var(--page-gutter);
-  bottom: 24px;
+  left: 50%;
+  bottom: 16px;
   z-index: 2;
   display: flex;
   align-items: center;
   gap: 1rem;
+  transform: translateX(-50%);
 }
 
 .hero__arrow {
@@ -71,10 +104,10 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: var(--border-width) solid currentColor;
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius);
   background: transparent;
-  color: var(--color-on-accent);
+  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -98,22 +131,23 @@
     width: 8px;
     height: 8px;
     margin: auto;
-    border: 1px solid var(--color-on-accent);
+    border: 1px solid var(--color-text);
     border-radius: 50%;
   }
 
   &.is-active::before {
-    background: var(--color-on-accent);
+    background: var(--color-text);
   }
 }
 
+// Pe telefon rămâne doar arcada din mijloc.
 @media (max-width: 749px) {
-  .hero {
-    min-height: 70vh;
+  .hero__collage {
+    grid-template-columns: 1fr;
+    padding-inline: 2.5rem;
   }
 
-  .hero__controls {
-    right: 50%;
-    transform: translateX(50%);
+  .hero__side {
+    display: none;
   }
 }

@@ -17,7 +17,7 @@ import { Reveal } from '../../shared/reveal/reveal';
         </header>
         <div class="grid">
           @for (post of posts(); track post.slug) {
-            <app-post-card [post]="post" appReveal />
+            <app-post-card [post]="post" [shape]="cardShape()" [showExcerpt]="cardShape() === 'rect'" appReveal />
           }
         </div>
         @if (showAllLink()) {
@@ -33,4 +33,5 @@ export class FeaturedPosts {
   readonly eyebrow = input('Din jurnal');
   readonly heading = input('Ultimele articole');
   readonly showAllLink = input(true);
+  readonly cardShape = input<'rect' | 'oval'>('rect');
 }

@@ -3,7 +3,8 @@ import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
 
 export interface HeroSlide {
-  image: string;
+  image: string;          // imaginea mare din mijloc (în formă de arcadă)
+  sideImages: [string, string]; // cele două imagini mici din stânga și din dreapta
   eyebrow: string;
   title: string;
   text: string;
@@ -12,8 +13,9 @@ export interface HeroSlide {
 }
 
 /**
- * Slideshow pe toată lățimea ecranului (în tema originală: imagini de produs;
- * la noi: articolele recomandate). Schimbă singur slide-ul la 6 secunde,
+ * Slideshow de tip colaj: o imagine mare în formă de arcadă în mijloc,
+ * două imagini mai mici pe laterale și titlul mare peste toate
+ * (la noi: articolele recomandate). Schimbă singur slide-ul la 6 secunde,
  * se oprește la hover și are butoane înainte/înapoi.
  *
  * signal() ține o valoare care, când se schimbă, actualizează automat șablonul.

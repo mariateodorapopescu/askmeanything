@@ -1,18 +1,17 @@
+<!-- Ordinea secțiunilor urmează pagina principală a temei. -->
 <app-hero [slides]="slides" />
-
-<app-marquee [items]="['Articole noi', 'Casă', 'Stil', 'Handmade']" />
-
-<app-featured-posts [posts]="latest()" />
 
 <app-image-with-text
   image="/images/about.svg"
-  eyebrow="Despre mine"
+  tone="accent"
+  [arch]="true"
+  eyebrow="Bun venit"
   heading="Un jurnal despre lucrurile făcute încet"
   text="Aici vor sta câteva rânduri despre tine și despre de ce scrii acest blog. Textul este temporar și îl schimbi oricând."
   cta="Citește povestea"
   link="/despre" />
 
-<app-collection-cards [categories]="categories()" />
+<app-featured-posts [posts]="latest()" eyebrow="Cele mai citite" heading="Articole preferate" cardShape="oval" />
 
 <app-image-banner
   image="/images/banner.svg"
@@ -20,7 +19,12 @@
   heading="O lună de proiecte handmade"
   text="Câte un proiect mic în fiecare săptămână."
   cta="Vezi seria"
-  link="/blog" />
+  link="/blog"
+  [parallax]="true" />
+
+<app-marquee [items]="['Articole noi', 'Casă', 'Stil', 'Handmade']" />
+
+<app-collection-cards [categories]="categories()" />
 
 <app-testimonials [items]="testimonials" />
 

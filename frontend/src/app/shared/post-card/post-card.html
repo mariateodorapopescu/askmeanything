@@ -1,4 +1,4 @@
-<article class="card">
+<article class="card" [class.card--oval]="shape() === 'oval'">
   <a class="card__media zoom-frame" [routerLink]="['/blog', post().slug]" tabindex="-1" aria-hidden="true">
     <img [src]="post().image" [alt]="post().imageAlt" loading="lazy" width="800" height="1000" />
   </a>

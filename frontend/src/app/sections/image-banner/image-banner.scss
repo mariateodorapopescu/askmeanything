@@ -37,3 +37,15 @@
   max-width: 640px;
   padding: var(--section-padding-y) var(--page-gutter);
 }
+
+// background-attachment: fixed ține imaginea pe loc la scroll (efectul parallax).
+// Pe telefoane nu funcționează bine, așa că acolo imaginea se derulează normal.
+.banner--parallax {
+  background: var(--banner-image) center / cover no-repeat fixed;
+}
+
+@media (max-width: 989px), (prefers-reduced-motion: reduce) {
+  .banner--parallax {
+    background-attachment: scroll;
+  }
+}

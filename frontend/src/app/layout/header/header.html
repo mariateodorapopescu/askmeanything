@@ -1,36 +1,38 @@
 <header class="header" [class.is-scrolled]="scrolled()">
+  <!-- Rândul 1: căutare | numele blogului (centrat) | rețele sociale -->
   <div class="header__bar">
-    <button type="button" class="header__icon header__burger" (click)="menuOpen.set(true)"
-            aria-label="Deschide meniul" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu">
-      <app-icon name="menu" [size]="24" />
-    </button>
-
-    <nav class="header__nav" aria-label="Meniu principal">
-      <ul>
-        @for (item of site.nav; track item.label) {
-          <li>
-            <a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null"
-               routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
-          </li>
-        }
-      </ul>
-    </nav>
-
-    <a class="header__logo" routerLink="/">{{ site.name }}</a>
-
-    <div class="header__tools">
-      <ul class="header__social">
-        @for (s of site.social; track s.label) {
-          <li><a class="header__icon" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
-            <app-icon [name]="s.icon" /></a></li>
-        }
-      </ul>
+    <div class="header__left">
+      <button type="button" class="header__icon header__burger" (click)="menuOpen.set(true)"
+              aria-label="Deschide meniul" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu">
+        <app-icon name="menu" [size]="24" />
+      </button>
       <button type="button" class="header__icon" (click)="searchOpen.set(!searchOpen())"
               aria-label="Caută" [attr.aria-expanded]="searchOpen()" aria-controls="site-search">
         <app-icon name="search" [size]="22" />
       </button>
     </div>
+
+    <a class="header__logo" routerLink="/">{{ site.name }}</a>
+
+    <ul class="header__social">
+      @for (s of site.social; track s.label) {
+        <li><a class="header__icon" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+          <app-icon [name]="s.icon" /></a></li>
+      }
+    </ul>
   </div>
+
+  <!-- Rândul 2: meniul, centrat sub logo (doar pe ecrane mari) -->
+  <nav class="header__nav" aria-label="Meniu principal">
+    <ul>
+      @for (item of site.nav; track item.label) {
+        <li>
+          <a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null"
+             routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
 
   @if (searchOpen()) {
     <form id="site-search" class="header__search" role="search" (submit)="$event.preventDefault()">

@@ -3,12 +3,18 @@
   @for (slide of slides(); track slide.link; let i = $index) {
     <div class="hero__slide" [class.is-active]="i === current()" [attr.aria-hidden]="i !== current()"
          aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' din ' + slides().length">
-      <img class="hero__image" [src]="slide.image" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" />
+      <!-- Colajul: trei imagini pe trei coloane -->
+      <div class="hero__collage" aria-hidden="true">
+        <img class="hero__side hero__side--left" [src]="slide.sideImages[0]" alt="" />
+        <img class="hero__arch" [src]="slide.image" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" />
+        <img class="hero__side hero__side--right" [src]="slide.sideImages[1]" alt="" />
+      </div>
+      <!-- Textul, centrat peste colaj -->
       <div class="hero__content">
         <span class="eyebrow">{{ slide.eyebrow }}</span>
         <h2 class="hero__title">{{ slide.title }}</h2>
         <p class="hero__text">{{ slide.text }}</p>
-        <a class="btn" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>
+        <a class="hero__link" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>
       </div>
     </div>
   }

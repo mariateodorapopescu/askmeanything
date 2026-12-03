@@ -29,3 +29,24 @@
     order: 0;
   }
 }
+
+// Varianta cu fundal terracotta și text alb, centrat.
+.iwt--accent {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  .iwt__text {
+    text-align: center;
+  }
+}
+
+// Imaginea în formă de arcadă, cu spațiu în jur.
+.iwt--arch .iwt__media {
+  padding: var(--section-padding-y) var(--page-gutter);
+
+  img {
+    max-width: 440px;
+    margin-inline: auto;
+    border-radius: 999px 999px 0 0;
+  }
+}

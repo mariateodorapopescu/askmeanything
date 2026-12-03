@@ -63,6 +63,8 @@ class Config:
     MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
     MAIL_FROM = os.getenv("MAIL_FROM", "salut@askmeanything.local")
     MAIL_FROM_NAME = os.getenv("MAIL_FROM_NAME", "Ask Me Anything")
+    # Unde ajung mesajele din formularul de contact. Gol = la adresele conturilor de administrator.
+    CONTACT_TO = os.getenv("CONTACT_TO", "")
     MAIL_SYNC = False  # True = trimite pe loc, fără fir separat (folosit în teste)
     # Adresele folosite în linkurile din emailuri: site-ul (paginile Angular) și API-ul.
     SITE_URL = os.getenv("SITE_URL", "http://localhost:4200")

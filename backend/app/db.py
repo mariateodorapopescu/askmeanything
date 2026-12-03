@@ -51,3 +51,4 @@ def ensure_indexes(db: Database) -> None:
     db.subscribers.create_index("email", unique=True)
     db.subscribers.create_index("token_hash")
     db.subscribers.create_index("status")
+    db.messages.create_index([("status", ASCENDING), ("created_at", DESCENDING)])

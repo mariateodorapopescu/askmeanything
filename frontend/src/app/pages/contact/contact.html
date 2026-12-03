@@ -15,7 +15,7 @@
 
 <section class="form-wrap container" appReveal>
   @if (sent()) {
-    <p class="thanks" role="status">Mulțumesc! Mesajul a fost trimis.</p>
+    <p class="thanks" role="status">{{ sent() }}</p>
   }
 
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -44,7 +44,14 @@
     </div>
     @if (showError('message')) { <p class="error" id="c-message-error">Mesajul are nevoie de cel puțin 10 caractere.</p> }
 
-    <button type="submit" class="btn">Trimite</button>
+    <!-- Capcana pentru roboți: ascunsă de ochi și de cititoarele de ecran -->
+    <div class="trap" aria-hidden="true">
+      <label for="c-website">Nu completa</label>
+      <input id="c-website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    <button type="submit" class="btn" [disabled]="sending()">{{ sending() ? 'Se trimite…' : 'Trimite' }}</button>
   </form>
 </section>
 

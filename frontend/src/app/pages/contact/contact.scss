@@ -75,3 +75,12 @@ form {
     padding-block: 56px;
   }
 }
+
+// Câmpul-capcană pentru roboți: scos din ecran (nu display:none, pe care unii roboți îl sar).
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

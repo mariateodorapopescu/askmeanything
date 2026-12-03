@@ -1,0 +1,9 @@
+Mesaj nou din formularul de contact
+
+De la: {{ m.name or "(fără nume)" }} <{{ m.email }}>
+{% if m.phone %}Telefon: {{ m.phone }}
+{% endif %}
+{{ m.message }}
+
+Ca să-i răspunzi, apasă „Răspunde”: emailul pleacă direct la {{ m.email }}.
+Toate mesajele: {{ links.inbox }}

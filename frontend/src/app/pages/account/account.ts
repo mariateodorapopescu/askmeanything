@@ -25,6 +25,9 @@ import { Reveal } from '../../shared/reveal/reveal';
             <h2>Articolele tale</h2>
             <p>Scrie, editează, publică, retrage sau șterge articolele blogului.</p>
             <a class="account__link" routerLink="/cont/articole">Gestionează articolele</a>
+            <h2 class="account__second">Mesaje</h2>
+            <p>Ce ți-au scris oamenii din formularul de contact. Le primești și pe email.</p>
+            <a class="account__link" routerLink="/cont/mesaje">Vezi mesajele</a>
             <h2 class="account__second">Pagini</h2>
             <p>Textele de pe Acasă, Despre, Colaborări, FAQ, Contact și Galerie. Le schimbi aici sau direct pe pagină.</p>
             <a class="account__link" routerLink="/cont/pagini">Editează paginile</a>

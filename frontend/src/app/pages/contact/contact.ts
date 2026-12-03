@@ -4,6 +4,7 @@ import { Reveal } from '../../shared/reveal/reveal';
 import { ViewportScroller } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { SITE } from '../../core/site.config';
+import { MessagesService } from '../../core/services/messages.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CollageBanner } from '../../sections/collage-banner/collage-banner';
@@ -24,7 +25,7 @@ interface InfoColumn {
  *
  * Formularul e făcut cu „Reactive Forms”: regulile de validare (câmp obligatoriu,
  * email valid) stau în TypeScript, nu în HTML.
- * În Faza 2, submit() trimite mesajul la Flask (POST /api/contact).
+ * submit() trimite mesajul la Flask (POST /api/contact): se salvează și ajunge pe email.
  */
 @Component({
   selector: 'app-contact',
@@ -38,9 +39,13 @@ export class Contact {
     name: [''],
     email: ['', [Validators.required, Validators.email]], // doar emailul e obligatoriu, ca în temă
     phone: [''],
-    message: ['', [Validators.required, Validators.minLength(10)]],
+    message: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(5000)]],
+    website: [''], // capcană pentru roboți: câmp ascuns, oamenii nu-l văd și nu-l completează
   });
-  protected readonly sent = signal(false);
+  private readonly messages = inject(MessagesService);
+  protected readonly sent = signal('');
+  protected readonly sending = signal(false);
+  protected readonly error = signal('');
 
   constructor() {
     // „Mergi la formular” (#formular): oprim derularea puțin mai sus, ca headerul lipit să nu acopere titlul.
@@ -67,8 +72,20 @@ export class Contact {
       this.form.markAllAsTouched(); // arată erorile la toate câmpurile
       return;
     }
-    this.sent.set(true);
-    this.form.reset();
+    this.sending.set(true);
+    this.error.set('');
+    this.sent.set('');
+    this.messages.send(this.form.getRawValue()).subscribe({
+      next: (reply) => {
+        this.sending.set(false);
+        this.sent.set(reply);
+        this.form.reset();
+      },
+      error: (err: Error) => {
+        this.sending.set(false);
+        this.error.set(err.message);
+      },
+    });
   }
 
   protected showError(field: 'email' | 'message'): boolean {

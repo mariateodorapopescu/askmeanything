@@ -148,3 +148,26 @@ class ListQuery(Strict):
     categorie: Category | None = None
     cauta: str | None = Field(default=None, max_length=100)
     sortare: Literal["noi", "vechi", "az", "za"] = "noi"
+
+
+# Nume fără caractere de control (un „rând nou” în nume ar putea strica antetele emailului).
+NO_CONTROL = r"^[^\x00-\x1f\x7f]*$"
+
+
+class ContactIn(Strict):
+    """Mesajul din formularul de contact."""
+
+    name: str = Field(default="", max_length=80, pattern=NO_CONTROL)
+    email: str = Field(max_length=254, pattern=EMAIL_PATTERN)
+    phone: str = Field(default="", max_length=40, pattern=r"^[0-9+()./ -]*$")
+    message: str = Field(min_length=10, max_length=5000)
+    website: str = Field(default="", max_length=200)  # capcană pentru roboți (câmp ascuns)
+
+    @field_validator("email")
+    @classmethod
+    def lower(cls, value: str) -> str:
+        return value.lower()
+
+
+class MessageStatusIn(Strict):
+    status: Literal["new", "read", "archived"]

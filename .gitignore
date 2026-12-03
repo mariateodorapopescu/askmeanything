@@ -22,3 +22,8 @@ reference/
 !.vscode/extensions.json
 backend/uploads/
 .env.prod
+
+# Import din Drive: articolele generate și inventarul (titluri de fișiere, pot conține nume) rămân doar local
+import/articole/
+import/raport.txt
+import/inventar.json

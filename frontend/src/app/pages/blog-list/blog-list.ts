@@ -28,6 +28,7 @@ export class BlogList {
   private readonly postsService = inject(PostsService);
   readonly categorie = input<string>();
   readonly cauta = input<string>(); // textul căutat din header
+  readonly materie = input<string>(); // School → o materie: cuvântul cheie exact (ex. „uso”)
 
   private readonly allPosts = toSignal(this.postsService.getPosts(), { initialValue: [] });
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
@@ -77,7 +78,8 @@ export class BlogList {
       .filter((p) => cats.length === 0 || cats.includes(p.category))
       .filter((p) => min === null || p.readingMinutes >= min)
       .filter((p) => max === null || p.readingMinutes <= max)
-      .filter((p) => !term || `${p.title} ${p.excerpt} ${p.keywords.join(' ')}`.toLowerCase().includes(term));
+      .filter((p) => !term || `${p.title} ${p.excerpt} ${p.keywords.join(' ')}`.toLowerCase().includes(term))
+      .filter((p) => !this.materie() || p.keywords.includes(this.materie()!.toLowerCase()));
 
     // Sortarea: facem o copie ([...]) ca să nu schimbăm lista originală.
     const sorters: Record<SortOrder, (a: (typeof result)[0], b: (typeof result)[0]) => number> = {
@@ -95,6 +97,7 @@ export class BlogList {
     return this.filtered().slice(start, start + this.pageSize);
   });
   protected readonly heading = computed(() => {
+    if (this.materie()) return `School: ${this.materie()!.toUpperCase()}`;
     if (this.cauta()) return `Rezultate pentru „${this.cauta()}”`;
     const cats = this.selectedCategories();
     if (cats.length === 1) return this.categories().find((c) => c.slug === cats[0])?.name ?? 'Din blog';

@@ -8,6 +8,7 @@ export interface NavLink {
   path: string;
   category?: string;
   search?: string;
+  subject?: string; // materia (School): filtrează după cuvântul cheie exact, ex. „uso”
   children?: NavLink[];
 }
 
@@ -20,9 +21,13 @@ export interface NavItem {
 }
 
 /** Parametrii din adresă pentru un link de meniu (?categorie=...&cauta=...). */
-export function navQuery(link: { category?: string; search?: string }): Record<string, string> | null {
-  if (!link.category && !link.search) return null;
-  return { ...(link.category && { categorie: link.category }), ...(link.search && { cauta: link.search }) };
+export function navQuery(link: { category?: string; search?: string; subject?: string }): Record<string, string> | null {
+  if (!link.category && !link.search && !link.subject) return null;
+  return {
+    ...(link.category && { categorie: link.category }),
+    ...(link.search && { cauta: link.search }),
+    ...(link.subject && { materie: link.subject }),
+  };
 }
 
 /**
@@ -58,11 +63,17 @@ export const SITE = {
           label: 'School',
           path: '/blog',
           category: 'school',
-          // Materiile la care predai laboratoare. search = cuvântul cheie pus pe articolele lor
+          // Materiile la care predai laboratoare. subject = cuvântul cheie pus pe articolele lor
           // (un articol de laborator USO are cuvântul cheie „uso”).
           children: [
-            { label: 'USO', path: '/blog', category: 'school', search: 'uso' },
-            { label: 'MPS', path: '/blog', category: 'school', search: 'mps' },
+            { label: 'USO', path: '/blog', category: 'school', subject: 'uso' },
+            { label: 'MPS', path: '/blog', category: 'school', subject: 'mps' },
+            { label: 'AAD', path: '/blog', category: 'school', subject: 'aad' },
+            { label: 'PCOM', path: '/blog', category: 'school', subject: 'pcom' },
+            { label: 'ISI', path: '/blog', category: 'school', subject: 'isi' },
+            { label: 'RL', path: '/blog', category: 'school', subject: 'rl' },
+            { label: 'EP', path: '/blog', category: 'school', subject: 'ep' },
+            { label: 'PL', path: '/blog', category: 'school', subject: 'pl' },
             { label: 'Toate laboratoarele', path: '/blog', category: 'school' },
           ],
         },

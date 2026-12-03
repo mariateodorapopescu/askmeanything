@@ -5,11 +5,13 @@ import { Icon } from '../../shared/icon/icon';
 export interface HeroSlide {
   image: string;          // imaginea mare din mijloc (în formă de arcadă)
   sideImages: [string, string]; // cele două imagini mici din stânga și din dreapta
-  eyebrow: string;
   title: string;
-  text: string;
-  cta: string;
-  link: string;
+  // Opționale: în demo, banner-ul are doar titlul, fără alte texte sau linkuri.
+  // Le poți completa mai târziu, când transformi hero-ul în „articolul recomandat”.
+  eyebrow?: string;
+  text?: string;
+  cta?: string;
+  link?: string;
 }
 
 /**
@@ -47,6 +49,7 @@ export class Hero implements OnInit, OnDestroy {
 
   protected start(): void {
     this.stop();
+    if (this.slides().length < 2) return; // un singur slide: nimic de rotit
     this.timer = setInterval(() => this.go(this.current() + 1), 6000);
   }
 

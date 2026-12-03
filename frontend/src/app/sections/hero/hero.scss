@@ -143,6 +143,11 @@
   }
 }
 
+// Fără săgeți și puncte dedesubt, nu mai e nevoie de spațiul de jos.
+.hero--single .hero__collage {
+  padding-bottom: 0;
+}
+
 // Pe telefon rămâne doar arcada din mijloc.
 @media (max-width: 749px) {
   .hero__collage {

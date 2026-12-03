@@ -1,6 +1,6 @@
-<section class="hero" aria-roledescription="carusel" aria-label="Articole recomandate"
+<section class="hero" [class.hero--single]="slides().length < 2" aria-roledescription="carusel" aria-label="Articole recomandate"
          (mouseenter)="stop()" (mouseleave)="start()" (focusin)="stop()">
-  @for (slide of slides(); track slide.link; let i = $index) {
+  @for (slide of slides(); track slide.image; let i = $index) {
     <div class="hero__slide" [class.is-active]="i === current()" [attr.aria-hidden]="i !== current()"
          aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' din ' + slides().length">
       <!-- Colajul: trei imagini pe trei coloane -->
@@ -11,10 +11,12 @@
       </div>
       <!-- Textul, centrat peste colaj -->
       <div class="hero__content">
-        <span class="eyebrow">{{ slide.eyebrow }}</span>
+        @if (slide.eyebrow) { <span class="eyebrow">{{ slide.eyebrow }}</span> }
         <h2 class="hero__title">{{ slide.title }}</h2>
-        <p class="hero__text">{{ slide.text }}</p>
-        <a class="hero__link" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>
+        @if (slide.text) { <p class="hero__text">{{ slide.text }}</p> }
+        @if (slide.cta && slide.link) {
+          <a class="hero__link" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>
+        }
       </div>
     </div>
   }
@@ -25,7 +27,7 @@
         <app-icon name="arrow-left" />
       </button>
       <div class="hero__dots">
-        @for (slide of slides(); track slide.link; let i = $index) {
+        @for (slide of slides(); track slide.image; let i = $index) {
           <button type="button" class="hero__dot" [class.is-active]="i === current()" (click)="go(i)"
                   [attr.aria-label]="'Mergi la slide-ul ' + (i + 1)" [attr.aria-current]="i === current()"></button>
         }

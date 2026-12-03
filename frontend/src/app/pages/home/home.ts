@@ -28,10 +28,10 @@ export class Home {
   protected readonly latest = toSignal(this.postsService.getLatest(4), { initialValue: [] });
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
 
+  // Ca în demo: un singur banner, doar cu titlul, fără săgeți și fără puncte.
+  // Dacă adaugi mai multe obiecte în listă, apar automat săgețile și slideshow-ul.
   protected readonly slides: HeroSlide[] = [
-    { image: '/images/post-2.svg', sideImages: ['/images/post-5.svg', '/images/post-7.svg'], eyebrow: 'Articol recomandat', title: 'Zece idei pentru un living cald', text: 'Textile, lumină și câteva obiecte bine alese.', cta: 'Citește articolul', link: '/blog/zece-idei-pentru-un-living-cald' },
-    { image: '/images/post-8.svg', sideImages: ['/images/post-3.svg', '/images/post-1.svg'], eyebrow: 'Stil', title: 'Paleta de culori a toamnei', text: 'Tonuri de pământ care se potrivesc cu orice.', cta: 'Citește articolul', link: '/blog/paleta-de-culori-a-toamnei' },
-    { image: '/images/post-4.svg', sideImages: ['/images/post-6.svg', '/images/post-2.svg'], eyebrow: 'Handmade', title: 'Un coș din sfoară, într-o după-amiază', text: 'Un proiect simplu pentru un weekend liniștit.', cta: 'Citește articolul', link: '/blog/un-cos-din-sfoara-in-o-dupa-amiaza' },
+    { image: '/images/post-2.svg', sideImages: ['/images/post-5.svg', '/images/post-7.svg'], title: 'Jurnalul de toamnă e aici!' },
   ];
 
   protected readonly testimonials: Testimonial[] = [

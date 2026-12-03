@@ -1,0 +1,27 @@
+<app-image-banner image="/images/banner.svg" eyebrow="Despre" heading="Bună, eu scriu acest jurnal" size="small" />
+
+<app-image-with-text
+  image="/images/about.svg"
+  eyebrow="Povestea"
+  heading="Cum a început totul"
+  text="Aici povestești, în câteva paragrafe, cine ești și de ce ai început blogul. Textul acesta este temporar." />
+
+<app-marquee [items]="['Acesta e jurnalul meu', 'Casă', 'Stil', 'Handmade']" tone="dark" />
+
+<section class="section">
+  <div class="container">
+    <header class="head" appReveal>
+      <span class="eyebrow">Ce îmi place</span>
+      <h2>Trei lucruri în care cred</h2>
+    </header>
+    <div class="values">
+      @for (v of values; track v.title) {
+        <div class="value" appReveal>
+          <div class="zoom-frame value__media"><img [src]="v.image" alt="" loading="lazy" width="800" height="1000" /></div>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

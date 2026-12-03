@@ -1,0 +1,32 @@
+<section class="hero" aria-roledescription="carusel" aria-label="Articole recomandate"
+         (mouseenter)="stop()" (mouseleave)="start()" (focusin)="stop()">
+  @for (slide of slides(); track slide.link; let i = $index) {
+    <div class="hero__slide" [class.is-active]="i === current()" [attr.aria-hidden]="i !== current()"
+         aria-roledescription="slide" [attr.aria-label]="(i + 1) + ' din ' + slides().length">
+      <img class="hero__image" [src]="slide.image" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" />
+      <div class="hero__content">
+        <span class="eyebrow">{{ slide.eyebrow }}</span>
+        <h2 class="hero__title">{{ slide.title }}</h2>
+        <p class="hero__text">{{ slide.text }}</p>
+        <a class="btn" [routerLink]="slide.link" [attr.tabindex]="i === current() ? null : -1">{{ slide.cta }}</a>
+      </div>
+    </div>
+  }
+
+  @if (slides().length > 1) {
+    <div class="hero__controls">
+      <button type="button" class="hero__arrow" (click)="go(current() - 1)" aria-label="Slide-ul anterior">
+        <app-icon name="arrow-left" />
+      </button>
+      <div class="hero__dots">
+        @for (slide of slides(); track slide.link; let i = $index) {
+          <button type="button" class="hero__dot" [class.is-active]="i === current()" (click)="go(i)"
+                  [attr.aria-label]="'Mergi la slide-ul ' + (i + 1)" [attr.aria-current]="i === current()"></button>
+        }
+      </div>
+      <button type="button" class="hero__arrow" (click)="go(current() + 1)" aria-label="Slide-ul următor">
+        <app-icon name="arrow-right" />
+      </button>
+    </div>
+  }
+</section>

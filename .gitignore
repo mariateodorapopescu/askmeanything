@@ -1,0 +1,22 @@
+# Dependențe și fișiere generate
+node_modules/
+dist/
+.angular/
+frontend/.angular/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrete: niciodată în Git
+.env
+
+# Capturile de ecran ale demo-ului: doar pe calculatorul tău
+reference/
+
+# Editor / sistem
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

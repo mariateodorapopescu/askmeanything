@@ -1,0 +1,62 @@
+<header class="header" [class.is-scrolled]="scrolled()">
+  <div class="header__bar">
+    <button type="button" class="header__icon header__burger" (click)="menuOpen.set(true)"
+            aria-label="Deschide meniul" [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu">
+      <app-icon name="menu" [size]="24" />
+    </button>
+
+    <nav class="header__nav" aria-label="Meniu principal">
+      <ul>
+        @for (item of site.nav; track item.label) {
+          <li>
+            <a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null"
+               routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a class="header__logo" routerLink="/">{{ site.name }}</a>
+
+    <div class="header__tools">
+      <ul class="header__social">
+        @for (s of site.social; track s.label) {
+          <li><a class="header__icon" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+            <app-icon [name]="s.icon" /></a></li>
+        }
+      </ul>
+      <button type="button" class="header__icon" (click)="searchOpen.set(!searchOpen())"
+              aria-label="Caută" [attr.aria-expanded]="searchOpen()" aria-controls="site-search">
+        <app-icon name="search" [size]="22" />
+      </button>
+    </div>
+  </div>
+
+  @if (searchOpen()) {
+    <form id="site-search" class="header__search" role="search" (submit)="$event.preventDefault()">
+      <label class="visually-hidden" for="search-input">Caută în blog</label>
+      <input id="search-input" type="search" placeholder="Caută un articol..." autofocus />
+      <button type="submit" class="btn">Caută</button>
+    </form>
+  }
+</header>
+
+<!-- Meniul de pe telefon: un panou care intră din stânga, peste un fundal întunecat. -->
+<div class="drawer-backdrop" [class.is-open]="menuOpen()" (click)="menuOpen.set(false)"></div>
+<aside id="mobile-menu" class="drawer" [class.is-open]="menuOpen()" [attr.aria-hidden]="!menuOpen()"
+       [attr.inert]="menuOpen() ? null : ''" aria-label="Meniu">
+  <button type="button" class="header__icon drawer__close" (click)="menuOpen.set(false)" aria-label="Închide meniul">
+    <app-icon name="close" [size]="24" />
+  </button>
+  <ul class="drawer__nav">
+    @for (item of site.nav; track item.label) {
+      <li><a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null">{{ item.label }}</a></li>
+    }
+  </ul>
+  <ul class="drawer__social">
+    @for (s of site.social; track s.label) {
+      <li><a class="header__icon" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label">
+        <app-icon [name]="s.icon" /></a></li>
+    }
+  </ul>
+</aside>

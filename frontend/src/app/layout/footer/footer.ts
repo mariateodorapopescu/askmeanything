@@ -1,0 +1,17 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SITE } from '../../core/site.config';
+import { Newsletter } from '../../sections/newsletter/newsletter';
+import { Icon } from '../../shared/icon/icon';
+
+/** Footer-ul maro: linkuri rapide, câteva vorbe despre blog, newsletter, rețele sociale. */
+@Component({
+  selector: 'app-footer',
+  imports: [RouterLink, Newsletter, Icon],
+  templateUrl: './footer.html',
+  styleUrl: './footer.scss',
+})
+export class Footer {
+  protected readonly site = SITE;
+  protected readonly year = new Date().getFullYear();
+}

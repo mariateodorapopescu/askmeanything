@@ -1,0 +1,172 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+}
+
+.header {
+  background: var(--color-bg);
+  border-bottom: var(--border-width) solid transparent;
+  transition: border-color var(--transition-fast);
+
+  &.is-scrolled {
+    border-color: var(--color-border);
+  }
+}
+
+// Trei coloane: meniu | logo | unelte. Logo-ul rămâne exact în centru.
+.header__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: var(--header-padding);
+}
+
+.header__nav ul,
+.header__social,
+.drawer__nav,
+.drawer__social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+
+  a {
+    font-size: var(--text-xs);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: uppercase;
+    text-decoration: none;
+    text-underline-offset: 5px;
+
+    &:hover,
+    &.is-active {
+      text-decoration: underline;
+    }
+  }
+}
+
+.header__logo {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header__tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.header__social {
+  display: flex;
+}
+
+.header__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header__burger {
+  display: none;
+}
+
+.header__search {
+  display: flex;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) 1.25rem;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: var(--border-width) solid var(--color-text);
+    border-right: 0;
+    border-radius: var(--radius);
+    background: transparent;
+  }
+}
+
+// ── Meniul mobil ──
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(35, 34, 34, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+
+  &.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 85vw);
+  padding: 1rem 1.5rem 2rem;
+  background: var(--color-bg);
+  transform: translateX(-100%);
+  transition: transform var(--transition-fast);
+
+  &.is-open {
+    transform: none;
+  }
+}
+
+.drawer__close {
+  align-self: flex-end;
+}
+
+.drawer__nav {
+  flex: 1;
+  margin-top: 1rem;
+
+  a {
+    display: block;
+    padding: 0.85rem 0;
+    border-bottom: var(--border-width) solid var(--color-border);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    text-decoration: none;
+  }
+}
+
+.drawer__social {
+  display: flex;
+  gap: 0.25rem;
+}
+
+// Sub 990px: meniul și rețelele sociale se ascund, apare butonul „hamburger”.
+@media (max-width: 989px) {
+  .header__nav,
+  .header__social {
+    display: none;
+  }
+
+  .header__burger {
+    display: grid;
+  }
+}

@@ -1,0 +1,32 @@
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+/**
+ * Imagine mare cu text deasupra (în tema originală: bannerul de reduceri).
+ * Folosită și ca banner în capul paginilor Blog și Despre (size="small").
+ */
+@Component({
+  selector: 'app-image-banner',
+  imports: [RouterLink],
+  template: `
+    <section class="banner" [class.banner--small]="size() === 'small'">
+      <img class="banner__image" [src]="image()" alt="" loading="lazy" />
+      <div class="banner__content">
+        @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
+        @if (size() === 'small') { <h1>{{ heading() }}</h1> } @else { <h2>{{ heading() }}</h2> }
+        @if (text()) { <p>{{ text() }}</p> }
+        @if (cta()) { <a class="btn btn--outline" [routerLink]="link()">{{ cta() }}</a> }
+      </div>
+    </section>
+  `,
+  styleUrl: './image-banner.scss',
+})
+export class ImageBanner {
+  readonly image = input.required<string>();
+  readonly heading = input.required<string>();
+  readonly eyebrow = input('');
+  readonly text = input('');
+  readonly cta = input('');
+  readonly link = input('/');
+  readonly size = input<'large' | 'small'>('large');
+}

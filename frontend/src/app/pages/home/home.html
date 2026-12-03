@@ -1,0 +1,32 @@
+<app-hero [slides]="slides" />
+
+<app-marquee [items]="['Articole noi', 'Casă', 'Stil', 'Handmade']" />
+
+<app-featured-posts [posts]="latest()" />
+
+<app-image-with-text
+  image="/images/about.svg"
+  eyebrow="Despre mine"
+  heading="Un jurnal despre lucrurile făcute încet"
+  text="Aici vor sta câteva rânduri despre tine și despre de ce scrii acest blog. Textul este temporar și îl schimbi oricând."
+  cta="Citește povestea"
+  link="/despre" />
+
+<app-collection-cards [categories]="categories()" />
+
+<app-image-banner
+  image="/images/banner.svg"
+  eyebrow="Serie nouă"
+  heading="O lună de proiecte handmade"
+  text="Câte un proiect mic în fiecare săptămână."
+  cta="Vezi seria"
+  link="/blog" />
+
+<app-testimonials [items]="testimonials" />
+
+<app-video-banner
+  poster="/images/video-poster.svg"
+  heading="Din atelier"
+  text="Aici poți pune un video scurt făcut de tine." />
+
+<app-newsletter />

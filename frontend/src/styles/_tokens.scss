@@ -1,0 +1,63 @@
+// ─────────────────────────────────────────────────────────────
+// _tokens.scss: TOATE valorile de design ale blogului, într-un singur loc.
+// Componentele folosesc doar aceste variabile (var(--...)), deci dacă
+// schimbi o culoare aici, se schimbă pe tot site-ul.
+// Valorile sunt măsurate din demo-ul temei (culorile nu sunt protejate de licență);
+// fonturile sunt gratuite, de pe Google Fonts.
+// ─────────────────────────────────────────────────────────────
+:root {
+  // Culori
+  --color-bg: #d9d2cc;          // fundal bej
+  --color-surface: #e6e0db;     // carduri, puțin mai deschis decât fundalul
+  --color-text: #232222;        // text aproape negru
+  --color-text-muted: #5b5552;  // text secundar (date, rezumate)
+  --color-accent: #b08269;      // maro-terracotta: butoane, footer
+  --color-accent-dark: #8f6550; // butoane la hover
+  --color-accent-2: #b8a293;    // bej-maro: benzi marquee
+  --color-on-accent: #ffffff;   // text pe fundal colorat
+  --color-border: rgba(35, 34, 34, 0.18);
+
+  // Fonturi
+  // Titluri: un font serif decorativ gratuit, în locul fontului plătit al temei.
+  // Alternative de încercat: "Gloock", "Abril Fatface", "Bodoni Moda".
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "Quattrocento Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs: 0.75rem;   // 12px
+  --text-sm: 0.875rem;  // 14px
+  --text-base: 1rem;    // 16px
+  --text-lg: 1.25rem;   // 20px
+  --text-xl: 1.75rem;   // 28px
+  --text-2xl: clamp(2rem, 4vw, 3rem);
+  --text-hero: clamp(2.5rem, 6vw, 4.75rem);
+  --letter-spacing-caps: 0.12em;
+
+  // Spațieri (desktop)
+  --space-section: 0;          // secțiunile sunt lipite una de alta
+  --section-padding-y: 80px;   // spațiul din interiorul unei secțiuni
+  --grid-gap-y: 20px;
+  --grid-gap-x: 40px;
+  --header-padding: 20px 55px;
+  --page-gutter: 55px;
+  --container-max: 1440px;
+
+  // Forme
+  --radius: 0;                 // colțuri drepte peste tot
+  --border-width: 1px;
+
+  // Animații
+  --marquee-duration: 12s;
+  --image-zoom: 1.2;
+  --transition-fast: 0.3s ease;
+}
+
+// Pe telefon, spațierile se înjumătățesc.
+@media (max-width: 749px) {
+  :root {
+    --section-padding-y: 48px;
+    --grid-gap-y: 10px;
+    --grid-gap-x: 20px;
+    --header-padding: 14px 20px;
+    --page-gutter: 20px;
+  }
+}

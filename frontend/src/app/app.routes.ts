@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+import { Home } from './pages/home/home';
+
+/**
+ * Harta site-ului: ce componentă se afișează pentru fiecare adresă.
+ * loadComponent încarcă pagina abia când e vizitată (fișier JS mai mic la început).
+ */
+export const routes: Routes = [
+  { path: '', component: Home, title: 'Jurnal Boho' },
+  { path: 'blog', loadComponent: () => import('./pages/blog-list/blog-list').then((m) => m.BlogList), title: 'Blog · Jurnal Boho' },
+  { path: 'blog/:slug', loadComponent: () => import('./pages/post/post').then((m) => m.PostPage), title: 'Articol · Jurnal Boho' },
+  { path: 'despre', loadComponent: () => import('./pages/about/about').then((m) => m.About), title: 'Despre · Jurnal Boho' },
+  { path: 'contact', loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact), title: 'Contact · Jurnal Boho' },
+  { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },
+];

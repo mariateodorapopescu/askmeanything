@@ -1,0 +1,32 @@
+<app-image-banner image="/images/banner.svg" eyebrow="Contact" heading="Scrie-mi" size="small" />
+
+<section class="section">
+  <div class="container narrow">
+    <p class="intro">Ai o întrebare sau o idee de articol? Lasă un mesaj și îți răspund în câteva zile.</p>
+
+    @if (sent()) {
+      <p class="thanks" role="status">Mulțumesc! Mesajul a fost trimis.</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="c-name">Nume</label>
+          <input id="c-name" formControlName="name" autocomplete="name" [attr.aria-invalid]="showError('name')" />
+          @if (showError('name')) { <p class="error">Scrie-ți numele.</p> }
+        </div>
+        <div class="field">
+          <label for="c-email">Email</label>
+          <input id="c-email" type="email" formControlName="email" autocomplete="email" [attr.aria-invalid]="showError('email')" />
+          @if (showError('email')) { <p class="error">Scrie o adresă de email validă.</p> }
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-message">Mesaj</label>
+        <textarea id="c-message" rows="6" formControlName="message" [attr.aria-invalid]="showError('message')"></textarea>
+        @if (showError('message')) { <p class="error">Mesajul are nevoie de cel puțin 10 caractere.</p> }
+      </div>
+      <button type="submit" class="btn">Trimite</button>
+    </form>
+  </div>
+</section>

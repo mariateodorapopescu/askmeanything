@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card__media {
+  display: block;
+  aspect-ratio: 4 / 5;
+}
+
+.card__body {
+  padding-top: 1rem;
+}
+
+.card__meta {
+  margin-bottom: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.card__title {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-lg);
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.card__excerpt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.card__more {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+}

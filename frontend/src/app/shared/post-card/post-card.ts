@@ -1,0 +1,20 @@
+import { DatePipe } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Post } from '../../core/models/post';
+
+/**
+ * Cardul unui articol: imagine, dată, titlu, rezumat, link.
+ * În tema originală, aici era cardul de produs (imagine, nume, preț, buton).
+ * Primește articolul prin input(): <app-post-card [post]="p" />
+ */
+@Component({
+  selector: 'app-post-card',
+  imports: [RouterLink, DatePipe],
+  templateUrl: './post-card.html',
+  styleUrl: './post-card.scss',
+})
+export class PostCard {
+  readonly post = input.required<Post>();
+  readonly showExcerpt = input(true);
+}

@@ -1,0 +1,38 @@
+.head {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap-y);
+}
+
+.card {
+  position: relative;
+  display: block;
+  color: var(--color-on-accent);
+  text-decoration: none;
+}
+
+.card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.card__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem;
+  background: linear-gradient(0deg, rgba(35, 34, 34, 0.55), transparent);
+
+  p {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-width: 749px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

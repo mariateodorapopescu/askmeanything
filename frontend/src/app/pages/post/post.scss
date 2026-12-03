@@ -1,0 +1,59 @@
+.post {
+  padding-block: var(--section-padding-y);
+}
+
+.post__header {
+  max-width: 860px;
+  text-align: center;
+}
+
+.post__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.post__title {
+  font-size: var(--text-2xl);
+}
+
+.post__image {
+  width: min(1000px, 100% - 2 * var(--page-gutter));
+  max-height: 640px;
+  margin: 2.5rem auto;
+  object-fit: cover;
+}
+
+// Lățime maximă de ~70 de caractere pe rând: textul se citește mai ușor.
+.post__body {
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.post__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.post__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.missing {
+  text-align: center;
+}

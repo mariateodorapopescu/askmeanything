@@ -1,0 +1,5 @@
+// Stilurile globale: doar importă fișierele din styles/.
+// Stilul fiecărei componente stă în fișierul .scss al componentei.
+@use "styles/tokens";
+@use "styles/base";
+@use "styles/utilities";

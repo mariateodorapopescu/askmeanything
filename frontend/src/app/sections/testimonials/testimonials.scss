@@ -1,0 +1,45 @@
+.head {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap-x);
+}
+
+.quote {
+  margin: 0;
+  padding: 2.5rem 2rem;
+  background: var(--color-surface);
+  text-align: center;
+
+  img {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  blockquote {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    line-height: 1.4;
+  }
+
+  figcaption {
+    font-size: var(--text-xs);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 989px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--grid-gap-y);
+  }
+}

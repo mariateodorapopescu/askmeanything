@@ -1,0 +1,32 @@
+@if (post(); as p) {
+  <article class="post">
+    <header class="post__header container">
+      <p class="post__meta">
+        <time [attr.datetime]="p.publishedAt">{{ p.publishedAt | date: 'd MMMM y' : '' : 'ro' }}</time>
+        · {{ p.readingMinutes }} min de citit
+      </p>
+      <h1 class="post__title">{{ p.title }}</h1>
+    </header>
+
+    <img class="post__image" [src]="p.image" [alt]="p.imageAlt" width="800" height="1000" />
+
+    <div class="post__body">
+      @for (paragraph of p.content; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+
+      <div class="post__footer">
+        <button type="button" class="btn btn--outline" (click)="share()">
+          <app-icon name="share" [size]="16" /> {{ copied() ? 'Link copiat' : 'Distribuie' }}
+        </button>
+        <a class="post__back" routerLink="/blog"><app-icon name="arrow-left" [size]="16" /> Înapoi la blog</a>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section class="section container missing">
+    <h1>Articolul nu există</h1>
+    <p>Poate a fost mutat sau adresa are o greșeală.</p>
+    <a class="btn" routerLink="/blog">Înapoi la blog</a>
+  </section>
+}

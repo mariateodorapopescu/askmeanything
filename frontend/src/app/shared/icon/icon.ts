@@ -6,7 +6,7 @@ import { Component, input } from '@angular/core';
  */
 export type IconName =
   | 'search' | 'menu' | 'close' | 'arrow-left' | 'arrow-right' | 'arrow-long'
-  | 'instagram' | 'pinterest' | 'facebook' | 'share' | 'play' | 'pause' | 'caret' | 'check-box';
+  | 'instagram' | 'pinterest' | 'facebook' | 'share' | 'play' | 'pause' | 'caret' | 'check-box' | 'user';
 
 @Component({
   selector: 'app-icon',
@@ -27,6 +27,7 @@ export type IconName =
         @case ('share') { <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6" /> }
         @case ('play') { <path d="M8 5v14l11-7z" fill="currentColor" /> }
         @case ('check-box') { <rect x="3" y="3" width="18" height="18" /><path d="M7.5 12.5l3 3 6-7" /> }
+        @case ('user') { <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /> }
         @case ('caret') { <path d="M7 10l5 5 5-5" /> }
         @case ('pause') { <path d="M8 5v14M16 5v14" stroke-width="2.5" /> }
       }

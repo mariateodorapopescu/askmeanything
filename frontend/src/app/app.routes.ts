@@ -17,5 +17,6 @@ export const routes: Routes = [
   // Paginile de cont nu apar în meniu: le deschizi direct, după adresă.
   { path: 'autentificare', loadComponent: () => import('./pages/account/login').then((m) => m.Login), title: 'Autentificare · Jurnal Boho' },
   { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont · Jurnal Boho' },
+  { path: 'cont', loadComponent: () => import('./pages/account/account').then((m) => m.Account), title: 'Contul meu · Jurnal Boho' },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },
 ];

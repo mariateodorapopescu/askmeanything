@@ -1,7 +1,7 @@
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 /**
  * Pagina de autentificare, după pagina „Login” din temă (fără butonul „Sign in with shop”).
@@ -53,6 +53,7 @@ export class Login implements OnInit, OnDestroy {
   });
   protected readonly submitted = signal(false);
   private readonly meta = inject(Meta);
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
     // Îi spunem lui Google să nu pună pagina în rezultatele căutării.
@@ -70,6 +71,9 @@ export class Login implements OnInit, OnDestroy {
       return;
     }
     this.submitted.set(true);
+    // Faza 1: nu verificăm încă parola, doar te ducem la pagina contului.
+    // În Faza 2, aici trimitem emailul și parola la Flask și mergem mai departe doar dacă sunt corecte.
+    this.router.navigate(['/cont']);
   }
 
   protected showError(field: 'email' | 'password'): boolean {

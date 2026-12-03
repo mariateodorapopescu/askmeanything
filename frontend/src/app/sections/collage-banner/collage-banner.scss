@@ -79,7 +79,8 @@
     left: 27.5%;
     z-index: 1;
     width: 17.1%;
-    height: auto;
+    // La imagini, top + bottom nu ajung: trebuie și înălțimea explicită (100% - 5,5% - 4,5%).
+    height: 90%;
     object-fit: cover;
   }
 

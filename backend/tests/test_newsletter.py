@@ -87,3 +87,14 @@ def test_unsubscribe_with_reason_and_stats(admin, app, db):
 
 def test_stats_need_admin(client):
     assert client.get("/api/admin/newsletter").status_code == 401
+
+
+def test_publish_without_newsletter(admin, app):
+    subscribe_and_confirm(admin, app)
+    admin.post("/api/admin/posts", json=post_payload(status="draft"), headers=csrf(admin))
+    before = len(outbox(app))
+    res = admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "published", "notify": False}, headers=csrf(admin))
+    assert res.status_code == 200 and len(outbox(app)) == before
+    admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "draft"}, headers=csrf(admin))
+    admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "published"}, headers=csrf(admin))
+    assert len(outbox(app)) == before  # nici la a doua publicare

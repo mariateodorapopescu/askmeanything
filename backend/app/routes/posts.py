@@ -246,7 +246,11 @@ def admin_set_status(slug: str):
     if not doc:
         abort(404, description="Articolul nu există.")
     _bump_version()
-    _announce_if_new(doc)  # prima publicare trimite newsletterul
+    if data.notify:
+        _announce_if_new(doc)  # prima publicare trimite newsletterul
+    elif data.status == "published":
+        # Marcat ca „anunțat”, ca să nu plece emailul nici mai târziu.
+        get_db().posts.update_one({"_id": doc["_id"], "newsletter_at": {"$exists": False}}, {"$set": {"newsletter_at": datetime.now(timezone.utc)}})
     return jsonify(_public(doc))
 
 

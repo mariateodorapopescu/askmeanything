@@ -44,6 +44,12 @@ TEXT_TYPES = {".docx", ".md", ".txt", ".odt"}
 MAX_CONTENT = 100_000  # limita serverului pentru un articol
 
 
+def clean_folder(name: str) -> str:
+    name = re.sub(r"-\d{8}T\d{6}Z-\d+-\d{3}$", "", name, flags=re.I)
+    name = re.sub(r"[-_ ]?\d{4}[-_]\d{4}$", "", name)
+    return name.lower().strip()
+
+
 def slugify(text: str) -> str:
     text = unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:110] or "articol"
@@ -106,8 +112,11 @@ def main() -> None:
     for path in sorted(work.rglob("*")):
         if not path.is_file():
             continue
-        parts = [p.lower() for p in path.relative_to(work).parts]
+        # Drive adaugă la arhive un sufix cu data („USO-20261203T172503Z-1-001”), iar unele
+        # foldere au anul („pcom_2025_2026”): le scoatem, ca să rămână doar materia.
+        parts = [clean_folder(p) for p in path.relative_to(work).parts]
         # parts[0] = „Shicoala”, parts[1] = materia
+        # Arhiva întregului folder: Shicoala/USO/...; arhiva unei materii: USO/...
         subject_folder = parts[1] if len(parts) > 2 and parts[0].startswith("shicoala") else parts[0]
         rel = "/".join(path.relative_to(work).parts)
         name = path.name.lower()

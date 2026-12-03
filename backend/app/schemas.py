@@ -100,6 +100,8 @@ class NewPasswordIn(Strict):
 
 class StatusIn(Strict):
     status: Literal["draft", "published"]
+    # false = publică fără email către abonați (ex. când publici zeci de articole importate deodată)
+    notify: bool = True
 
 
 class EventIn(Strict):

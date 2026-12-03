@@ -1,6 +1,7 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 import { Icon } from '../../shared/icon/icon';
 import { Reveal } from '../../shared/reveal/reveal';
 
@@ -16,9 +17,9 @@ import { Reveal } from '../../shared/reveal/reveal';
   template: `
     <section class="account container" appReveal>
       <h1>Contul meu</h1>
-      <a class="account__logout" routerLink="/autentificare">
+      <button type="button" class="account__logout" (click)="logout()">
         <app-icon name="user" [size]="20" /> <span>Ieși din cont</span>
-      </a>
+      </button>
 
       <div class="account__grid">
         <div>
@@ -39,7 +40,7 @@ import { Reveal } from '../../shared/reveal/reveal';
     h1 { margin-bottom: 1.5rem; font-size: var(--text-2xl); }
     h2 { margin-bottom: 1rem; font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
     .account__logout, .account__link { color: var(--color-text); text-underline-offset: 4px; }
-    .account__logout { display: inline-flex; align-items: center; gap: 0.6rem; }
+    .account__logout { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0; border: 0; background: none; cursor: pointer; }
     .account__logout span { text-decoration: underline; }
     // Două coloane: articolele în stânga, detaliile lipite de dreapta (ca în demo).
     .account__grid { display: flex; justify-content: space-between; gap: 3rem; margin-top: 4rem; }
@@ -49,6 +50,13 @@ import { Reveal } from '../../shared/reveal/reveal';
 })
 export class Account implements OnInit, OnDestroy {
   private readonly meta = inject(Meta);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  protected logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/autentificare']);
+  }
 
   ngOnInit(): void {
     this.meta.updateTag({ name: 'robots', content: 'noindex' });

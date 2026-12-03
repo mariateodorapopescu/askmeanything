@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/auth/auth.guard';
 import { Home } from './pages/home/home';
 
 /**
@@ -17,7 +18,9 @@ export const routes: Routes = [
   // Paginile de cont nu apar în meniu: le deschizi direct, după adresă.
   { path: 'autentificare', loadComponent: () => import('./pages/account/login').then((m) => m.Login), title: 'Autentificare · Jurnal Boho' },
   { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont · Jurnal Boho' },
-  { path: 'cont/articole', loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele · Jurnal Boho' },
-  { path: 'cont', loadComponent: () => import('./pages/account/account').then((m) => m.Account), title: 'Contul meu · Jurnal Boho' },
+  { path: 'resetare-parola', loadComponent: () => import('./pages/account/reset-password').then((m) => m.ResetPassword), title: 'Resetează parola · Jurnal Boho' },
+  // canActivate: [authGuard] = pagina se deschide doar dacă ești logată.
+  { path: 'cont/articole', canActivate: [authGuard], loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele · Jurnal Boho' },
+  { path: 'cont', canActivate: [authGuard], loadComponent: () => import('./pages/account/account').then((m) => m.Account), title: 'Contul meu · Jurnal Boho' },
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există' },
 ];

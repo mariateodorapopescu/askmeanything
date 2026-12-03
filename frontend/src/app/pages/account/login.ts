@@ -1,4 +1,5 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
+import { AuthService } from '../../core/auth/auth.service';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
@@ -20,8 +21,8 @@ import { Router, RouterLink } from '@angular/router';
     <form class="account-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <h1>Autentificare</h1>
 
-      @if (submitted()) {
-        <p class="account-form__note" role="status">Formularul e completat corect. Intrarea în cont va funcționa în Faza 2, cu Flask.</p>
+      @if (inapoi()) {
+        <p class="account-form__note" role="status">Ca să deschizi pagina asta, intră întâi în cont.</p>
       }
 
       <div class="field" [class.is-invalid]="showError('email')">
@@ -38,8 +39,7 @@ import { Router, RouterLink } from '@angular/router';
       </div>
       @if (showError('password')) { <p class="account-form__error" id="login-password-error">Scrie parola.</p> }
 
-      <!-- Resetarea parolei vine în Faza 2; până atunci, linkul duce la Contact. -->
-      <a class="account-form__link" routerLink="/contact">Ai uitat parola?</a>
+      <a class="account-form__link" routerLink="/resetare-parola">Ai uitat parola?</a>
 
       <button type="submit" class="btn">Intră</button>
       <a class="account-form__link account-form__center" routerLink="/inregistrare">Creează cont</a>
@@ -54,6 +54,9 @@ export class Login implements OnInit, OnDestroy {
   protected readonly submitted = signal(false);
   private readonly meta = inject(Meta);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
+  // Unde te duc după login (vine din adresă: ?inapoi=/cont/articole).
+  readonly inapoi = input<string>();
 
   ngOnInit(): void {
     // Îi spunem lui Google să nu pună pagina în rezultatele căutării.
@@ -71,9 +74,12 @@ export class Login implements OnInit, OnDestroy {
       return;
     }
     this.submitted.set(true);
-    // Faza 1: nu verificăm încă parola, doar te ducem la pagina contului.
+    // Faza 1: nu verificăm încă parola, doar ținem minte că ești logată.
     // În Faza 2, aici trimitem emailul și parola la Flask și mergem mai departe doar dacă sunt corecte.
-    this.router.navigate(['/cont']);
+    this.auth.login(this.form.controls.email.value);
+    // Acceptăm doar adrese din site (care încep cu „/”), nu linkuri spre alte site-uri.
+    const target = this.inapoi();
+    this.router.navigateByUrl(target?.startsWith('/') && !target.startsWith('//') ? target : '/cont');
   }
 
   protected showError(field: 'email' | 'password'): boolean {

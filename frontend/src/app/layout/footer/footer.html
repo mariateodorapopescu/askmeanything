@@ -4,8 +4,8 @@
     <div>
       <h2 class="footer__title">Linkuri</h2>
       <ul class="footer__links">
-        @for (item of site.nav; track item.label) {
-          <li><a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null">{{ item.label }}</a></li>
+        @for (item of links; track item.label) {
+          <li><a [routerLink]="item.path" [queryParams]="item.category ? { categorie: item.category } : null">{{ item.label }}</a></li>
         }
       </ul>
     </div>

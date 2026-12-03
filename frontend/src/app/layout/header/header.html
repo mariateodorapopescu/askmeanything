@@ -25,10 +25,28 @@
   <!-- Rândul 2: meniul, centrat sub logo (doar pe ecrane mari) -->
   <nav class="header__nav" aria-label="Meniu principal">
     <ul>
-      @for (item of site.nav; track item.label) {
-        <li>
-          <a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null"
-             routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+      @for (item of site.nav; track item.label; let i = $index) {
+        <li class="nav__item">
+          @if (item.children) {
+            <!-- Dropdown: un buton care deschide/închide lista de dedesubt -->
+            <button type="button" class="nav__toggle" (click)="toggleSubmenu(item.label)"
+                    [attr.aria-expanded]="openSubmenu() === item.label" [attr.aria-controls]="'submenu-' + i">
+              {{ item.label }}
+              <app-icon class="nav__caret" name="caret" [size]="14" />
+            </button>
+            @if (openSubmenu() === item.label) {
+              <ul class="nav__submenu" [id]="'submenu-' + i">
+                @for (child of item.children; track child.label) {
+                  <li>
+                    <a [routerLink]="child.path" [queryParams]="child.category ? { categorie: child.category } : null">{{ child.label }}</a>
+                  </li>
+                }
+              </ul>
+            }
+          } @else {
+            <a [routerLink]="item.path" [queryParams]="item.category ? { categorie: item.category } : null"
+               routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">{{ item.label }}</a>
+          }
         </li>
       }
     </ul>
@@ -52,7 +70,19 @@
   </button>
   <ul class="drawer__nav">
     @for (item of site.nav; track item.label) {
-      <li><a [routerLink]="item.path" [queryParams]="'category' in item ? { categorie: item.category } : null">{{ item.label }}</a></li>
+      @if (item.children) {
+        <!-- În meniul de pe telefon, dropdown-ul apare ca o listă sub titlul lui -->
+        <li class="drawer__group">
+          <span class="drawer__group-title">{{ item.label }}</span>
+          <ul>
+            @for (child of item.children; track child.label) {
+              <li><a [routerLink]="child.path" [queryParams]="child.category ? { categorie: child.category } : null">{{ child.label }}</a></li>
+            }
+          </ul>
+        </li>
+      } @else {
+        <li><a [routerLink]="item.path">{{ item.label }}</a></li>
+      }
     }
   </ul>
   <ul class="drawer__social">

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SITE } from '../../core/site.config';
+import { NAV_LINKS, SITE } from '../../core/site.config';
 import { Newsletter } from '../../sections/newsletter/newsletter';
 import { Icon } from '../../shared/icon/icon';
 
@@ -13,6 +13,7 @@ import { Icon } from '../../shared/icon/icon';
 })
 export class Footer {
   protected readonly site = SITE;
+  protected readonly links = NAV_LINKS;
   protected readonly year = new Date().getFullYear();
   // „Jurnal Boho” → „JB”
   protected readonly initials = SITE.name.split(' ').map((w) => w[0]).join('');

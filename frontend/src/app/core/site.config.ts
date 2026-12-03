@@ -1,3 +1,18 @@
+/** Un link din meniu. category = filtrul ?categorie= din lista de articole. */
+export interface NavLink {
+  label: string;
+  path: string;
+  category?: string;
+}
+
+/** Un element din meniu: fie un link, fie un dropdown cu linkuri (children). */
+export interface NavItem {
+  label: string;
+  path?: string;
+  category?: string;
+  children?: NavLink[];
+}
+
 /**
  * Textele generale ale site-ului (nume, meniu, linkuri), într-un singur loc.
  * Le schimbi aici și apar peste tot.
@@ -6,18 +21,30 @@ export const SITE = {
   name: 'Jurnal Boho',
   tagline: 'Casă, stil și lucruri făcute cu grijă',
   announcements: ['Articol nou în fiecare joi', 'Abonează-te la newsletter', 'Idei de cadouri făcute de mână'],
+  // „Categorii” e un dropdown, ca „Shop” din temă.
   nav: [
     { label: 'Acasă', path: '/' },
     { label: 'Blog', path: '/blog' },
-    { label: 'Casă', path: '/blog', category: 'casa' },
-    { label: 'Stil', path: '/blog', category: 'stil' },
-    { label: 'Handmade', path: '/blog', category: 'handmade' },
+    {
+      label: 'Categorii',
+      children: [
+        { label: 'Casă', path: '/blog', category: 'casa' },
+        { label: 'Stil', path: '/blog', category: 'stil' },
+        { label: 'Handmade', path: '/blog', category: 'handmade' },
+        { label: 'Toate articolele', path: '/blog' },
+      ],
+    },
     { label: 'Despre', path: '/despre' },
     { label: 'Contact', path: '/contact' },
-  ],
+  ] as NavItem[],
   social: [
-    { label: 'Instagram', icon: 'instagram', url: 'https://instagram.com/' },
-    { label: 'Pinterest', icon: 'pinterest', url: 'https://pinterest.com/' },
-    { label: 'Facebook', icon: 'facebook', url: 'https://facebook.com/' },
+    { label: 'Instagram', icon: 'instagram' as const, url: 'https://instagram.com/' },
+    { label: 'Pinterest', icon: 'pinterest' as const, url: 'https://pinterest.com/' },
+    { label: 'Facebook', icon: 'facebook' as const, url: 'https://facebook.com/' },
   ],
-} as const;
+};
+
+/** Toate linkurile din meniu, fără dropdown-uri (pentru footer). */
+export const NAV_LINKS: NavLink[] = SITE.nav.flatMap((item) =>
+  item.children ?? (item.path ? [{ label: item.label, path: item.path, category: item.category }] : []),
+);

@@ -43,7 +43,7 @@ export const SITE = {
     'Ask Me Anything: blogul unei studente la master la Poli. Întrebări și răspunsuri, story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predau.',
   author: 'PMT', // numele tău, cum vrei să apară la articole
   defaultImage: '/images/og-default.jpg', // imaginea arătată când distribui un link (1200×630, JPG: rețelele nu arată SVG)
-  announcements: ['Ask me anything', 'Articole noi în fiecare săptămână', 'Rezumate de laborator în School', 'Abonează-te la newsletter'],
+  // Textele din banda de sus: se schimbă din Contul meu → Pagini → „Pe toate paginile” (core/content/site-content.ts).
   // Textul din footer, la „Cine sunt eu?” (preluat de pe prima versiune a blogului).
   about:
     'Sunt o tânără creativă și ambițioasă, studentă la master la Poli, cu abilități interpersonale puternice. În timpul liber, îmi place să învăț despre psihologie, relațiile interumane, dar și despre baze de date, inteligență artificială și machine learning, dezvoltare software și web.',

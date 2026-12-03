@@ -1,4 +1,4 @@
-import { Component, ElementRef, afterNextRender, computed, inject, input } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, input } from '@angular/core';
 
 /**
  * Bandă cu text care defilează continuu și se oprește la hover.
@@ -34,12 +34,19 @@ export class Marquee {
     // afterNextRender rulează după ce Angular a desenat componenta în pagină,
     // deci putem măsura cât de lată e.
     // Așteptăm și fonturile (document.fonts.ready), pentru că lățimea textului depinde de ele.
-    afterNextRender(async () => {
-      await document.fonts?.ready;
-      const group = this.host.nativeElement.querySelector('.marquee__group') as HTMLElement | null;
-      if (!group) return;
-      const seconds = group.offsetWidth / this.speed();
-      this.host.nativeElement.style.setProperty('--marquee-duration', `${seconds}s`);
+    afterNextRender(() => this.measure());
+    // Dacă textele se schimbă (ex. le-ai editat din cont), măsurăm din nou, ca viteza să rămână aceeași.
+    effect(() => {
+      this.items();
+      setTimeout(() => this.measure());
     });
+  }
+
+  private async measure(): Promise<void> {
+    await document.fonts?.ready;
+    const group = this.host.nativeElement.querySelector('.marquee__group') as HTMLElement | null;
+    if (!group) return;
+    const seconds = group.offsetWidth / this.speed();
+    this.host.nativeElement.style.setProperty('--marquee-duration', `${seconds}s`);
   }
 }

@@ -153,6 +153,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     name: 'Pe toate paginile',
     path: '/',
     fields: [
+      f('common.announcements', 'Banda de sus (câte un mesaj pe rând)', 'Ask me anything\nÎntrebările voastre, răspunsurile mele\nRezumate de laborator în School\nAbonează-te și află primul când apare ceva nou', true),
       f('newsletter.heading', 'Newsletter: titlul', 'Primește articolele noi pe email'),
       f('newsletter.text', 'Newsletter: textul', 'Câte un email doar când apare un articol nou. Te poți dezabona oricând, dintr-un click.', true),
       f('footer.about', 'Footer: „Cine sunt eu?”', 'Sunt o tânără creativă și ambițioasă, studentă la master la Poli, cu abilități interpersonale puternice. În timpul liber, îmi place să învăț despre psihologie, relațiile interumane, dar și despre baze de date, inteligență artificială și machine learning, dezvoltare software și web.', true),

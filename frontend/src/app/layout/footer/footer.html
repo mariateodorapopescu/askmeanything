@@ -1,5 +1,6 @@
 <footer class="footer">
-  <div class="container footer__grid">
+  <!-- Rândul de sus: linkuri | despre | insigna rotundă -->
+  <div class="container footer__top">
     <div>
       <h2 class="footer__title">Linkuri</h2>
       <ul class="footer__links">
@@ -10,20 +11,39 @@
     </div>
     <div>
       <h2 class="footer__title">Despre</h2>
-      <p>{{ site.name }} este un jurnal despre casă, stil și lucruri făcute cu grijă. Textul acesta e temporar: aici scrii două-trei fraze despre tine.</p>
+      <p class="footer__about">{{ site.name }} este un jurnal despre casă, stil și lucruri făcute cu grijă. Textul acesta e temporar: aici scrii două-trei fraze despre tine.</p>
     </div>
-    <div>
-      <h2 class="footer__title">Newsletter</h2>
-      <p>Un email pe săptămână cu articolele noi.</p>
+
+    <!-- Insigna rotundă: un logo secundar, desenat de noi ca SVG.
+         Textul merge pe un cerc (textPath), iar inițialele stau în mijloc. -->
+    <svg class="footer__badge" viewBox="0 0 200 200" role="img" [attr.aria-label]="site.name">
+      <defs>
+        <path id="badge-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
+      </defs>
+      <circle cx="100" cy="100" r="96" />
+      <circle cx="100" cy="100" r="54" />
+      <text class="footer__badge-ring">
+        <!-- textLength întinde textul pe tot cercul (circumferința = 2 × π × 74 ≈ 465) -->
+        <textPath href="#badge-circle" startOffset="0" textLength="458" lengthAdjust="spacing">{{ badgeText }}</textPath>
+      </text>
+      <text class="footer__badge-initials" x="100" y="112" text-anchor="middle">{{ initials }}</text>
+    </svg>
+  </div>
+
+  <!-- Rândul din mijloc: newsletter | rețele sociale -->
+  <div class="container footer__middle">
+    <div class="footer__newsletter">
+      <h2 class="footer__title">Abonează-te la newsletter</h2>
       <app-newsletter [compact]="true" />
     </div>
-  </div>
-  <div class="container footer__bottom">
     <ul class="footer__social">
       @for (s of site.social; track s.label) {
-        <li><a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label"><app-icon [name]="s.icon" /></a></li>
+        <li><a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label"><app-icon [name]="s.icon" [size]="22" /></a></li>
       }
     </ul>
+  </div>
+
+  <div class="container footer__bottom">
     <p>© {{ year }} {{ site.name }}</p>
   </div>
 </footer>

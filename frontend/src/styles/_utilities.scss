@@ -105,18 +105,10 @@
 }
 
 
-// Link cu săgeată („Vezi articolele →”). La hover, coada săgeții se lungește
-// spre stânga, ca în temă: linia pornește la 70% din lungime și crește la 100%.
-.arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text);
-  font-size: 1.03rem;
-  letter-spacing: var(--letter-spacing-button);
-  text-transform: uppercase;
-  text-decoration: none;
-
+// Săgeată care se lungește la hover (pe link-uri și pe butonul din câmpul de email).
+// Linia cozii pornește la 70% din lungime și crește la 100%, ca în temă.
+.arrow-link,
+.field__button {
   .arrow-shaft {
     transform: scaleX(0.7);
     transform-box: fill-box;    // transformarea se raportează la linie, nu la tot SVG-ul
@@ -127,4 +119,16 @@
   &:hover .arrow-shaft {
     transform: scaleX(1);
   }
+}
+
+// Link cu săgeată („Vezi articolele →”).
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-size: 1.03rem;
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: uppercase;
+  text-decoration: none;
 }

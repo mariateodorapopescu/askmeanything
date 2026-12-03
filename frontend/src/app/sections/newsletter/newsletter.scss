@@ -14,39 +14,77 @@
 }
 
 .nl--compact .nl__inner {
+  max-width: 396px;
   margin: 0;
 }
 
 .nl__form {
-  display: flex;
-  gap: 0;
   margin-top: 1.5rem;
+}
 
-  input {
-    flex: 1;
-    min-width: 0;
-    min-height: 48px;
-    padding: 0 1rem;
-    border: var(--border-width) solid currentColor;
-    border-right: 0;
-    border-radius: var(--radius);
-    background: transparent;
-  }
+.nl--compact .nl__form {
+  margin-top: 0;
+}
 
-  input::placeholder {
-    color: inherit;
-    opacity: 0.7;
+// ── Câmpul cu etichetă care urcă (ca în temă) ──
+// Chenarul e un box-shadow de 1px, la 55% opacitate, în culoarea textului.
+// La hover și când scrii în el, se îngroașă, ca butoanele.
+.field {
+  position: relative;
+  box-shadow: 0 0 0 var(--border-width) color-mix(in srgb, currentColor 55%, transparent);
+  transition: box-shadow 0.1s ease;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: 0 0 0 2px color-mix(in srgb, currentColor 75%, transparent);
   }
 }
 
-.nl__form .btn {
-  flex-shrink: 0;
-  padding-inline: 20px;
+.field__input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 18px 56px 2px 16.5px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  outline: none; // conturul de focus e chenarul îngroșat de mai sus
 }
 
-.nl--compact .nl__form .btn {
-  background: var(--color-text);
-  border-color: var(--color-text);
+// Eticheta stă în mijlocul câmpului...
+.field__label {
+  position: absolute;
+  top: 50%;
+  left: 16.5px;
+  opacity: 0.75;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: top 0.1s ease, font-size 0.1s ease;
+}
+
+// ...și urcă sus, mai mică, când câmpul are focus sau conține text.
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label {
+  top: 14px;
+  font-size: 0.75rem;
+}
+
+// Butonul de trimitere: doar o săgeată, fără fundal.
+.field__button {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+  // Săgeata se lungește la hover: regula e în _utilities.scss (.arrow-link, .field__button).
+
 }
 
 .nl__thanks {

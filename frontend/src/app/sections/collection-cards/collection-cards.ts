@@ -23,7 +23,7 @@ import { Reveal } from '../../shared/reveal/reveal';
               <h3 class="col__title">{{ cat.name }}</h3>
               <p class="col__text">{{ cat.description }}</p>
               <a class="arrow-link" routerLink="/blog" [queryParams]="{ categorie: cat.slug }">
-                Vezi articolele <app-icon name="arrow-right" [size]="16" />
+                Vezi articolele <app-icon name="arrow-long" [size]="18" />
               </a>
             </div>
           }

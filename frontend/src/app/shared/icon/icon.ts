@@ -5,7 +5,7 @@ import { Component, input } from '@angular/core';
  * Folosire: <app-icon name="search" />
  */
 export type IconName =
-  | 'search' | 'menu' | 'close' | 'arrow-left' | 'arrow-right'
+  | 'search' | 'menu' | 'close' | 'arrow-left' | 'arrow-right' | 'arrow-long'
   | 'instagram' | 'pinterest' | 'facebook' | 'share' | 'play';
 
 @Component({
@@ -19,6 +19,8 @@ export type IconName =
         @case ('close') { <path d="M5 5l14 14M19 5 5 19" /> }
         @case ('arrow-left') { <path d="M15 5l-7 7 7 7" /> }
         @case ('arrow-right') { <path d="M9 5l7 7-7 7" /> }
+        <!-- Săgeată întreagă: coada e o linie separată, ca să o putem lungi la hover. -->
+        @case ('arrow-long') { <line class="arrow-shaft" x1="3" y1="12" x2="20" y2="12" /><path d="M14 6l6 6-6 6" /> }
         @case ('instagram') { <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" /> }
         @case ('pinterest') { <circle cx="12" cy="12" r="9" /><path d="M11 8.5c3-1 5 .5 5 3s-2 4-3.5 3.5M12 10l-2.5 10" /> }
         @case ('facebook') { <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /> }

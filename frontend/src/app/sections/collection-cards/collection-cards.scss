@@ -11,15 +11,11 @@
   margin-bottom: 1.5rem;
 }
 
-// Titlul e în fontul decorativ, cu majuscule și culoarea accent.
+// Titlul e în fontul decorativ, cu majuscule.
 .col__title {
   margin-bottom: 0.75rem;
-  color: var(--color-accent);
   font-size: var(--text-xl);
   text-transform: uppercase;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
 }
 
 .col__text {

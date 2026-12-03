@@ -13,8 +13,10 @@
     @if (showExcerpt()) {
       <p class="card__excerpt">{{ post().excerpt }}</p>
     }
-    <a class="card__more" [routerLink]="['/blog', post().slug]">
-      Citește<span class="visually-hidden"> „{{ post().title }}”</span>
-    </a>
+    @if (variant() === 'feature') {
+      <a class="card__more" [routerLink]="['/blog', post().slug]">
+        Citește<span class="visually-hidden"> „{{ post().title }}”</span>
+      </a>
+    }
   </div>
 </article>

@@ -1,13 +1,13 @@
-<app-image-banner image="/images/banner.svg" eyebrow="Blog" [heading]="heading()" size="small" />
+<!-- Același banner colaj ca pe pagina Despre (așa e și în demo). -->
+<app-collage-banner
+  leftImage="/images/post-5.svg"
+  rightImage="/images/post-7.svg"
+  kicker="Jurnal Boho"
+  heading="Scris încet, cu grijă" />
 
 <section class="section">
   <div class="container">
-    <nav class="filters" aria-label="Categorii">
-      <a routerLink="/blog" [class.is-active]="!categorie()">Toate</a>
-      @for (cat of categories(); track cat.slug) {
-        <a routerLink="/blog" [queryParams]="{ categorie: cat.slug }" [class.is-active]="categorie() === cat.slug">{{ cat.name }}</a>
-      }
-    </nav>
+    <h1 class="blog__title">{{ heading() }}</h1>
 
     @if (visible().length) {
       <div class="grid">

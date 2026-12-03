@@ -17,6 +17,7 @@ import { Post } from '../../core/models/post';
 export class PostCard {
   readonly post = input.required<Post>();
   readonly showExcerpt = input(true);
+  // 'default' = cardul din lista de blog a temei: imagine lată într-o ramă subțire, titlu, dată, rezumat.
   // 'feature' = text centrat și buton pe toată lățimea, ca produsele din pagina principală a temei.
   readonly variant = input<'default' | 'feature'>('default');
 }

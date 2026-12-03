@@ -1,8 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { PostsService } from '../../core/services/posts.service';
-import { ImageBanner } from '../../sections/image-banner/image-banner';
+import { CollageBanner } from '../../sections/collage-banner/collage-banner';
 import { Pagination } from '../../shared/pagination/pagination';
 import { PostCard } from '../../shared/post-card/post-card';
 
@@ -13,7 +12,7 @@ import { PostCard } from '../../shared/post-card/post-card';
  */
 @Component({
   selector: 'app-blog-list',
-  imports: [ImageBanner, PostCard, Pagination, RouterLink],
+  imports: [CollageBanner, PostCard, Pagination],
   templateUrl: './blog-list.html',
   styleUrl: './blog-list.scss',
 })
@@ -24,7 +23,7 @@ export class BlogList {
   private readonly allPosts = toSignal(this.postsService.getPosts(), { initialValue: [] });
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
 
-  protected readonly pageSize = 8;
+  protected readonly pageSize = 6; // articole pe pagină
   protected readonly page = signal(1);
 
   // computed() recalculează automat când se schimbă ce citește înăuntru.
@@ -38,7 +37,7 @@ export class BlogList {
     return this.filtered().slice(start, start + this.pageSize);
   });
   protected readonly heading = computed(
-    () => this.categories().find((c) => c.slug === this.categorie())?.name ?? 'Jurnal',
+    () => this.categories().find((c) => c.slug === this.categorie())?.name ?? 'Din jurnal',
   );
 
   protected changePage(page: number): void {

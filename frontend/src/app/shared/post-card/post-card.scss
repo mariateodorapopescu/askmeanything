@@ -4,22 +4,28 @@
   height: 100%;
 }
 
+// ── Cardul din lista de blog (ca în temă) ──
+// Imaginea stă într-o ramă subțire, cu 15px spațiu între ramă și poză.
 .card__media {
   display: block;
-  aspect-ratio: 277 / 351; // proporția imaginilor de produs din temă
+  padding: 15px;
+  border: var(--border-width) solid var(--color-text);
+
+  img {
+    aspect-ratio: 770 / 350; // poză lată, măsurată în demo
+  }
 }
 
 .card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding-top: 1rem;
+  padding-top: 1.25rem;
 }
 
-// Titlul e în fontul decorativ, ca numele produselor din temă.
 .card__title {
-  margin-bottom: 0.25rem;
-  font-size: var(--text-xl);
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
 
   a {
     color: inherit;
@@ -27,21 +33,24 @@
 
     &:hover {
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
     }
   }
 }
 
-// Data stă unde era prețul în temă.
+// Data: fontul titlurilor, mică, cu majuscule și gri (ca „AUGUST 18, 2022”).
 .card__meta {
-  margin-bottom: 0.75rem;
-  color: var(--color-text);
-  font-size: var(--text-sm);
-  letter-spacing: var(--letter-spacing-button);
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .card__excerpt {
-  font-size: var(--text-sm);
+  margin: 0;
 }
 
 .card__more {
@@ -55,6 +64,33 @@
 // ca butonul „Choose options” de sub produsele din temă.
 .card--feature {
   text-align: center;
+
+  .card__media {
+    padding: 0;
+    border: 0;
+
+    img {
+      aspect-ratio: 277 / 351; // proporția imaginilor de produs din temă
+    }
+  }
+
+  .card__body {
+    padding-top: 1rem;
+  }
+
+  .card__title {
+    margin-bottom: 0.25rem;
+    font-size: var(--text-xl);
+  }
+
+  .card__meta {
+    margin-bottom: 0.75rem;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    letter-spacing: var(--letter-spacing-button);
+    text-transform: none;
+  }
 
   .card__more {
     display: flex;

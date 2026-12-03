@@ -19,7 +19,9 @@
 .footer__title {
   margin-bottom: 1.25rem;
   color: var(--color-on-accent);
-  font-size: var(--text-xl);
+  font-family: var(--font-logo);
+  font-size: 2rem;
+  letter-spacing: 0.02em;
 }
 
 .footer__links {
@@ -65,7 +67,7 @@
 .footer__badge-initials {
   fill: var(--color-on-accent);
   stroke: none;
-  font-family: var(--font-heading);
+  font-family: var(--font-logo);
   font-size: 40px;
 }
 

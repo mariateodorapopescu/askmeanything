@@ -70,8 +70,8 @@
   color: var(--color-hero-link);
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 3.4vw, 3.75rem);
+  font-size-adjust: ex-height 0.42; // scrisul de mână e mic: îl mărim
   line-height: 1;
-  text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
 
@@ -124,8 +124,8 @@
   color: var(--color-on-accent);
   font-family: var(--font-heading);
   font-size: var(--text-xl);
+  font-size-adjust: ex-height 0.42;
   letter-spacing: var(--letter-spacing-heading);
-  text-transform: uppercase;
   text-underline-offset: 6px;
 }
 

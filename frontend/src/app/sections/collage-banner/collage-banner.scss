@@ -24,11 +24,11 @@
   text-align: center;
 }
 
-// Textul mic de deasupra: un serif clasic, gri-maro, ca „Cindy Jewelry” din demo.
+// Textul mic de deasupra: în fontul logo-ului, gri-marodin demo.
 .cb__kicker {
   margin: 0 0 0.5rem;
   color: #8f8079;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-logo);
   font-size: clamp(1.5rem, 2.8vw, 3rem);
   line-height: 1.1;
 }

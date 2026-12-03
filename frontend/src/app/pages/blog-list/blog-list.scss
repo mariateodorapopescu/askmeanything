@@ -41,11 +41,11 @@
   gap: 0.5rem 2rem;
 }
 
-// „Filtru:” și „Sortează:” în fontul decorativ, mai mici.
+// „Filtru:” și „Sortează:” în fontul de text, mai mici.
 .toolbar__label,
 .toolbar__count {
   color: var(--color-text-soft);
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: 0.95rem;
 }
 

@@ -2,7 +2,7 @@
   <!-- Rândul de sus: linkuri | despre | insigna rotundă -->
   <div class="container footer__top">
     <div>
-      <h2 class="footer__title">Linkuri</h2>
+      <h2 class="footer__title">Link-uri utile</h2>
       <ul class="footer__links">
         @for (item of links; track item.label) {
           <li><a [routerLink]="item.path" [queryParams]="navQuery(item)">{{ item.label }}</a></li>
@@ -33,7 +33,7 @@
   <!-- Rândul din mijloc: newsletter | rețele sociale -->
   <div class="container footer__middle">
     <div class="footer__newsletter">
-      <h2 class="footer__title">Abonează-te la newsletter</h2>
+      <h2 class="footer__title">Fii la curent cu noile mele postări</h2>
       <app-newsletter [compact]="true" />
     </div>
     <ul class="footer__social">

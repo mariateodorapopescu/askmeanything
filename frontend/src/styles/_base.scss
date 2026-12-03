@@ -30,6 +30,9 @@ h4 {
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: var(--letter-spacing-heading);
+  // Fonturile de mână (Tangerine) au literele foarte mici la aceeași mărime.
+  // font-size-adjust le mărește până la o înălțime a literelor potrivită.
+  font-size-adjust: ex-height 0.42;
 }
 
 h1 { font-size: var(--text-hero); }

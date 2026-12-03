@@ -16,8 +16,8 @@
   text-underline-offset: 4px;
 }
 
-.mp__back {
-  margin-bottom: 2.5rem;
+.mp__links {
+  margin: 0 0 2.5rem;
 }
 
 .mp__add {
@@ -124,4 +124,74 @@
 
 .mp__actions {
   flex-wrap: wrap;
+}
+
+// ── Căutare și filtre ──
+.mp__filters {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 900px;
+  margin: -1.5rem 0 3.5rem;
+}
+
+.mp__search {
+  width: 100%;
+  max-width: 600px;
+
+  input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+
+    &:focus {
+      border-color: var(--color-text);
+      outline: none;
+    }
+  }
+}
+
+.mp__selects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+
+  label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  select {
+    min-width: 150px;
+    padding: 0.45rem 0.5rem;
+    border: var(--border-width) solid var(--color-border);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+  }
+}
+
+.mp__found {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.mp__reset {
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
 }

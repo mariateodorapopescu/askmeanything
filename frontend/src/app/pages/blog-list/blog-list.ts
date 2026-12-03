@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Post } from '../../core/models/post';
 import { PostsService } from '../../core/services/posts.service';
-import { SERIES_NAMES, SUBJECTS } from '../../core/site.config';
+import { DURATIONS, inDuration, listSeries, matchesSearch, seriesName } from '../../core/post-filters';
+import { SUBJECTS } from '../../core/site.config';
 import { CollageBanner } from '../../sections/collage-banner/collage-banner';
 import { FilterDropdown } from '../../shared/filter-dropdown/filter-dropdown';
 import { Icon } from '../../shared/icon/icon';
@@ -13,26 +14,6 @@ import { Pagination } from '../../shared/pagination/pagination';
 import { PostCard } from '../../shared/post-card/post-card';
 
 type SortOrder = 'newest' | 'oldest' | 'az' | 'za' | 'short' | 'long';
-
-/** Grupele de timp de citire (bifezi una sau mai multe). */
-const DURATIONS = [
-  { id: 'scurte', label: 'Scurte (1 min)', min: 0, max: 1 },
-  { id: 'medii', label: 'Medii (2–5 min)', min: 2, max: 5 },
-  { id: 'lungi', label: 'Lungi (6–10 min)', min: 6, max: 10 },
-  { id: 'foarte-lungi', label: 'Foarte lungi (peste 10 min)', min: 11, max: Infinity },
-] as const;
-
-/** Litere mici și fără diacritice, ca „relatie” să găsească și „relație”. */
-function normalize(text: string): string {
-  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-}
-
-/** „serie-cum-stii-ca” → „Cum stii ca” (dacă seria nu are nume în SERIES_NAMES). */
-function seriesName(keyword: string): string {
-  if (SERIES_NAMES[keyword]) return SERIES_NAMES[keyword];
-  const words = keyword.replace(/^serie-/, '').replace(/-/g, ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
-}
 
 /**
  * Lista de articole: căutare, filtre (categorie, timp de citire, materie, serie),
@@ -103,7 +84,7 @@ export class BlogList {
   });
 
   protected readonly durationCounts = computed(() =>
-    Object.fromEntries(DURATIONS.map((d) => [d.id, this.count((p) => p.readingMinutes >= d.min && p.readingMinutes <= d.max)])),
+    Object.fromEntries(DURATIONS.map((d) => [d.id, this.count((p) => inDuration(p, d.id))])),
   );
 
   /** Materiile care au măcar un articol. */
@@ -112,12 +93,7 @@ export class BlogList {
   );
 
   /** Seriile (articole lungi sparte în mai multe părți), după cuvântul cheie „serie-...”. */
-  protected readonly series = computed(() => {
-    const counts = new Map<string, number>();
-    for (const p of this.allPosts())
-      for (const k of p.keywords) if (k.startsWith('serie-')) counts.set(k, (counts.get(k) ?? 0) + 1);
-    return [...counts].map(([keyword, count]) => ({ keyword, name: seriesName(keyword), count }));
-  });
+  protected readonly series = computed(() => listSeries(this.allPosts()));
 
   /** Cel mai lung articol, în minute (ca „The highest price is ...” din temă). */
   protected readonly longest = computed(() => Math.max(0, ...this.allPosts().map((p) => p.readingMinutes)));
@@ -129,27 +105,23 @@ export class BlogList {
   // computed() recalculează automat când se schimbă ce citește înăuntru.
   protected readonly filtered = computed(() => {
     const cats = this.selectedCategories();
-    const groups = DURATIONS.filter((d) => this.selectedDurations().includes(d.id));
+    const groups = this.selectedDurations();
     const min = this.minMinutes();
     const max = this.maxMinutes();
     const subjects = this.selectedSubjects();
     const series = this.selectedSeries();
-    // Fiecare cuvânt căutat trebuie să apară undeva (titlu, rezumat, cuvinte cheie, categorie).
-    const words = normalize(this.term()).split(/\s+/).filter(Boolean);
+    const term = this.term();
     const catName = (slug: string) => this.categories().find((c) => c.slug === slug)?.name ?? '';
 
     const result = this.allPosts()
       .filter((p) => cats.length === 0 || cats.includes(p.category))
-      .filter((p) => groups.length === 0 || groups.some((d) => p.readingMinutes >= d.min && p.readingMinutes <= d.max))
+      .filter((p) => groups.length === 0 || groups.some((id) => inDuration(p, id)))
       .filter((p) => min === null || p.readingMinutes >= min)
       .filter((p) => max === null || p.readingMinutes <= max)
       .filter((p) => subjects.length === 0 || subjects.some((s) => p.keywords.includes(s)))
       .filter((p) => series.length === 0 || series.some((s) => p.keywords.includes(s)))
-      .filter((p) => {
-        if (!words.length) return true;
-        const haystack = normalize(`${p.title} ${p.excerpt} ${p.keywords.join(' ')} ${catName(p.category)}`);
-        return words.every((w) => haystack.includes(w));
-      });
+      // Fiecare cuvânt căutat trebuie să apară undeva (titlu, rezumat, cuvinte cheie, categorie).
+      .filter((p) => matchesSearch(term, p.title, p.excerpt, p.keywords.join(' '), catName(p.category)));
 
     // Sortarea: facem o copie ([...]) ca să nu schimbăm lista originală.
     const sorters: Record<SortOrder, (a: Post, b: Post) => number> = {

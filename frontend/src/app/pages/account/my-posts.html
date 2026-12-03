@@ -1,7 +1,9 @@
 <section class="mp container">
   <h1 appReveal>Articolele mele</h1>
-  <a class="mp__link mp__back" routerLink="/cont">Înapoi la cont</a> ·
-  <a class="mp__link" routerLink="/cont/statistici">Statistici</a>
+  <p class="mp__links">
+    <a class="mp__link" routerLink="/cont">Înapoi la cont</a> ·
+    <a class="mp__link" routerLink="/cont/statistici">Statistici</a>
+  </p>
 
   <a class="btn mp__add" routerLink="/cont/articole/nou">Adaugă un articol nou</a>
 
@@ -13,19 +15,73 @@
     </p>
     <label class="mp__sort">
       Ordonează:
-      <select [value]="sort()" (change)="sort.set($any($event.target).value)">
+      <select [value]="sort()" (change)="set($any(sort), $any($event.target).value)">
         <option value="newest">cele mai noi</option>
+        <option value="oldest">cele mai vechi</option>
         <option value="views">cele mai citite</option>
         <option value="clicks">cele mai multe click-uri</option>
+        <option value="short">cele mai scurte</option>
+        <option value="long">cele mai lungi</option>
+        <option value="az">alfabetic, A–Z</option>
       </select>
     </label>
+  </div>
+
+  <!-- Căutare și filtre -->
+  <div class="mp__filters">
+    <div class="mp__search">
+      <input type="search" placeholder="Caută după titlu, rezumat, adresă sau cuvânt cheie…" aria-label="Caută în articole"
+             [value]="term()" (input)="set(term, $any($event.target).value)" />
+    </div>
+    <div class="mp__selects">
+      <label>Stare
+        <select [value]="status()" (change)="set(status, $any($event.target).value)">
+          <option value="">toate</option>
+          <option value="published">publicate ({{ counts().published }})</option>
+          <option value="draft">ciorne ({{ counts().draft }})</option>
+          @if (counts().review) { <option value="review">de revizuit ({{ counts().review }})</option> }
+        </select>
+      </label>
+      <label>Categorie
+        <select [value]="category()" (change)="set(category, $any($event.target).value)">
+          <option value="">toate</option>
+          @for (cat of categories(); track cat.slug) { <option [value]="cat.slug">{{ cat.name }}</option> }
+        </select>
+      </label>
+      <label>Timp de citire
+        <select [value]="duration()" (change)="set(duration, $any($event.target).value)">
+          <option value="">oricât</option>
+          @for (d of durations; track d.id) { <option [value]="d.id">{{ d.label }}</option> }
+        </select>
+      </label>
+      @if (subjects().length) {
+        <label>Materie
+          <select [value]="subject()" (change)="set(subject, $any($event.target).value)">
+            <option value="">toate</option>
+            @for (s of subjects(); track s.subject) { <option [value]="s.subject">{{ s.label }}</option> }
+          </select>
+        </label>
+      }
+      @if (series().length) {
+        <label>Serie
+          <select [value]="seriesFilter()" (change)="set(seriesFilter, $any($event.target).value)">
+            <option value="">toate</option>
+            @for (s of series(); track s.keyword) { <option [value]="s.keyword">{{ s.name }} ({{ s.count }})</option> }
+          </select>
+        </label>
+      }
+    </div>
+    <p class="mp__found">
+      {{ filtered().length }} {{ plural(filtered().length, 'articol', 'articole') }} din {{ posts().length }}
+      @if (anyFilter()) { · <button type="button" class="mp__reset" (click)="resetFilters()">Șterge filtrele</button> }
+    </p>
   </div>
 
   @if (error()) { <p class="mp__error" role="alert">{{ error() }}</p> }
 
   <!-- Fiecare articol, ca o „adresă” din temă: centrat, cu Editează / Șterge -->
   <ul class="mp__list">
-    @for (post of sorted(); track post.slug) {
+    @for (post of visible(); track post.slug) {
       <li class="mp__item" appReveal>
         <h3>
           {{ post.title }}
@@ -36,8 +92,9 @@
           @if (post.featured) { · recomandat }
         </p>
         <p class="mp__stats">
-          <span>{{ post.views | number: '1.0-0' : 'ro' }} vizualizări</span>
-          <span>{{ post.clicks | number: '1.0-0' : 'ro' }} click-uri</span>
+          <span>{{ post.views | number: '1.0-0' : 'ro' }} {{ plural(post.views, 'vizualizare', 'vizualizări') }}</span>
+          <span>{{ post.clicks | number: '1.0-0' : 'ro' }} {{ plural(post.clicks, 'click', 'click-uri') }}</span>
+          <span>{{ post.readingMinutes }} min de citit</span>
           <span>{{ ctr(post) }}% click-uri / vizualizări</span>
         </p>
         @if (post.keywords.length) {
@@ -57,7 +114,9 @@
         </div>
       </li>
     } @empty {
-      <li class="mp__item"><p>{{ loading() ? 'Se încarcă articolele…' : 'Nu ai încă articole.' }}</p></li>
+      <li class="mp__item"><p>{{ loading() ? 'Se încarcă articolele…' : posts().length ? 'Niciun articol nu se potrivește filtrelor.' : 'Nu ai încă articole.' }}</p></li>
     }
   </ul>
+
+  <app-pagination [current]="page()" [totalPages]="totalPages()" (pageChange)="changePage($event)" />
 </section>

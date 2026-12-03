@@ -84,3 +84,10 @@ def test_upload_refuses_non_images(admin):
         content_type="multipart/form-data",
     )
     assert res.status_code == 400
+
+
+def test_server_cache_is_cleared_after_edit(admin, client):
+    admin.post("/api/admin/posts", json=post_payload(), headers=csrf(admin))
+    assert client.get("/api/posts/coronita-de-toamna").get_json()["title"] == "Coroniță de toamnă"  # intră în cache
+    admin.put("/api/admin/posts/coronita-de-toamna", json=post_payload(title="Titlu schimbat"), headers=csrf(admin))
+    assert client.get("/api/posts/coronita-de-toamna").get_json()["title"] == "Titlu schimbat"  # nu rămâne cel vechi

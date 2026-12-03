@@ -18,6 +18,7 @@ def _bool(name: str, default: bool) -> bool:
 class Config:
     DEBUG = _bool("FLASK_DEBUG", False)
     TESTING = False
+    TRUST_PROXY = _bool("TRUST_PROXY", False)  # 1 când aplicația stă în spatele lui Nginx
 
     # ── Baza de date ──
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
@@ -38,9 +39,18 @@ class Config:
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=15)
     JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=7)
 
+    # ── Cache pe server ──
+    # Local: în memorie. În producție: Redis, comun pentru toate procesele gunicorn.
+    CACHE_TYPE = "RedisCache" if os.getenv("REDIS_URL") else "SimpleCache"
+    CACHE_REDIS_URL = os.getenv("REDIS_URL", "")
+    CACHE_DEFAULT_TIMEOUT = 300
+    CACHE_KEY_PREFIX = "blog:"
+
     # ── Limite ──
     MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # cel mult 10 MB pe cerere (inclusiv poze)
-    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")  # Redis în producție
+    # Limitele de cereri trebuie ținute într-un loc comun pentru toate procesele (Redis),
+    # altfel fiecare proces ar număra separat și limita ar fi de 4 ori mai mare.
+    RATELIMIT_STORAGE_URI = os.getenv("REDIS_URL", "memory://")
     RATELIMIT_HEADERS_ENABLED = True
 
     # ── Fișiere încărcate ──
@@ -54,3 +64,4 @@ class TestConfig(Config):
     JWT_COOKIE_SECURE = False
     MONGO_DB = "cindy_blog_test"
     RATELIMIT_STORAGE_URI = "memory://"
+    CACHE_TYPE = "SimpleCache"

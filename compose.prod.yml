@@ -1,0 +1,54 @@
+# Totul pentru publicare, pe un singur server:  docker compose -f compose.prod.yml up -d --build
+# Valorile secrete stau în .env.prod (copiat din .env.prod.example, NU în Git).
+#
+#   internet → nginx (port 80) → /api → backend (gunicorn + Flask) → mongo
+#                                         └─ redis (cache + limite de cereri)
+services:
+  nginx:
+    build:
+      context: .                      # rădăcina proiectului (are nevoie și de deploy/nginx)
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - uploads:/srv/uploads:ro     # Nginx doar citește pozele
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    env_file: .env.prod
+    environment:
+      MONGO_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/?authSource=admin
+      REDIS_URL: redis://redis:6379/0
+      TRUST_PROXY: "1"
+      UPLOAD_FOLDER: /app/uploads
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - mongo
+      - redis
+    restart: unless-stopped
+    # Fără „ports”: API-ul nu e accesibil direct din internet, doar prin Nginx.
+
+  mongo:
+    image: mongo:8
+    env_file: .env.prod
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Redis ține doar cache și contoare temporare: dacă se pierd, nu e grav.
+    # maxmemory: cel mult 128 MB; când se umple, aruncă ce n-a mai fost folosit de mult.
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  uploads:

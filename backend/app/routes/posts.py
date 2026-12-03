@@ -20,7 +20,7 @@ from pymongo.errors import DuplicateKeyError
 
 from ..auth_utils import admin_required
 from ..db import get_db
-from ..extensions import limiter
+from ..extensions import cache, limiter
 from ..schemas import SLUG_PATTERN, ListQuery, PostIn
 from ..security import json_body, render_markdown
 
@@ -56,6 +56,19 @@ def _public(doc: dict) -> dict:
     return doc
 
 
+# ── Cache pe server ──
+# Fiecare cheie de cache conține un „număr de versiune”. Când editezi, adaugi sau ștergi
+# un articol, mărim versiunea: toate răspunsurile vechi devin inutile dintr-odată,
+# fără să le căutăm și ștergem pe rând.
+
+def _version() -> int:
+    return cache.get("posts_version") or 1
+
+
+def _bump_version() -> None:
+    cache.set("posts_version", _version() + 1, timeout=0)  # timeout=0: nu expiră
+
+
 def _cached(response, seconds: int):
     """Cititorii pot primi răspunsul din cache câteva secunde: mai puține cereri la server.
     ETag: dacă nimic nu s-a schimbat, serverul răspunde scurt „304, ai deja varianta asta”."""
@@ -69,6 +82,15 @@ def _cached(response, seconds: int):
 @bp.get("/posts")
 def list_posts():
     q = ListQuery.model_validate(request.args.to_dict())
+    key = f"list:{_version()}:{q.model_dump_json()}"
+    body = cache.get(key)
+    if body is None:
+        body = _load_list(q)
+        cache.set(key, body, timeout=60)
+    return _cached(jsonify(body), 60)
+
+
+def _load_list(q: ListQuery) -> dict:
     query: dict = {"status": "published"}
     if q.categorie:
         query["category"] = q.categorie
@@ -83,22 +105,26 @@ def list_posts():
         .skip((q.pagina - 1) * q.pe_pagina)
         .limit(q.pe_pagina)
     )
-    body = {
+    return {
         "articole": [_public(d) for d in cursor],
         "total": total,
         "pagina": q.pagina,
         "pagini": max(1, -(-total // q.pe_pagina)),
     }
-    return _cached(jsonify(body), 60)
 
 
 @bp.get("/posts/<slug>")
 def get_post(slug: str):
-    doc = get_db().posts.find_one({"slug": _check_slug(slug), "status": "published"}, {"views": 0, "clicks": 0})
-    if not doc:
-        abort(404, description="Articolul nu există.")
-    doc["content_html"] = render_markdown(doc["content"])
-    return _cached(jsonify(_public(doc)), 300)
+    key = f"post:{_version()}:{_check_slug(slug)}"
+    body = cache.get(key)
+    if body is None:
+        doc = get_db().posts.find_one({"slug": slug, "status": "published"}, {"views": 0, "clicks": 0})
+        if not doc:
+            abort(404, description="Articolul nu există.")
+        doc["content_html"] = render_markdown(doc["content"])  # Markdown → HTML o singură dată, nu la fiecare cititor
+        body = _public(doc)
+        cache.set(key, body, timeout=300)
+    return _cached(jsonify(body), 300)
 
 
 @bp.post("/posts/<slug>/view")
@@ -159,6 +185,7 @@ def admin_create():
         get_db().posts.insert_one(doc)
     except DuplicateKeyError:
         abort(409, description="Mai există un articol cu adresa asta.")
+    _bump_version()
     return jsonify(_public(doc)), 201
 
 
@@ -176,6 +203,7 @@ def admin_update(slug: str):
         abort(409, description="Mai există un articol cu adresa asta.")
     if not doc:
         abort(404, description="Articolul nu există.")
+    _bump_version()
     return jsonify(_public(doc))
 
 
@@ -185,4 +213,5 @@ def admin_delete(slug: str):
     result = get_db().posts.delete_one({"slug": _check_slug(slug)})
     if not result.deleted_count:
         abort(404, description="Articolul nu există.")
+    _bump_version()
     return ("", 204)

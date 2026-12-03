@@ -21,3 +21,4 @@ reference/
 .vscode/*
 !.vscode/extensions.json
 backend/uploads/
+.env.prod

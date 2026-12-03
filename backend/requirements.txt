@@ -19,3 +19,7 @@ Pillow>=11              # verifică, redimensionează și convertește pozele
 # Teste
 pytest>=8
 mongomock>=4.3          # o bază Mongo falsă, în memorie, pentru teste
+
+# Cache (Redis în producție, memorie local)
+Flask-Caching>=2.3
+redis>=5.2

@@ -8,7 +8,7 @@ from werkzeug.security import generate_password_hash
 
 from app import create_app
 from app.config import TestConfig
-from app.extensions import limiter
+from app.extensions import cache, limiter
 
 ADMIN = {"email": "admin@exemplu.ro", "password": "o-parola-lunga-de-test"}
 
@@ -23,6 +23,8 @@ def app(tmp_path):
     db = client[Cfg.MONGO_DB]
     db.users.insert_one({"email": ADMIN["email"], "password_hash": generate_password_hash(ADMIN["password"]), "role": "admin"})
     limiter.reset()
+    with app.app_context():
+        cache.clear()
     return app
 
 

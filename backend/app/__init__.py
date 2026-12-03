@@ -9,7 +9,7 @@ from flask import Flask
 from .config import Config
 from .db import init_db
 from .errors import init_error_handlers
-from .extensions import jwt, limiter
+from .extensions import cache, jwt, limiter
 from .security import init_security_headers
 
 
@@ -20,8 +20,17 @@ def create_app(config_class=Config, mongo_client=None):
     if not app.config["JWT_SECRET_KEY"] or len(app.config["JWT_SECRET_KEY"]) < 32:
         raise RuntimeError("Setează JWT_SECRET în .env (cel puțin 32 de caractere aleatoare).")
 
+    # În producție, cererile vin prin Nginx. ProxyFix citește adresa reală a vizitatorului
+    # din antetul X-Forwarded-For (altfel toți ar părea că vin de la Nginx, iar limita de
+    # cereri l-ar bloca pe toată lumea deodată).
+    if app.config["TRUST_PROXY"]:
+        from werkzeug.middleware.proxy_fix import ProxyFix
+
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
     jwt.init_app(app)
     limiter.init_app(app)
+    cache.init_app(app)
     init_db(app, mongo_client)
     init_error_handlers(app)
     init_security_headers(app)

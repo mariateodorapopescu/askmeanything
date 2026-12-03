@@ -77,7 +77,36 @@ API-ul e la http://localhost:5000/api (de ex. http://localhost:5000/api/posts). 
 - **Cache**: browserul păstrează lista 60 de secunde, iar dacă nimic nu s-a schimbat, serverul răspunde „304”.
 - **Vizualizări și click-uri numărate cu `$inc`**, direct în baza de date, ca să nu se piardă nimic când vin mulți deodată.
 - **Poze micșorate** în 4 mărimi WebP, păstrate în cache un an.
-- **La publicare**: `gunicorn` cu mai multe procese, Redis pentru limitele de cereri, MongoDB Atlas și un CDN pentru poze.
+- **Cache pe server (Redis)**: lista de articole stă în Redis 1 minut, iar un articol deschis 5 minute; la orice modificare din admin, cache-ul se golește singur.
+- **Mai multe procese**: `gunicorn` cu 4 procese, care împart același Redis (deci și aceleași limite de cereri).
+
+## Cum pornești tot site-ul, ca la publicare (Docker)
+
+Aici rulează 4 „containere” (mini-calculatoare izolate), pornite dintr-o singură comandă:
+
+| Container | Ce face |
+|---|---|
+| **nginx** | Ușa de la intrare (portul 80). Trimite paginile Angular gata construite, pozele din `/uploads` și dă mai departe cererile `/api` la backend. Comprimă fișierele (gzip), pune antete de securitate și limitează cererile (20 pe secundă pe API, 5 pe minut la login). |
+| **backend** | Flask + gunicorn (4 procese). Nu e accesibil direct din afară, doar prin nginx. |
+| **mongo** | Baza de date, cu utilizator și parolă. Fără port deschis spre exterior. |
+| **redis** | Memorie rapidă: cache pentru liste și numărătoarea limitelor de cereri, comună pentru toate procesele. |
+
+Prima dată:
+
+```bash
+cp .env.prod.example .env.prod     # apoi completează parolele și cheia (vezi comentariile)
+docker compose -f compose.prod.yml --env-file .env.prod up -d --build
+docker compose -f compose.prod.yml --env-file .env.prod exec backend python scripts/seed.py
+docker compose -f compose.prod.yml --env-file .env.prod exec backend python scripts/create_admin.py
+```
+
+Site-ul e apoi la http://localhost. Oprire: `docker compose -f compose.prod.yml --env-file .env.prod down` (datele rămân în volume).
+
+**Când îl pui pe un server real:**
+
+1. Pune un domeniu și HTTPS (de ex. cu Caddy sau certbot în fața lui nginx), apoi în `.env.prod` pune `COOKIE_SECURE=1` și decomentează linia HSTS din `deploy/nginx/default.conf`.
+2. Fă backup la baza de date (`mongodump`) și la volumul `uploads`.
+3. Dacă traficul crește: un CDN (ex. Cloudflare) în față pentru poze și fișiere statice, MongoDB Atlas în loc de containerul mongo, mai multe procese gunicorn.
 
 ## Unde găsești ce, în frontend
 

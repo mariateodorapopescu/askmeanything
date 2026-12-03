@@ -1,0 +1,65 @@
+"""Forma datelor primite, verificată cu Pydantic.
+
+MongoDB acceptă orice document, așa că regulile le punem noi aici, înainte de salvare:
+tipuri, lungimi maxime, valori permise. extra="forbid" refuză câmpurile necunoscute
+(cineva nu poate strecura, de ex., "views": 999999 sau "role": "admin").
+"""
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+SLUG_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+Category = Literal["casa", "stil", "handmade"]
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class PostIn(Strict):
+    title: str = Field(min_length=1, max_length=150)
+    slug: str = Field(pattern=SLUG_PATTERN, max_length=120)
+    category: Category
+    excerpt: str = Field(min_length=1, max_length=200)
+    content: str = Field(min_length=20, max_length=100_000)  # Markdown
+    keywords: list[str] = Field(default_factory=list, max_length=10)
+    image: str = Field(default="", max_length=300)
+    image_alt: str = Field(default="", max_length=200)
+    status: Literal["draft", "published"] = "draft"
+    featured: bool = False
+
+    @field_validator("keywords")
+    @classmethod
+    def clean_keywords(cls, words: list[str]) -> list[str]:
+        cleaned = []
+        for w in words:
+            w = w.strip().lower()
+            if not w or len(w) > 40:
+                raise ValueError("Fiecare cuvânt cheie are între 1 și 40 de caractere.")
+            if w not in cleaned:
+                cleaned.append(w)
+        return cleaned
+
+    @field_validator("image")
+    @classmethod
+    def local_image(cls, value: str) -> str:
+        # Doar imagini de pe site-ul nostru, nu linkuri externe (ex. spre site-uri dubioase).
+        if value and not (value.startswith("/uploads/") or value.startswith("/images/")):
+            raise ValueError("Imaginea trebuie încărcată pe site.")
+        return value
+
+
+class LoginIn(Strict):
+    email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
+    password: str = Field(min_length=1, max_length=200)
+
+
+class ListQuery(Strict):
+    """Parametrii listei de articole (?pagina=2&pe_pagina=6&categorie=casa&cauta=...)."""
+
+    pagina: int = Field(default=1, ge=1, le=10_000)
+    pe_pagina: int = Field(default=6, ge=1, le=24)  # nu lăsăm pe nimeni să ceară 1.000.000 deodată
+    categorie: Category | None = None
+    cauta: str | None = Field(default=None, max_length=100)
+    sortare: Literal["noi", "vechi", "az", "za"] = "noi"

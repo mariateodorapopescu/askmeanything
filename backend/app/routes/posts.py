@@ -1,0 +1,188 @@
+"""API-ul articolelor.
+
+Public (oricine):
+  GET  /api/posts               lista paginată (fără textul întreg, ca să fie mică)
+  GET  /api/posts/<slug>        un articol publicat, cu textul transformat în HTML curat
+  POST /api/posts/<slug>/view   +1 vizualizare
+  POST /api/posts/<slug>/click  +1 click din liste
+Administrare (doar admin, cu token și antet CSRF):
+  GET    /api/admin/posts       toate articolele, inclusiv ciornele, cu statistici
+  POST   /api/admin/posts       articol nou
+  PUT    /api/admin/posts/<slug>  editare
+  DELETE /api/admin/posts/<slug>  ștergere
+"""
+import re
+from datetime import datetime, timezone
+
+from flask import Blueprint, abort, jsonify, request
+from pymongo import ASCENDING, DESCENDING, ReturnDocument
+from pymongo.errors import DuplicateKeyError
+
+from ..auth_utils import admin_required
+from ..db import get_db
+from ..extensions import limiter
+from ..schemas import SLUG_PATTERN, ListQuery, PostIn
+from ..security import json_body, render_markdown
+
+bp = Blueprint("posts", __name__)
+
+# Ce câmpuri trimitem în listă. Textul întreg (content) lipsește: o listă cu
+# 6 articole lungi ar cântări megabytes; așa are câțiva KB.
+LIST_FIELDS = {
+    "_id": 0, "slug": 1, "title": 1, "excerpt": 1, "image": 1, "image_alt": 1, "category": 1,
+    "published_at": 1, "reading_minutes": 1, "author": 1, "featured": 1, "keywords": 1,
+}
+SORTS = {
+    "noi": [("published_at", DESCENDING)],
+    "vechi": [("published_at", ASCENDING)],
+    "az": [("title", ASCENDING)],
+    "za": [("title", DESCENDING)],
+}
+
+
+def _check_slug(slug: str) -> str:
+    if not re.fullmatch(SLUG_PATTERN, slug) or len(slug) > 120:
+        abort(404)
+    return slug
+
+
+def _public(doc: dict) -> dict:
+    """Pregătește un document pentru JSON (datele devin text ISO)."""
+    doc.pop("_id", None)
+    if isinstance(doc.get("published_at"), datetime):
+        doc["published_at"] = doc["published_at"].date().isoformat()
+    if isinstance(doc.get("updated_at"), datetime):
+        doc["updated_at"] = doc["updated_at"].isoformat()
+    return doc
+
+
+def _cached(response, seconds: int):
+    """Cititorii pot primi răspunsul din cache câteva secunde: mai puține cereri la server.
+    ETag: dacă nimic nu s-a schimbat, serverul răspunde scurt „304, ai deja varianta asta”."""
+    response.cache_control.public = True
+    response.cache_control.max_age = seconds
+    response.headers["Vary"] = "Accept-Encoding"
+    response.add_etag()
+    return response.make_conditional(request)
+
+
+@bp.get("/posts")
+def list_posts():
+    q = ListQuery.model_validate(request.args.to_dict())
+    query: dict = {"status": "published"}
+    if q.categorie:
+        query["category"] = q.categorie
+    if q.cauta:
+        query["$text"] = {"$search": q.cauta}  # folosește indexul de text, nu citește tot
+
+    posts = get_db().posts
+    total = posts.count_documents(query)
+    cursor = (
+        posts.find(query, LIST_FIELDS)
+        .sort(SORTS[q.sortare])
+        .skip((q.pagina - 1) * q.pe_pagina)
+        .limit(q.pe_pagina)
+    )
+    body = {
+        "articole": [_public(d) for d in cursor],
+        "total": total,
+        "pagina": q.pagina,
+        "pagini": max(1, -(-total // q.pe_pagina)),
+    }
+    return _cached(jsonify(body), 60)
+
+
+@bp.get("/posts/<slug>")
+def get_post(slug: str):
+    doc = get_db().posts.find_one({"slug": _check_slug(slug), "status": "published"}, {"views": 0, "clicks": 0})
+    if not doc:
+        abort(404, description="Articolul nu există.")
+    doc["content_html"] = render_markdown(doc["content"])
+    return _cached(jsonify(_public(doc)), 300)
+
+
+@bp.post("/posts/<slug>/view")
+@limiter.limit("30 per minute")
+def record_view(slug: str):
+    # $inc mărește numărul direct în baza de date, „atomic”: chiar dacă 1.000 de
+    # cititori deschid articolul în aceeași secundă, nu se pierde nicio vizualizare.
+    get_db().posts.update_one({"slug": _check_slug(slug), "status": "published"}, {"$inc": {"views": 1}})
+    return ("", 204)
+
+
+@bp.post("/posts/<slug>/click")
+@limiter.limit("60 per minute")
+def record_click(slug: str):
+    get_db().posts.update_one({"slug": _check_slug(slug), "status": "published"}, {"$inc": {"clicks": 1}})
+    return ("", 204)
+
+
+# ── Administrare ──
+
+@bp.get("/admin/posts")
+@admin_required
+def admin_list():
+    docs = get_db().posts.find({}, {**LIST_FIELDS, "status": 1, "views": 1, "clicks": 1}).sort("published_at", DESCENDING)
+    return jsonify([_public(d) for d in docs])
+
+
+@bp.get("/admin/posts/<slug>")
+@admin_required
+def admin_get(slug: str):
+    doc = get_db().posts.find_one({"slug": _check_slug(slug)})
+    if not doc:
+        abort(404, description="Articolul nu există.")
+    return jsonify(_public(doc))
+
+
+def _to_document(data: PostIn) -> dict:
+    words = len(data.content.split())
+    return {
+        **data.model_dump(),
+        "reading_minutes": max(1, round(words / 200)),
+        "updated_at": datetime.now(timezone.utc),
+    }
+
+
+@bp.post("/admin/posts")
+@admin_required
+def admin_create():
+    data = PostIn.model_validate(json_body())
+    doc = {
+        **_to_document(data),
+        "published_at": datetime.now(timezone.utc),
+        "author": "Autoarea",
+        "views": 0,
+        "clicks": 0,
+    }
+    try:
+        get_db().posts.insert_one(doc)
+    except DuplicateKeyError:
+        abort(409, description="Mai există un articol cu adresa asta.")
+    return jsonify(_public(doc)), 201
+
+
+@bp.put("/admin/posts/<slug>")
+@admin_required
+def admin_update(slug: str):
+    data = PostIn.model_validate(json_body())
+    try:
+        doc = get_db().posts.find_one_and_update(
+            {"slug": _check_slug(slug)},
+            {"$set": _to_document(data)},  # $set: views, clicks și data publicării rămân neatinse
+            return_document=ReturnDocument.AFTER,
+        )
+    except DuplicateKeyError:
+        abort(409, description="Mai există un articol cu adresa asta.")
+    if not doc:
+        abort(404, description="Articolul nu există.")
+    return jsonify(_public(doc))
+
+
+@bp.delete("/admin/posts/<slug>")
+@admin_required
+def admin_delete(slug: str):
+    result = get_db().posts.delete_one({"slug": _check_slug(slug)})
+    if not result.deleted_count:
+        abort(404, description="Articolul nu există.")
+    return ("", 204)

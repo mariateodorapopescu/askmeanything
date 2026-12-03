@@ -1,12 +1,56 @@
-"""Setările aplicației, citite din variabile de mediu (fișierul .env)."""
+"""Setările aplicației, citite din variabile de mediu (fișierul .env).
+
+Regulă: nicio parolă sau cheie secretă nu stă în cod. Totul vine din .env
+(local) sau din variabilele de mediu ale serverului (la publicare).
+"""
 import os
+from datetime import timedelta
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
+def _bool(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).lower() in {"1", "true", "yes"}
+
+
 class Config:
-    DEBUG = os.getenv("FLASK_DEBUG", "0") == "1"
-    # Faza 2: MONGO_URI și JWT_SECRET vor fi citite tot de aici.
-    MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/cindy_blog")
+    DEBUG = _bool("FLASK_DEBUG", False)
+    TESTING = False
+
+    # ── Baza de date ──
+    MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
+    MONGO_DB = os.getenv("MONGO_DB", "cindy_blog")
+
+    # ── Autentificare (JWT în cookie-uri) ──
+    # Cheia cu care se semnează token-urile. În producție trebuie să fie lungă și secretă.
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET", "")
+    # Token-ul stă într-un cookie httpOnly: JavaScript-ul din pagină nu-l poate citi,
+    # deci un script străin (XSS) nu îl poate fura.
+    JWT_TOKEN_LOCATION = ["cookies"]
+    JWT_COOKIE_SECURE = _bool("COOKIE_SECURE", True)  # cookie-ul circulă doar pe HTTPS
+    JWT_COOKIE_SAMESITE = "Lax"  # nu se trimite din formulare de pe alte site-uri
+    # Protecție CSRF: la cererile care schimbă ceva, browserul trebuie să trimită și
+    # antetul X-CSRF-TOKEN, pe care doar pagina noastră îl poate citi.
+    JWT_COOKIE_CSRF_PROTECT = True
+    # Sesiunea: token-ul de acces expiră repede, cel de reîmprospătare ține o săptămână.
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=15)
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=7)
+
+    # ── Limite ──
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # cel mult 10 MB pe cerere (inclusiv poze)
+    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")  # Redis în producție
+    RATELIMIT_HEADERS_ENABLED = True
+
+    # ── Fișiere încărcate ──
+    UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", os.path.join(os.path.dirname(__file__), "..", "uploads"))
+    IMAGE_WIDTHS = (400, 800, 1200, 1600)  # mărimile generate pentru fiecare poză
+
+
+class TestConfig(Config):
+    TESTING = True
+    JWT_SECRET_KEY = "cheie-doar-pentru-teste-nu-folosi-in-productie-0123456789"
+    JWT_COOKIE_SECURE = False
+    MONGO_DB = "cindy_blog_test"
+    RATELIMIT_STORAGE_URI = "memory://"

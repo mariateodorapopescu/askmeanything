@@ -1,0 +1,14 @@
+# MongoDB pentru dezvoltare, pe calculatorul tău.
+# Pornește:  docker compose up -d     Oprește:  docker compose down
+# Datele rămân în volumul „mongo-data” și între reporniri.
+services:
+  mongo:
+    image: mongo:8
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"   # doar de pe calculatorul tău, nu din rețea
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

@@ -36,22 +36,48 @@ Alte comenzi utile:
 
 ## Cum pornești API-ul (backend)
 
-Prima dată:
+Ai nevoie de Docker (pentru MongoDB) și Python. Prima dată:
 
 ```bash
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env          # apoi pune o cheie lungă la JWT_SECRET (vezi comentariul din fișier)
+docker compose up -d          # pornește MongoDB pe calculatorul tău
+.venv/bin/python scripts/seed.py          # pune articolele de test în baza de date
+.venv/bin/python scripts/create_admin.py  # îți creezi contul de administrator (îți cere email și parolă)
 ```
 
-Apoi:
+Apoi, de fiecare dată:
 
 ```bash
 .venv/bin/python run.py
 ```
 
-Verifică http://localhost:5000/api/health: trebuie să vezi `{"status": "ok"}`. Testele: `.venv/bin/python -m pytest`.
+API-ul e la http://localhost:5000/api (de ex. http://localhost:5000/api/posts). Testele: `.venv/bin/python -m pytest`.
+
+### Ce protecții are backend-ul
+
+| Problemă | Cum ne apărăm | Unde |
+|---|---|---|
+| Parole furate din baza de date | Se salvează doar un hash scrypt, nu parola | `routes/auth.py` |
+| Ghicirea parolei | Cel mult 5 încercări pe minut | `routes/auth.py` |
+| Furtul sesiunii prin JavaScript (XSS) | Token JWT în cookie httpOnly, care expiră în 15 minute | `config.py` |
+| Cereri trimise din alt site (CSRF) | Antet X-CSRF-TOKEN obligatoriu la modificări | `config.py` |
+| Injecție NoSQL (`{"$ne": ""}`) | Pydantic verifică tipurile, iar cheile cu `$` sunt refuzate | `security.py`, `schemas.py` |
+| Cod strecurat în articole (XSS) | HTML-ul e curățat cu nh3 | `security.py` |
+| Câmpuri în plus (ex. `"views": 999`) | Pydantic refuză câmpurile necunoscute | `schemas.py` |
+| Fișiere deghizate în poze | Pillow verifică fișierul, care e salvat cu nume aleator | `routes/uploads.py` |
+| Erori care dezvăluie detalii | Răspuns generic, detaliile merg doar în log | `errors.py` |
+
+### Ce face backend-ul ca să ducă trafic mare
+
+- **Indexuri** în MongoDB, pentru adresă, dată, categorie și căutare (`db.py`).
+- **Listă paginată**, de cel mult 24 de articole, fără textul întreg.
+- **Cache**: browserul păstrează lista 60 de secunde, iar dacă nimic nu s-a schimbat, serverul răspunde „304”.
+- **Vizualizări și click-uri numărate cu `$inc`**, direct în baza de date, ca să nu se piardă nimic când vin mulți deodată.
+- **Poze micșorate** în 4 mărimi WebP, păstrate în cache un an.
+- **La publicare**: `gunicorn` cu mai multe procese, Redis pentru limitele de cereri, MongoDB Atlas și un CDN pentru poze.
 
 ## Unde găsești ce, în frontend
 

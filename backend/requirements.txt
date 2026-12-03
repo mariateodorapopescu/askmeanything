@@ -1,3 +1,21 @@
+# Serverul web
 Flask>=3.1,<4
 python-dotenv>=1.0
+gunicorn>=23            # serverul de producție (mai multe procese în paralel)
+
+# Baza de date
+pymongo>=4.10
+
+# Validare și securitate
+pydantic>=2.10          # verifică forma datelor primite
+flask-jwt-extended>=4.7 # autentificare cu token JWT (în cookie httpOnly)
+Flask-Limiter>=3.9      # limitează numărul de cereri (ex. încercări de login)
+nh3>=0.2                # curăță HTML-ul (anti-XSS)
+markdown>=3.7           # articolele se scriu în Markdown
+
+# Imagini
+Pillow>=11              # verifică, redimensionează și convertește pozele
+
+# Teste
 pytest>=8
+mongomock>=4.3          # o bază Mongo falsă, în memorie, pentru teste

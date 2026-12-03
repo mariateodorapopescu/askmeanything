@@ -22,7 +22,7 @@ export class Header {
   protected readonly searchOpen = signal(false);
   // Ce dropdown e deschis acum (eticheta lui), sau null dacă niciunul.
   protected readonly openSubmenu = signal<string | null>(null);
-  /** Al doilea nivel (ex. School → laboratoare). */
+  /** Al doilea nivel (ex. Facultate → laboratoare). */
   protected readonly openNested = signal<string | null>(null);
   private readonly host = inject(ElementRef<HTMLElement>);
 

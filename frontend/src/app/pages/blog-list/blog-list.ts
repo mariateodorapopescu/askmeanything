@@ -97,7 +97,7 @@ export class BlogList {
     return this.filtered().slice(start, start + this.pageSize);
   });
   protected readonly heading = computed(() => {
-    if (this.materie()) return `School: ${this.materie()!.toUpperCase()}`;
+    if (this.materie()) return `Facultate: ${this.materie()!.toUpperCase()}`;
     if (this.cauta()) return `Rezultate pentru „${this.cauta()}”`;
     const cats = this.selectedCategories();
     if (cats.length === 1) return this.categories().find((c) => c.slug === cats[0])?.name ?? 'Din blog';

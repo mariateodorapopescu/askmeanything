@@ -47,7 +47,7 @@ export const SITE = {
   // Textul din footer, la „Cine sunt eu?” (preluat de pe prima versiune a blogului).
   about:
     'Sunt o tânără creativă și ambițioasă, studentă la master la Poli, cu abilități interpersonale puternice. În timpul liber, îmi place să învăț despre psihologie, relațiile interumane, dar și despre baze de date, inteligență artificială și machine learning, dezvoltare software și web.',
-  // „Articole” e un dropdown, iar „School” e un dropdown în dropdown, cu laboratoarele.
+  // „Articole” e un dropdown, iar „Facultate” e un dropdown în dropdown, cu laboratoarele.
   nav: [
     { label: 'Acasă', path: '/' },
     {
@@ -60,7 +60,7 @@ export const SITE = {
         { label: 'Story time', path: '/blog', category: 'storytime' },
         { label: 'Tutoriale', path: '/blog', category: 'tutoriale' },
         {
-          label: 'School',
+          label: 'Facultate',
           path: '/blog',
           category: 'school',
           // Materiile la care predai laboratoare. subject = cuvântul cheie pus pe articolele lor
@@ -90,7 +90,7 @@ export const SITE = {
     { label: 'Acasă', path: '/' },
     { label: 'Story time', path: '/blog', category: 'storytime' },
     { label: 'Postări', path: '/blog' },
-    { label: 'School', path: '/blog', category: 'school' },
+    { label: 'Facultate', path: '/blog', category: 'school' },
     { label: 'Colaborări', path: '/colaborari' },
     { label: 'FAQ', path: '/intrebari' },
     { label: 'Contact', path: '/contact' },

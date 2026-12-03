@@ -21,7 +21,7 @@ export const routes: Routes = [
     path: 'blog',
     loadComponent: () => import('./pages/blog-list/blog-list').then((m) => m.BlogList),
     title: 'Blog',
-    data: { description: 'Toate articolele din Ask Me Anything: Q & A, story time, quotes, tutoriale și laboratoare School, filtrate pe categorii.' },
+    data: { description: 'Toate articolele din Ask Me Anything: Q & A, story time, quotes, tutoriale și laboratoare de la Facultate, filtrate pe categorii.' },
   },
   {
     path: 'blog/:slug',

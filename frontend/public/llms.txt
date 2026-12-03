@@ -17,7 +17,7 @@ Google Search nu îl folosește; alte unelte AI pot să-l folosească.
 
 - [Q & A](https://askmeanythinganon.netlify.app/blog?categorie=qa): întrebările cititorilor și răspunsurile autoarei
 - [Story time](https://askmeanythinganon.netlify.app/blog?categorie=storytime): întâmplări din facultate și din viața de zi cu zi
-- [School](https://askmeanythinganon.netlify.app/blog?categorie=school): rezumate de laborator, pe materii
+- [Facultate](https://askmeanythinganon.netlify.app/blog?categorie=school): rezumate de laborator, pe materii
 - [Blog](https://askmeanythinganon.netlify.app/blog?categorie=blog): gânduri și păreri
 - [Quotes](https://askmeanythinganon.netlify.app/blog?categorie=quotes): citate
 - [Tutoriale](https://askmeanythinganon.netlify.app/blog?categorie=tutoriale): pași clari pentru lucruri tehnice

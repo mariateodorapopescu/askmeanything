@@ -18,6 +18,7 @@ from flask import Blueprint, abort, jsonify, request
 from pymongo import ASCENDING, DESCENDING, ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
+from .. import newsletter
 from ..auth_utils import admin_required
 from ..db import get_db
 from ..extensions import cache, limiter
@@ -161,6 +162,22 @@ def admin_get(slug: str):
     return jsonify(_public(doc))
 
 
+def _announce_if_new(doc: dict) -> None:
+    """La prima publicare, trimite articolul abonaților. O singură dată per articol.
+
+    find_one_and_update cu „newsletter_at lipsește” e atomic: chiar dacă apeși
+    „Publică” de două ori repede, doar una dintre cereri câștigă și trimite emailurile.
+    """
+    if doc.get("status") != "published":
+        return
+    claimed = get_db().posts.find_one_and_update(
+        {"slug": doc["slug"], "status": "published", "newsletter_at": {"$exists": False}},
+        {"$set": {"newsletter_at": datetime.now(timezone.utc)}},
+    )
+    if claimed:
+        newsletter.notify_new_post(dict(doc))  # o copie: firul separat nu trebuie să vadă schimbările de după
+
+
 def _to_document(data: PostIn) -> dict:
     words = len(data.content.split())
     return {
@@ -177,7 +194,7 @@ def admin_create():
     doc = {
         **_to_document(data),
         "published_at": datetime.now(timezone.utc),
-        "author": "Autoarea",
+        "author": "PMT",
         "views": 0,
         "clicks": 0,
     }
@@ -186,6 +203,7 @@ def admin_create():
     except DuplicateKeyError:
         abort(409, description="Mai există un articol cu adresa asta.")
     _bump_version()
+    _announce_if_new(doc)
     return jsonify(_public(doc)), 201
 
 
@@ -204,6 +222,7 @@ def admin_update(slug: str):
     if not doc:
         abort(404, description="Articolul nu există.")
     _bump_version()
+    _announce_if_new(doc)  # o ciornă trecută acum pe „publicat” se anunță și ea
     return jsonify(_public(doc))
 
 

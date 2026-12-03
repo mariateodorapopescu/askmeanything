@@ -1,0 +1,45 @@
+// Paginile de confirmare și dezabonare: centrate, ca pagina 404.
+.nlp {
+  display: grid;
+  justify-items: center;
+  min-height: 50vh;
+  align-content: center;
+  max-width: 640px;
+  text-align: center;
+}
+
+.nlp__form {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: left;
+
+  fieldset {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .btn {
+    justify-self: center;
+  }
+}
+
+.nlp__option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+
+  input {
+    accent-color: var(--color-text);
+  }
+}
+
+.nlp__error {
+  margin: 0;
+  color: #8a2f1f;
+}

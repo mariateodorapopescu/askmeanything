@@ -38,12 +38,14 @@ def create_app(config_class=Config, mongo_client=None):
     # Fiecare grup de rute stă într-un „blueprint” separat (un fișier în routes/).
     from .routes.auth import bp as auth_bp
     from .routes.health import bp as health_bp
+    from .routes.newsletter import bp as newsletter_bp
     from .routes.posts import bp as posts_bp
     from .routes.uploads import bp as uploads_bp
 
     app.register_blueprint(health_bp, url_prefix="/api")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(posts_bp, url_prefix="/api")
+    app.register_blueprint(newsletter_bp, url_prefix="/api")
     app.register_blueprint(uploads_bp)  # are /api/admin/uploads și /uploads/...
 
     return app

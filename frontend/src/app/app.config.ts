@@ -1,4 +1,5 @@
 import { registerLocaleData } from '@angular/common';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import localeRo from '@angular/common/locales/ro';
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
@@ -11,6 +12,8 @@ registerLocaleData(localeRo);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // HttpClient: cererile către API-ul Flask (newsletter acum, articolele mai târziu).
+    provideHttpClient(withFetch()),
     provideRouter(
       routes,
       // Parametrii din adresă (:slug, ?categorie=) ajung direct în input()-urile paginilor.

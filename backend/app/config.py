@@ -53,6 +53,21 @@ class Config:
     RATELIMIT_STORAGE_URI = os.getenv("REDIS_URL", "memory://")
     RATELIMIT_HEADERS_ENABLED = True
 
+    # ── Emailuri (newsletter) ──
+    # Local: Mailpit (cutie de test, http://localhost:8025). La publicare: datele SMTP
+    # ale unui serviciu real (Brevo, Resend, Amazon SES...).
+    MAIL_SERVER = os.getenv("MAIL_SERVER", "localhost")
+    MAIL_PORT = int(os.getenv("MAIL_PORT", "1025"))
+    MAIL_USE_TLS = _bool("MAIL_USE_TLS", False)
+    MAIL_USERNAME = os.getenv("MAIL_USERNAME", "")
+    MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
+    MAIL_FROM = os.getenv("MAIL_FROM", "salut@askmeanything.local")
+    MAIL_FROM_NAME = os.getenv("MAIL_FROM_NAME", "Ask Me Anything")
+    MAIL_SYNC = False  # True = trimite pe loc, fără fir separat (folosit în teste)
+    # Adresele folosite în linkurile din emailuri: site-ul (paginile Angular) și API-ul.
+    SITE_URL = os.getenv("SITE_URL", "http://localhost:4200")
+    API_URL = os.getenv("API_URL", os.getenv("SITE_URL", "http://localhost:4200"))
+
     # ── Fișiere încărcate ──
     UPLOAD_FOLDER = os.getenv("UPLOAD_FOLDER", os.path.join(os.path.dirname(__file__), "..", "uploads"))
     IMAGE_WIDTHS = (400, 800, 1200, 1600)  # mărimile generate pentru fiecare poză
@@ -65,3 +80,4 @@ class TestConfig(Config):
     MONGO_DB = "cindy_blog_test"
     RATELIMIT_STORAGE_URI = "memory://"
     CACHE_TYPE = "SimpleCache"
+    MAIL_SYNC = True

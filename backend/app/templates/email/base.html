@@ -1,0 +1,80 @@
+{#- Șablonul comun al emailurilor.
+    Emailurile nu sunt pagini web: Gmail, Outlook și Apple Mail ignoră mult CSS modern.
+    De aceea: tabele pentru așezare, stiluri scrise direct pe fiecare element („inline”),
+    lățime de cel mult 600px și fonturi de rezervă, pentru programele care nu încarcă
+    fonturile Google (Gmail, Outlook). Apple Mail și iOS le încarcă. -#}
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{{ subject }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lovers+Quarrel&family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; padding: 0; background: #d9d2cc; }
+    a { color: #232222; }
+    @media (max-width: 620px) {
+      .container { width: 100% !important; }
+      .px { padding-left: 24px !important; padding-right: 24px !important; }
+      .title { font-size: 40px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background:#d9d2cc;">
+  {#- Textul ascuns de mai jos apare în lista de emailuri, sub subiect („preheader”). -#}
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#d9d2cc;">{{ preheader }}&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#d9d2cc;">
+    <tr>
+      <td align="center" style="padding:0;">
+
+        <!-- Banda de sus, ca banda de anunțuri de pe site -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#b8a293;">
+          <tr>
+            <td align="center" style="padding:10px 16px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffffff;">
+              {{ band }}
+            </td>
+          </tr>
+        </table>
+
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+          <!-- Logo-ul -->
+          <tr>
+            <td align="center" class="px" style="padding:36px 40px 8px;">
+              <a href="{{ links.site }}" style="text-decoration:none;color:#232222;font-family:'Lovers Quarrel','Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:46px;line-height:1.1;">Ask Me Anything</a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:0 40px 28px;">
+              <table role="presentation" width="64" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid #232222;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+            </td>
+          </tr>
+
+          {% block content %}{% endblock %}
+
+          <!-- Semnătura -->
+          <tr>
+            <td align="center" class="px" style="padding:8px 40px 40px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:14px;line-height:1.7;color:#4a4545;">
+              Cu drag,<br>
+              <span style="font-family:'Lovers Quarrel','Great Vibes','Snell Roundhand','Brush Script MT',cursive;font-size:30px;color:#232222;">PMT</span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Footer, în culoarea footerului de pe site -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#b8a293;">
+          <tr>
+            <td align="center" class="px" style="padding:28px 40px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#ffffff;">
+              {% block footer %}{% endblock %}
+              <br><a href="{{ links.site }}" style="color:#ffffff;">{{ links.site | replace('https://', '') | replace('http://', '') }}</a>
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

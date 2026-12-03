@@ -24,6 +24,10 @@ services:
       REDIS_URL: redis://redis:6379/0
       TRUST_PROXY: "1"
       UPLOAD_FOLDER: /app/uploads
+      # Emailurile merg la Mailpit (test). La publicare, șterge aceste 2 rânduri și pune
+      # datele SMTP ale serviciului real în .env.prod (vezi .env.prod.example).
+      MAIL_SERVER: mailpit
+      MAIL_PORT: "1025"
     volumes:
       - uploads:/app/uploads
     depends_on:
@@ -31,6 +35,13 @@ services:
       - redis
     restart: unless-stopped
     # Fără „ports”: API-ul nu e accesibil direct din internet, doar prin Nginx.
+
+  # Cutie poștală de test (http://localhost:8026). La publicare o scoți.
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8026:8025"     # 8026, ca să nu se bată cu Mailpit-ul de dezvoltare (8025)
 
   mongo:
     image: mongo:8

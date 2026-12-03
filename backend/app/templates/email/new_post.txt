@@ -1,0 +1,15 @@
+Ask Me Anything — articol nou
+
+{{ post.title }}
+{{ post.reading_minutes }} min de citit
+
+{{ post.excerpt }}
+
+Citește acum: {{ post.url }}
+
+Cu drag,
+PMT
+
+—
+Primești acest email pentru că te-ai abonat la newsletterul Ask Me Anything.
+Dezabonare: {{ links.unsubscribe }}

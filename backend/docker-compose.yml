@@ -10,5 +10,14 @@ services:
     volumes:
       - mongo-data:/data/db
 
+  # Cutie poștală de test: prinde toate emailurile trimise de backend, fără să plece nimic
+  # în lume. Le vezi la http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"     # SMTP: aici trimite backend-ul
+      - "127.0.0.1:8025:8025"     # pagina web cu emailurile
+
 volumes:
   mongo-data:

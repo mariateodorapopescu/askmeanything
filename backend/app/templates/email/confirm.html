@@ -1,0 +1,35 @@
+{% extends "email/base.html" %}
+{% set subject = "Confirmă abonarea" %}
+{% set preheader = "Mai e un pas: apasă butonul și primești articolele noi pe email." %}
+{% set band = "Ask me anything ✶ newsletter" %}
+{% block content %}
+<tr>
+  <td align="center" class="px" style="padding:0 40px 8px;">
+    <h1 class="title" style="margin:0;font-family:'Lovers Quarrel','Great Vibes','Snell Roundhand',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:#232222;">Încă un pas mic</h1>
+  </td>
+</tr>
+<tr>
+  <td align="center" class="px" style="padding:12px 56px 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.8;color:#4a4545;">
+    Mulțumesc că vrei să primești articolele mele! Ca să fiu sigură că adresa e a ta, apasă butonul de mai jos.
+    Abia apoi te trec pe listă.
+  </td>
+</tr>
+<tr>
+  <td align="center" style="padding:0 40px 32px;">
+    {#- Buton „blindat”: un tabel cu chenar, ca să arate la fel și în Outlook. -#}
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td style="border:1px solid #232222;">
+          <a href="{{ links.confirm }}" style="display:inline-block;padding:16px 40px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#232222;text-decoration:none;">Confirm abonarea</a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td align="center" class="px" style="padding:0 56px 24px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#6b6464;">
+    Linkul e valabil 7 zile. Dacă nu tu te-ai abonat, ignoră emailul: fără confirmare nu primești nimic.
+  </td>
+</tr>
+{% endblock %}
+{% block footer %}Primești acest email pentru că cineva a scris adresa ta în formularul de newsletter de pe Ask Me Anything.{% endblock %}

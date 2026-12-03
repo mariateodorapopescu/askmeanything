@@ -1,0 +1,12 @@
+Ask Me Anything
+
+Încă un pas mic
+
+Mulțumesc că vrei să primești articolele mele! Ca să confirm că adresa e a ta, deschide linkul:
+{{ links.confirm }}
+
+Linkul e valabil 7 zile. Dacă nu tu te-ai abonat, ignoră emailul: fără confirmare nu primești nimic.
+
+Cu drag,
+PMT
+{{ links.site }}

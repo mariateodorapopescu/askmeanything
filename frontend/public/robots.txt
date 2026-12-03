@@ -7,6 +7,7 @@ Disallow: /cont
 Disallow: /autentificare
 Disallow: /inregistrare
 Disallow: /resetare-parola
+Disallow: /newsletter/
 
 # Roboții asistenților AI. Îi lăsăm să citească blogul, ca articolele să poată fi
 # citate în răspunsuri (ChatGPT, Claude, Perplexity, Gemini). Dacă vreodată nu mai vrei,

@@ -31,3 +31,22 @@
 .nl__thanks {
   margin-top: 1.5rem;
 }
+
+.nl__error {
+  margin: 0.6rem 0 0;
+  color: #8a2f1f;
+  font-size: var(--text-sm);
+}
+
+.nl--compact .nl__error {
+  color: var(--color-on-accent);
+}
+
+// Câmpul-capcană: scos din ecran (nu display:none, pe care unii roboți îl recunosc).
+.nl__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

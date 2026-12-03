@@ -44,6 +44,7 @@ def main() -> None:
                 "content": CONTENT, "image": f"/images/post-{i + 1}.svg", "image_alt": title,
                 "status": "published", "featured": i == 0, "author": "PMT", "reading_minutes": 4 + i % 4,
                 "published_at": now - timedelta(days=6 * i), "updated_at": now,
+                "newsletter_at": now,  # articolele de test nu se trimit abonaților
             }, "$setOnInsert": {"views": 0, "clicks": 0}},
             upsert=True,
         )

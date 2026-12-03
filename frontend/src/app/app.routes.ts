@@ -60,6 +60,8 @@ export const routes: Routes = [
   },
 
   // ── Paginile private: nu apar în meniu și nici în Google ──
+  { path: 'newsletter/confirmare', loadComponent: () => import('./pages/newsletter/confirm').then((m) => m.NewsletterConfirm), title: 'Confirmă abonarea', data: { noindex: true } },
+  { path: 'newsletter/dezabonare', loadComponent: () => import('./pages/newsletter/unsubscribe').then((m) => m.NewsletterUnsubscribe), title: 'Dezabonare', data: { noindex: true } },
   { path: 'autentificare', loadComponent: () => import('./pages/account/login').then((m) => m.Login), title: 'Autentificare', data: { noindex: true } },
   { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont', data: { noindex: true } },
   { path: 'resetare-parola', loadComponent: () => import('./pages/account/reset-password').then((m) => m.ResetPassword), title: 'Resetează parola', data: { noindex: true } },

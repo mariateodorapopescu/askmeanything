@@ -80,6 +80,23 @@ API-ul e la http://localhost:5000/api (de ex. http://localhost:5000/api/posts). 
 - **Cache pe server (Redis)**: lista de articole stă în Redis 1 minut, iar un articol deschis 5 minute; la orice modificare din admin, cache-ul se golește singur.
 - **Mai multe procese**: `gunicorn` cu 4 procese, care împart același Redis (deci și aceleași limite de cereri).
 
+## Newsletterul
+
+Cum merge, pe scurt:
+
+1. Cititorul își scrie emailul pe site → primește un email „Confirmă abonarea”.
+2. Apasă butonul din email → e abonat (pagina `/newsletter/confirmare`). Fără confirmare nu primește nimic: așa cere GDPR și așa scăpăm de roboți.
+3. **Când publici un articol**, toți abonații confirmați primesc automat un email cu el. O singură dată per articol: dacă îl editezi după, nu se mai trimite. O ciornă se trimite abia când o publici.
+4. Fiecare email are jos „Dezabonează-te” (pagina `/newsletter/dezabonare`, unde cititorul poate spune și de ce pleacă), plus butonul de dezabonare dintr-un click din Gmail și Apple Mail.
+
+Emailurile arată ca site-ul (aceleași culori și fonturi) și au și o variantă text simplu. Șabloanele sunt în `backend/app/templates/email/`.
+
+**Ca să vezi emailurile local:** `docker compose up -d` din `backend/` pornește și Mailpit, o cutie poștală de test. Tot ce trimite backend-ul ajunge la http://localhost:8025 și nu pleacă nicăieri. (În varianta Docker de mai jos, Mailpit e la http://localhost:8026.)
+
+**La publicare:** îți faci cont la un serviciu de email (Brevo, Resend, Amazon SES etc.), îți verifici domeniul (înregistrările SPF, DKIM și DMARC pe care ți le dă serviciul) și pui datele SMTP în `.env.prod`. Fără verificarea domeniului, emailurile ajung în Spam.
+
+Statisticile (abonați activi, câți au plecat în ultimele 30 de zile și de ce) sunt la `GET /api/admin/newsletter`.
+
 ## Cum pornești tot site-ul, ca la publicare (Docker)
 
 Aici rulează 4 „containere” (mini-calculatoare izolate), pornite dintr-o singură comandă:

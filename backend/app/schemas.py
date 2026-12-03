@@ -17,6 +17,29 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
 
+class SubscribeIn(Strict):
+    email: str = Field(max_length=254, pattern=EMAIL_PATTERN)
+    website: str = Field(default="", max_length=200)  # capcană pentru roboți (câmp ascuns)
+    source: str | None = Field(default=None, max_length=60)  # de unde s-a abonat (ex. „footer”)
+
+    @field_validator("email")
+    @classmethod
+    def lower(cls, value: str) -> str:
+        return value.lower()
+
+
+class TokenIn(Strict):
+    token: str = Field(min_length=20, max_length=100)
+
+
+UnsubscribeReason = Literal["prea-multe", "nu-mai-e-relevant", "nu-m-am-abonat", "altul", "one-click"]
+
+
+class UnsubscribeIn(TokenIn):
+    reason: UnsubscribeReason = "altul"
+    comment: str = Field(default="", max_length=500)
+
+
 class PostIn(Strict):
     title: str = Field(min_length=1, max_length=150)
     slug: str = Field(pattern=SLUG_PATTERN, max_length=120)

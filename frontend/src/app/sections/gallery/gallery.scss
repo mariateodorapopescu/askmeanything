@@ -1,0 +1,125 @@
+.gallery {
+  padding-block: 40px 0;
+}
+
+.gallery__heading {
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.6rem, 2.2vw, 1.875rem); // 30px, ca în demo
+}
+
+// 4 coloane de poze pătrate, cu 12px între ele.
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery__item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform var(--transition-fast);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 749px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+// ── Lightbox ──
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.9);
+  animation: fade-in 0.2s ease;
+}
+
+.lightbox__image {
+  max-width: min(90vw, 1200px);
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+// Săgețile: pătrate de 50px, albe la 50%, cu săgeată neagră (ca în demo).
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.5);
+  color: #000;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background var(--transition-fast);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+.lightbox__arrow--prev {
+  left: 0;
+}
+
+.lightbox__arrow--next {
+  right: 0;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.lightbox__count {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: var(--text-sm);
+  transform: translateX(-50%);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

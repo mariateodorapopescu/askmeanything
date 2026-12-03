@@ -1,0 +1,29 @@
+// Banda de sus: titlu și text albe, centrate, pe bej-maro (268px înălțime în demo).
+.page-band {
+  padding-block: 48px 64px;
+  background: var(--color-footer);
+  color: var(--color-on-accent-soft);
+  text-align: center;
+
+  h1 {
+    color: var(--color-on-accent);
+    font-size: var(--text-2xl);
+  }
+
+  p {
+    max-width: 60ch;
+    margin-inline: auto;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-block: 64px 72px;
+
+  .btn {
+    min-width: 242px; // ambele butoane au aceeași lățime, ca în demo
+  }
+}

@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 
 /**
  * Pagina „Creează cont”, după pagina „Create account” din temă.
- * Deocamdată doar verifică câmpurile; contul se va salva în MongoDB în Faza 2.
+ * Flask salvează contul și trimite un email de confirmare; fără click pe link, nu poți intra.
  */
 @Component({
   selector: 'app-register',
@@ -13,8 +14,8 @@ import { RouterLink } from '@angular/router';
     <form class="account-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <h1>Creează cont</h1>
 
-      @if (submitted()) {
-        <p class="account-form__note" role="status">Formularul e completat corect. Contul se va salva în Faza 2, cu Flask și MongoDB.</p>
+      @if (done()) {
+        <p class="account-form__note" role="status">{{ done() }}</p>
       }
 
       <div class="field">
@@ -39,9 +40,11 @@ import { RouterLink } from '@angular/router';
                autocomplete="new-password" [attr.aria-invalid]="showError('password')" aria-describedby="reg-password-error" />
         <label class="field__label" for="reg-password">Parolă</label>
       </div>
-      @if (showError('password')) { <p class="account-form__error" id="reg-password-error">Parola are nevoie de cel puțin 8 caractere.</p> }
+      @if (showError('password')) { <p class="account-form__error" id="reg-password-error">Parola are nevoie de cel puțin 12 caractere. O frază scurtă e ușor de ținut minte.</p> }
 
-      <button type="submit" class="btn">Creează</button>
+      @if (error()) { <p class="account-form__error" role="alert">{{ error() }}</p> }
+
+      <button type="submit" class="btn" [disabled]="sending() || !!done()">Creează</button>
       <a class="account-form__link account-form__center" routerLink="/autentificare">Ai deja cont? Intră</a>
     </form>
   `,
@@ -51,9 +54,12 @@ export class Register {
     firstName: [''],
     lastName: [''],
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(8)]],
+    password: ['', [Validators.required, Validators.minLength(12)]],
   });
-  protected readonly submitted = signal(false);
+  private readonly auth = inject(AuthService);
+  protected readonly sending = signal(false);
+  protected readonly done = signal('');
+  protected readonly error = signal('');
 
 
 
@@ -62,7 +68,16 @@ export class Register {
       this.form.markAllAsTouched();
       return;
     }
-    this.submitted.set(true);
+    const v = this.form.getRawValue();
+    this.sending.set(true);
+    this.error.set('');
+    this.auth.register(v.email, v.password, `${v.firstName} ${v.lastName}`.trim()).subscribe({
+      next: (message) => this.done.set(message),
+      error: (err: Error) => {
+        this.error.set(err.message);
+        this.sending.set(false);
+      },
+    });
   }
 
   protected showError(field: 'email' | 'password'): boolean {

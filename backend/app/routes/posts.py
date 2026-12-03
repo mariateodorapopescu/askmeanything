@@ -9,6 +9,7 @@ Administrare (doar admin, cu token și antet CSRF):
   GET    /api/admin/posts       toate articolele, inclusiv ciornele, cu statistici
   POST   /api/admin/posts       articol nou
   PUT    /api/admin/posts/<slug>  editare
+  PATCH  /api/admin/posts/<slug>/status  publică sau retrage (înapoi la ciornă)
   DELETE /api/admin/posts/<slug>  ștergere
 """
 import re
@@ -22,7 +23,7 @@ from .. import newsletter
 from ..auth_utils import admin_required
 from ..db import get_db
 from ..extensions import cache, limiter
-from ..schemas import SLUG_PATTERN, ListQuery, PostIn
+from ..schemas import SLUG_PATTERN, ListQuery, PostIn, StatusIn
 from ..security import json_body, render_markdown
 
 bp = Blueprint("posts", __name__)
@@ -71,10 +72,14 @@ def _bump_version() -> None:
 
 
 def _cached(response, seconds: int):
-    """Cititorii pot primi răspunsul din cache câteva secunde: mai puține cereri la server.
-    ETag: dacă nimic nu s-a schimbat, serverul răspunde scurt „304, ai deja varianta asta”."""
+    """Cache în două trepte:
+    - browserul cititorului întreabă de fiecare dată (no-cache), dar cu ETag: dacă nimic nu
+      s-a schimbat, serverul răspunde scurt „304, ai deja varianta asta”, fără date. Așa un
+      articol retras sau editat dispare imediat de pe site, nu după câteva minute;
+    - un CDN sau Nginx din față (s-maxage) poate ține răspunsul `seconds` secunde."""
     response.cache_control.public = True
-    response.cache_control.max_age = seconds
+    response.cache_control.no_cache = True
+    response.cache_control.s_maxage = seconds
     response.headers["Vary"] = "Accept-Encoding"
     response.add_etag()
     return response.make_conditional(request)
@@ -223,6 +228,23 @@ def admin_update(slug: str):
         abort(404, description="Articolul nu există.")
     _bump_version()
     _announce_if_new(doc)  # o ciornă trecută acum pe „publicat” se anunță și ea
+    return jsonify(_public(doc))
+
+
+@bp.patch("/admin/posts/<slug>/status")
+@admin_required
+def admin_set_status(slug: str):
+    """Publică sau retrage un articol dintr-un click, fără să trimiți tot textul din nou."""
+    data = StatusIn.model_validate(json_body())
+    doc = get_db().posts.find_one_and_update(
+        {"slug": _check_slug(slug)},
+        {"$set": {"status": data.status, "updated_at": datetime.now(timezone.utc)}},
+        return_document=ReturnDocument.AFTER,
+    )
+    if not doc:
+        abort(404, description="Articolul nu există.")
+    _bump_version()
+    _announce_if_new(doc)  # prima publicare trimite newsletterul
     return jsonify(_public(doc))
 
 

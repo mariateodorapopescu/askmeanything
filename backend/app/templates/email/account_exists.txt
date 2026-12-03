@@ -1,0 +1,12 @@
+Ask Me Anything
+
+Cineva (probabil tu) a încercat să creeze un cont nou cu adresa asta, dar contul tău există deja.
+
+Intră în cont: {{ links.login }}
+Ai uitat parola? {{ links.reset }}
+
+Dacă n-ai fost tu, ignoră emailul.
+
+Cu drag,
+PMT
+{{ links.site }}

@@ -9,9 +9,8 @@ import { Router, RouterLink } from '@angular/router';
  * E doar pentru tine, ca să intri în zona de administrare a blogului.
  * Nu apare în meniu: o deschizi direct, la /autentificare.
  *
- * ATENȚIE: deocamdată pagina doar arată și verifică câmpurile.
- * Protecția adevărată vine în Faza 2: Flask verifică parola și dă un token (JWT),
- * iar paginile de administrare cer acel token. O adresă ascunsă singură nu e o protecție.
+ * Flask verifică parola și pune sesiunea în cookie-uri sigure (JWT). Paginile de
+ * administrare cer acea sesiune și pe server, nu doar aici.
  */
 @Component({
   selector: 'app-login',
@@ -40,7 +39,9 @@ import { Router, RouterLink } from '@angular/router';
 
       <a class="account-form__link" routerLink="/resetare-parola">Ai uitat parola?</a>
 
-      <button type="submit" class="btn">Intră</button>
+      @if (error()) { <p class="account-form__error" role="alert">{{ error() }}</p> }
+
+      <button type="submit" class="btn" [disabled]="sending()">{{ sending() ? 'Se verifică…' : 'Intră' }}</button>
       <a class="account-form__link account-form__center" routerLink="/inregistrare">Creează cont</a>
     </form>
   `,
@@ -50,7 +51,8 @@ export class Login {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
-  protected readonly submitted = signal(false);
+  protected readonly sending = signal(false);
+  protected readonly error = signal('');
   private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
   // Unde te duc după login (vine din adresă: ?inapoi=/cont/articole).
@@ -63,13 +65,20 @@ export class Login {
       this.form.markAllAsTouched();
       return;
     }
-    this.submitted.set(true);
-    // Faza 1: nu verificăm încă parola, doar ținem minte că ești logată.
-    // În Faza 2, aici trimitem emailul și parola la Flask și mergem mai departe doar dacă sunt corecte.
-    this.auth.login(this.form.controls.email.value);
-    // Acceptăm doar adrese din site (care încep cu „/”), nu linkuri spre alte site-uri.
-    const target = this.inapoi();
-    this.router.navigateByUrl(target?.startsWith('/') && !target.startsWith('//') ? target : '/cont');
+    this.sending.set(true);
+    this.error.set('');
+    const { email, password } = this.form.getRawValue();
+    this.auth.login(email, password).subscribe({
+      next: () => {
+        // Acceptăm doar adrese din site (care încep cu „/”), nu linkuri spre alte site-uri.
+        const target = this.inapoi();
+        this.router.navigateByUrl(target?.startsWith('/') && !target.startsWith('//') ? target : '/cont');
+      },
+      error: (err: Error) => {
+        this.error.set(err.message);
+        this.sending.set(false);
+      },
+    });
   }
 
   protected showError(field: 'email' | 'password'): boolean {

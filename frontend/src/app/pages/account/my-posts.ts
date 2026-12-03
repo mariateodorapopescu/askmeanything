@@ -26,6 +26,10 @@ export class MyPosts implements OnInit {
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
   private readonly posts = signal<Post[]>([]);
   protected readonly sort = signal<SortKey>('newest');
+  protected readonly loading = signal(true);
+  /** Articolul la care se lucrează acum (butoanele lui sunt dezactivate). */
+  protected readonly busy = signal('');
+  protected readonly error = signal('');
 
   protected readonly sorted = computed(() => {
     const list = [...this.posts()];
@@ -48,7 +52,21 @@ export class MyPosts implements OnInit {
   protected remove(post: Post): void {
     // confirm() e fereastra simplă a browserului cu „OK / Anulează”.
     if (!confirm(`Ștergi articolul „${post.title}”? Nu se mai poate recupera.`)) return;
-    this.postsService.deletePost(post.slug).subscribe(() => this.reload());
+    this.busy.set(post.slug);
+    this.postsService.deletePost(post.slug).subscribe({ next: () => this.reload(), error: (e: Error) => this.fail(e) });
+  }
+
+  /** Publică o ciornă sau retrage un articol publicat (redevine ciornă, nu mai apare pe site). */
+  protected toggleStatus(post: Post): void {
+    const next = post.status === 'published' ? 'draft' : 'published';
+    if (next === 'published' && !confirm(`Publici „${post.title}”? La prima publicare, abonații primesc un email.`)) return;
+    this.busy.set(post.slug);
+    this.postsService.setStatus(post.slug, next).subscribe({ next: () => this.reload(), error: (e: Error) => this.fail(e) });
+  }
+
+  private fail(err: Error): void {
+    this.error.set(err.message);
+    this.busy.set('');
   }
 
   protected categoryName(slug: string): string {
@@ -61,6 +79,17 @@ export class MyPosts implements OnInit {
   }
 
   private reload(): void {
-    this.postsService.getAllPosts().subscribe((list) => this.posts.set([...list]));
+    this.postsService.getAllPosts().subscribe({
+      next: (list) => {
+        this.posts.set(list);
+        this.loading.set(false);
+        this.busy.set('');
+        this.error.set('');
+      },
+      error: (e: Error) => {
+        this.loading.set(false);
+        this.fail(e);
+      },
+    });
   }
 }

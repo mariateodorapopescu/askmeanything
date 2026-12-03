@@ -3,13 +3,14 @@
  * ce câmpuri are și de ce tip sunt. Dacă greșești un nume de câmp,
  * editorul îți arată eroarea înainte să rulezi codul.
  *
- * În Faza 2, Flask va trimite exact această formă, ca JSON.
+ * Flask trimite câmpurile cu „_” (published_at); PostsService le traduce în forma asta.
  */
 export interface Post {
   slug: string;          // partea din adresă: /blog/<slug>
   title: string;
   excerpt: string;       // rezumatul scurt de pe card
-  content: string[];     // paragrafele (în Faza 2 devine Markdown)
+  content: string;       // textul în Markdown (cum îl scrii în editor)
+  contentHtml?: string;  // același text, transformat în HTML curat de server (doar la articolul deschis)
   image: string;
   imageAlt: string;
   category: string;      // slug-ul categoriei

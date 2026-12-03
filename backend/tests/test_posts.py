@@ -54,7 +54,7 @@ def test_edit_keeps_stats(admin, db):
 
 def test_public_list_can_be_cached(client):
     res = client.get("/api/posts")
-    assert "max-age=60" in res.headers["Cache-Control"]
+    assert "no-cache" in res.headers["Cache-Control"] and "s-maxage=60" in res.headers["Cache-Control"]
     again = client.get("/api/posts", headers={"If-None-Match": res.headers["ETag"]})
     assert again.status_code == 304  # nimic nou: răspuns scurt, fără date
 
@@ -91,3 +91,19 @@ def test_server_cache_is_cleared_after_edit(admin, client):
     assert client.get("/api/posts/coronita-de-toamna").get_json()["title"] == "Coroniță de toamnă"  # intră în cache
     admin.put("/api/admin/posts/coronita-de-toamna", json=post_payload(title="Titlu schimbat"), headers=csrf(admin))
     assert client.get("/api/posts/coronita-de-toamna").get_json()["title"] == "Titlu schimbat"  # nu rămâne cel vechi
+
+
+def test_publish_and_unpublish(admin, client):
+    admin.post("/api/admin/posts", json=post_payload(status="draft"), headers=csrf(admin))
+    assert client.get("/api/posts/coronita-de-toamna").status_code == 404
+    res = admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "published"}, headers=csrf(admin))
+    assert res.status_code == 200 and res.get_json()["status"] == "published"
+    assert client.get("/api/posts/coronita-de-toamna").status_code == 200
+    admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "draft"}, headers=csrf(admin))
+    assert client.get("/api/posts/coronita-de-toamna").status_code == 404
+    assert admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "sters"}, headers=csrf(admin)).status_code == 422
+
+
+def test_status_change_needs_csrf(admin):
+    admin.post("/api/admin/posts", json=post_payload(status="draft"), headers=csrf(admin))
+    assert admin.patch("/api/admin/posts/coronita-de-toamna/status", json={"status": "published"}).status_code == 401

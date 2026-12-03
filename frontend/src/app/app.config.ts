@@ -1,5 +1,6 @@
 import { registerLocaleData } from '@angular/common';
-import { provideHttpClient, withFetch } from '@angular/common/http';
+import { provideHttpClient, withFetch, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
+import { sessionInterceptor } from './core/auth/session.interceptor';
 import localeRo from '@angular/common/locales/ro';
 import { ApplicationConfig, LOCALE_ID, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
@@ -12,8 +13,15 @@ registerLocaleData(localeRo);
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    // HttpClient: cererile către API-ul Flask (newsletter acum, articolele mai târziu).
-    provideHttpClient(withFetch()),
+    // HttpClient: cererile către API-ul Flask.
+    provideHttpClient(
+      withFetch(),
+      // Protecția CSRF: la cererile care schimbă ceva (POST, PUT, PATCH, DELETE), Angular
+      // copiază valoarea din cookie-ul „csrf_access_token” (pus de Flask la login) în
+      // antetul X-CSRF-TOKEN. Un alt site nu poate citi cookie-ul, deci nu poate falsifica antetul.
+      withXsrfConfiguration({ cookieName: 'csrf_access_token', headerName: 'X-CSRF-TOKEN' }),
+      withInterceptors([sessionInterceptor]),
+    ),
     provideRouter(
       routes,
       // Parametrii din adresă (:slug, ?categorie=) ajung direct în input()-urile paginilor.

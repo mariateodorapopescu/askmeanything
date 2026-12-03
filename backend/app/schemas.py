@@ -73,6 +73,35 @@ class PostIn(Strict):
         return value
 
 
+class RegisterIn(Strict):
+    email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
+    password: str = Field(min_length=12, max_length=200)
+    name: str = Field(default="", max_length=80)
+
+    @field_validator("email")
+    @classmethod
+    def lower(cls, value: str) -> str:
+        return value.lower()
+
+
+class EmailIn(Strict):
+    email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
+
+    @field_validator("email")
+    @classmethod
+    def lower(cls, value: str) -> str:
+        return value.lower()
+
+
+class NewPasswordIn(Strict):
+    token: str = Field(min_length=20, max_length=100)
+    password: str = Field(min_length=12, max_length=200)
+
+
+class StatusIn(Strict):
+    status: Literal["draft", "published"]
+
+
 class LoginIn(Strict):
     email: str = Field(pattern=EMAIL_PATTERN, max_length=254)
     password: str = Field(min_length=1, max_length=200)

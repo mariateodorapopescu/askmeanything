@@ -65,7 +65,7 @@ export class PostPage {
         inLanguage: 'ro-RO',
         keywords: p.keywords.join(', '),
         articleSection: p.category,
-        wordCount: p.content.join(' ').split(/\s+/).length,
+        wordCount: p.readingMinutes * 200,
         timeRequired: `PT${p.readingMinutes}M`,
       });
 

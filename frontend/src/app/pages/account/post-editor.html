@@ -1,6 +1,7 @@
 <section class="editor container">
   <a class="editor__back" routerLink="/cont/articole">← Articolele mele</a>
-  <h1>{{ original() ? 'Editează articolul' : 'Articol nou' }}</h1>
+  <h1>{{ slug() ? 'Editează articolul' : 'Articol nou' }}</h1>
+  @if (saveError()) { <p class="editor__error editor__error--top" role="alert">{{ saveError() }}</p> }
 
   <form class="editor__grid" [formGroup]="form" (ngSubmit)="save(form.controls.status.value)" novalidate>
     <!-- ── Stânga: textul articolului ── -->
@@ -34,7 +35,8 @@
         <label class="field__label" for="e-content">Conținutul articolului</label>
       </div>
       <p class="editor__hint" [class.editor__error]="showError('content')">
-        Lasă un rând gol între paragrafe. {{ wordCount() }} cuvinte · aproximativ {{ readingMinutes() }} min de citit.
+        Lasă un rând gol între paragrafe. Poți folosi Markdown: **îngroșat**, ## subtitlu, - listă.
+        {{ wordCount() }} cuvinte · aproximativ {{ readingMinutes() }} min de citit.
       </p>
     </div>
 
@@ -49,8 +51,12 @@
           <input type="checkbox" formControlName="featured" /> Recomandat pe prima pagină
         </label>
         <div class="editor__buttons">
-          <button type="button" class="btn" (click)="save('published')">Publică</button>
-          <button type="button" class="btn btn--outline" (click)="save('draft')">Salvează ca ciornă</button>
+          <button type="button" class="btn" (click)="save('published')" [disabled]="saving() || uploading()">
+            {{ original()?.status === 'published' ? 'Salvează (rămâne publicat)' : 'Publică' }}
+          </button>
+          <button type="button" class="btn btn--outline" (click)="save('draft')" [disabled]="saving() || uploading()">
+            {{ original()?.status === 'published' ? 'Retrage (fă-l ciornă)' : 'Salvează ca ciornă' }}
+          </button>
         </div>
         @if (original(); as p) {
           @if (p.status === 'published') {
@@ -99,7 +105,7 @@
         <h2>Imagine</h2>
         <img class="editor__preview" [src]="image()" alt="" />
         <label class="btn btn--outline editor__upload">
-          Alege o imagine
+          {{ uploading() ? 'Se încarcă…' : 'Alege o imagine' }}
           <input type="file" accept="image/*" (change)="onImagePicked($event)" />
         </label>
         @if (imageError()) { <p class="editor__error">{{ imageError() }}</p> }

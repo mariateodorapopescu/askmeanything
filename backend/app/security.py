@@ -19,6 +19,7 @@ from flask import Flask, Response, abort, request
 ALLOWED_TAGS = {
     "p", "br", "hr", "h2", "h3", "h4", "strong", "em", "b", "i", "u", "s", "blockquote",
     "ul", "ol", "li", "a", "img", "figure", "figcaption", "code", "pre",
+    "table", "thead", "tbody", "tr", "th", "td",  # tabelele din Markdown (| a | b |)
 }
 ALLOWED_ATTRIBUTES = {"a": {"href", "title"}, "img": {"src", "alt", "title", "width", "height", "loading"}}
 

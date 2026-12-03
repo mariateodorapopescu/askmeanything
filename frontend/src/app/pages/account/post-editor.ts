@@ -1,9 +1,9 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Post } from '../../core/models/post';
-import { PostsService } from '../../core/services/posts.service';
+import { PostInput, PostsService } from '../../core/services/posts.service';
 
 /**
  * Editorul de articole: /cont/articole/nou (articol nou) și
@@ -12,9 +12,8 @@ import { PostsService } from '../../core/services/posts.service';
  * În stânga: textul articolului. În dreapta: setările (stare, categorie,
  * cuvinte cheie, imagine) și, la editare, statisticile.
  *
- * Faza 1: salvăm în memorie (dispare la refresh), imaginea încărcată e citită
- * în browser. Faza 2: Flask primește articolul (POST/PUT /api/posts) și imaginea
- * (POST /api/uploads) și le salvează.
+ * Articolul se salvează în MongoDB prin Flask (POST/PUT /api/admin/posts). Imaginea se
+ * trimite separat (POST /api/admin/uploads): serverul o micșorează în WebP și întoarce adresa.
  */
 @Component({
   selector: 'app-post-editor',
@@ -22,7 +21,7 @@ import { PostsService } from '../../core/services/posts.service';
   templateUrl: './post-editor.html',
   styleUrl: './post-editor.scss',
 })
-export class PostEditor {
+export class PostEditor implements OnInit {
   private readonly postsService = inject(PostsService);
   private readonly router = inject(Router);
 
@@ -30,10 +29,12 @@ export class PostEditor {
   readonly slug = input<string>();
 
   protected readonly categories = toSignal(this.postsService.getCategories(), { initialValue: [] });
-  private readonly allPosts = toSignal(this.postsService.getAllPosts(), { initialValue: [] as Post[] });
 
-  /** Articolul editat (undefined dacă e unul nou). */
-  protected readonly original = computed(() => this.allPosts().find((p) => p.slug === this.slug()));
+  /** Articolul editat, așa cum e salvat pe server (undefined dacă e unul nou). */
+  protected readonly original = signal<Post | undefined>(undefined);
+  protected readonly saving = signal(false);
+  protected readonly uploading = signal(false);
+  protected readonly saveError = signal('');
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     title: ['', Validators.required],
@@ -60,27 +61,35 @@ export class PostEditor {
   /** ~200 de cuvinte pe minut, minimum 1 minut. */
   protected readonly readingMinutes = computed(() => Math.max(1, Math.round(this.wordCount() / 200)));
 
-  constructor() {
-    // Când se încarcă articolul de editat, punem datele lui în formular.
-    effect(() => {
-      const p = this.original();
-      if (!p) return;
-      this.form.setValue({
-        title: p.title,
-        slug: p.slug,
-        category: p.category,
-        excerpt: p.excerpt,
-        content: p.content.join('\n\n'),
-        imageAlt: p.imageAlt,
-        status: p.status,
-        featured: !!p.featured,
-      });
-      this.keywords.set([...p.keywords]);
-      this.image.set(p.image);
-      this.contentText.set(this.form.controls.content.value);
-      this.slugEditedByHand = true; // la editare, nu schimbăm adresa singuri
+  ngOnInit(): void {
+    const slug = this.slug();
+    if (!slug) return;
+    // La editare: cerem articolul de la server și îl punem în formular.
+    this.postsService.getAdminPost(slug).subscribe({
+      next: (p) => this.fill(p),
+      error: (err: Error) => this.saveError.set(err.message),
     });
+  }
 
+  private fill(p: Post): void {
+    this.original.set(p);
+    this.form.setValue({
+      title: p.title,
+      slug: p.slug,
+      category: p.category,
+      excerpt: p.excerpt,
+      content: p.content,
+      imageAlt: p.imageAlt,
+      status: p.status,
+      featured: !!p.featured,
+    });
+    this.keywords.set([...p.keywords]);
+    this.image.set(p.image);
+    this.contentText.set(p.content);
+    this.slugEditedByHand = true; // la editare, nu schimbăm adresa singuri
+  }
+
+  constructor() {
     this.form.controls.title.valueChanges.subscribe((title) => {
       if (!this.slugEditedByHand) this.form.controls.slug.setValue(PostsService.slugify(title));
     });
@@ -115,22 +124,32 @@ export class PostEditor {
   }
 
   // ── Imaginea ──
-  /** Citim poza aleasă și o arătăm imediat (FileReader e un API al browserului). */
+  /** Trimitem poza la server; o arătăm după ce serverul a micșorat-o și a salvat-o. */
   protected onImagePicked(event: Event): void {
-    const file = (event.target as HTMLInputElement).files?.[0];
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
     this.imageError.set('');
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      this.imageError.set('Alege un fișier imagine (JPG, PNG, WebP, SVG).');
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      this.imageError.set('Alege o poză JPG, PNG sau WebP.');
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      this.imageError.set('Imaginea e prea mare: cel mult 5 MB.');
+    if (file.size > 10 * 1024 * 1024) {
+      this.imageError.set('Imaginea e prea mare: cel mult 10 MB.');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => this.image.set(reader.result as string);
-    reader.readAsDataURL(file);
+    this.uploading.set(true);
+    this.postsService.uploadImage(file).subscribe({
+      next: (src) => {
+        this.image.set(src);
+        this.uploading.set(false);
+      },
+      error: (err: Error) => {
+        this.imageError.set(err.message);
+        this.uploading.set(false);
+      },
+    });
+    input.value = ''; // ca să poți alege din nou același fișier
   }
 
   // ── Salvare ──
@@ -138,34 +157,41 @@ export class PostEditor {
     this.form.controls.status.setValue(status);
     const v = this.form.getRawValue();
 
-    // Adresa trebuie să fie unică (în afară de articolul pe care îl editezi).
-    this.slugTaken.set(this.allPosts().some((p) => p.slug === v.slug && p.slug !== this.original()?.slug));
+    this.slugTaken.set(false);
+    this.saveError.set('');
 
-    if (this.form.invalid || this.slugTaken()) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     const original = this.original();
-    const post: Post = {
+    if (status === 'published' && original?.status !== 'published') {
+      if (!confirm('Publici articolul? Abonații la newsletter primesc un email cu el.')) return;
+    }
+    const post: PostInput = {
       slug: v.slug,
       title: v.title,
       category: v.category,
       excerpt: v.excerpt,
-      content: v.content.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean),
-      image: this.image(),
-      imageAlt: v.imageAlt || v.title,
-      publishedAt: original?.publishedAt ?? new Date().toISOString().slice(0, 10),
-      readingMinutes: this.readingMinutes(),
-      author: original?.author ?? 'Autoarea',
+      content: v.content,
+      image: this.image().startsWith('/') ? this.image() : '',
+      image_alt: v.imageAlt || v.title,
       featured: v.featured,
       keywords: this.keywords(),
-      status: v.status,
-      views: original?.views ?? 0,
-      clicks: original?.clicks ?? 0,
+      status,
     };
-    this.postsService.savePost(post, original?.slug).subscribe(() => this.router.navigate(['/cont/articole']));
+    this.saving.set(true);
+    this.postsService.savePost(post, original?.slug).subscribe({
+      next: () => this.router.navigate(['/cont/articole']),
+      error: (err: Error) => {
+        this.saving.set(false);
+        if (err.message.includes('adresa')) this.slugTaken.set(true);
+        else this.saveError.set(err.message);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    });
   }
 
   protected showError(field: keyof typeof this.form.controls): boolean {

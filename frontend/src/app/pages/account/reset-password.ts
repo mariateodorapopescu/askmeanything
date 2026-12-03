@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 
 /**
  * „Resetează parola”, după pagina „Reset your password” din temă.
- * Faza 2: Flask trimite un email cu un link de resetare (valabil puțin timp).
+ * Flask trimite un email cu un link de resetare, valabil o oră.
  */
 @Component({
   selector: 'app-reset-password',
@@ -15,8 +16,9 @@ import { RouterLink } from '@angular/router';
       <p class="reset__intro">Îți trimitem un email ca să îți resetezi parola.</p>
 
       @if (sent()) {
-        <p class="account-form__note" role="status">Dacă adresa are un cont, vei primi un email în câteva minute. (Trimiterea funcționează din Faza 2.)</p>
+        <p class="account-form__note" role="status">{{ sent() }}</p>
       }
+      @if (error()) { <p class="account-form__error" role="alert">{{ error() }}</p> }
 
       <div class="field" [class.is-invalid]="showError()">
         <input class="field__input" id="reset-email" type="email" formControlName="email" placeholder=" "
@@ -25,7 +27,7 @@ import { RouterLink } from '@angular/router';
       </div>
       @if (showError()) { <p class="account-form__error" id="reset-email-error">Scrie o adresă de email validă.</p> }
 
-      <button type="submit" class="btn">Trimite</button>
+      <button type="submit" class="btn" [disabled]="sending()">Trimite</button>
       <a class="account-form__link account-form__center" routerLink="/autentificare">Anulează</a>
     </form>
   `,
@@ -35,7 +37,10 @@ export class ResetPassword {
   protected readonly form = inject(FormBuilder).nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
   });
-  protected readonly sent = signal(false);
+  private readonly auth = inject(AuthService);
+  protected readonly sent = signal('');
+  protected readonly sending = signal(false);
+  protected readonly error = signal('');
 
 
 
@@ -44,7 +49,18 @@ export class ResetPassword {
       this.form.markAllAsTouched();
       return;
     }
-    this.sent.set(true);
+    this.sending.set(true);
+    this.error.set('');
+    this.auth.forgotPassword(this.form.controls.email.value).subscribe({
+      next: (message) => {
+        this.sent.set(message);
+        this.sending.set(false);
+      },
+      error: (err: Error) => {
+        this.error.set(err.message);
+        this.sending.set(false);
+      },
+    });
   }
 
   protected showError(): boolean {

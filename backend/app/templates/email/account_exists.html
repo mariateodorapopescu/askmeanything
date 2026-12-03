@@ -1,0 +1,30 @@
+{% extends "email/base.html" %}
+{% set subject = "Ai deja un cont" %}
+{% set preheader = "Cineva a încercat să facă un cont nou cu adresa ta." %}
+{% set band = "Ask me anything ✶ cont" %}
+{% block content %}
+<tr>
+  <td align="center" class="px" style="padding:0 40px 8px;">
+    <h1 class="title" style="margin:0;font-family:'Lovers Quarrel','Great Vibes','Snell Roundhand',Georgia,serif;font-weight:400;font-size:46px;line-height:1.1;color:#232222;">Ai deja cont</h1>
+  </td>
+</tr><tr>
+  <td align="center" class="px" style="padding:12px 56px 28px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.8;color:#4a4545;">
+    Cineva (probabil tu) a încercat să creeze un cont nou cu adresa asta. Contul tău există deja: poți intra direct, iar dacă ai uitat parola, alegi una nouă.
+  </td>
+</tr><tr>
+  <td align="center" style="padding:0 40px 32px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td style="border:1px solid #232222;">
+          <a href="{{ links.login }}" style="display:inline-block;padding:16px 40px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#232222;text-decoration:none;">Intră în cont</a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr><tr>
+  <td align="center" class="px" style="padding:0 56px 24px;font-family:Montserrat,Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#6b6464;">
+    Ai uitat parola? <a href="{{ links.reset }}" style="color:#232222;">Resetează-o aici</a>. Dacă n-ai fost tu, ignoră emailul.
+  </td>
+</tr>
+{% endblock %}
+{% block footer %}Primești acest email pentru că adresa ta a fost folosită în formularul de cont nou de pe Ask Me Anything.{% endblock %}

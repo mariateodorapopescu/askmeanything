@@ -109,3 +109,19 @@
   min-width: 150px;
   color: var(--color-text);
 }
+
+// „publicat” se vede altfel decât „ciornă”
+.mp__badge--live {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.mp__error {
+  margin: 1rem auto;
+  color: #8a2f1f;
+  text-align: center;
+}
+
+.mp__actions {
+  flex-wrap: wrap;
+}

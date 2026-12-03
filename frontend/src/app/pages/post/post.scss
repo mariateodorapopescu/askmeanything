@@ -72,3 +72,74 @@
     text-underline-offset: 4px;
   }
 }
+
+// Textul articolului vine ca HTML de la server ([innerHTML]), deci stilurile normale ale
+// componentei nu ajung la el. ::ng-deep le lasă să ajungă, dar doar în .post__content.
+.post__content ::ng-deep {
+  h2,
+  h3 {
+    margin: 2rem 0 0.75rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-accent);
+    font-style: italic;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+  }
+
+  figcaption {
+    color: var(--color-text-soft);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  // Tabelele pot fi mai late decât telefonul: le lăsăm să se deruleze orizontal.
+  table {
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    border: var(--border-width) solid var(--color-border);
+    text-align: left;
+  }
+
+  th {
+    background: rgba(35, 34, 34, 0.05);
+    font-weight: 600;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 1rem;
+    background: rgba(35, 34, 34, 0.06);
+    font-size: 0.9rem;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+}

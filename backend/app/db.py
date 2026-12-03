@@ -39,6 +39,10 @@ def ensure_indexes(db: Database) -> None:
         name="posts_text",
     )
     db.users.create_index("email", unique=True)
+    # Token-urile din emailuri (confirmare cont, resetare parolă). „expireAfterSeconds=0”:
+    # Mongo șterge singur documentul când trece data din expires_at (index TTL).
+    db.tokens.create_index("hash", unique=True)
+    db.tokens.create_index("expires_at", expireAfterSeconds=0)
     db.subscribers.create_index("email", unique=True)
     db.subscribers.create_index("token_hash")
     db.subscribers.create_index("status")

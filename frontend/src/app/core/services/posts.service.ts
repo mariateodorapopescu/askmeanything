@@ -1,52 +1,140 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { CATEGORIES, POSTS } from '../mock/posts.mock';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { EMPTY, Observable, catchError, expand, map, of, reduce, shareReplay, throwError } from 'rxjs';
+import { CATEGORIES } from '../categories';
 import { Category, Post } from '../models/post';
 
+/** Așa trimite Flask un articol: cu „_” în nume (published_at), ca în Python. */
+interface ApiPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  content?: string;
+  content_html?: string;
+  image: string;
+  image_alt?: string;
+  category: string;
+  published_at: string;
+  reading_minutes: number;
+  author: string;
+  featured?: boolean;
+  keywords?: string[];
+  status?: 'draft' | 'published';
+  views?: number;
+  clicks?: number;
+}
+
+interface ApiPage {
+  articole: ApiPost[];
+  pagina: number;
+  pagini: number;
+  total: number;
+}
+
+/** Ce trimite editorul la salvare (exact câmpurile pe care le acceptă serverul). */
+export interface PostInput {
+  title: string;
+  slug: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  keywords: string[];
+  image: string;
+  image_alt: string;
+  status: 'draft' | 'published';
+  featured: boolean;
+}
+
+/** Traduce forma de la Flask în forma folosită de componente. */
+function toPost(p: ApiPost): Post {
+  return {
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    content: p.content ?? '',
+    contentHtml: p.content_html,
+    image: p.image || '/images/post-1.svg',
+    imageAlt: p.image_alt || p.title,
+    category: p.category,
+    publishedAt: p.published_at,
+    readingMinutes: p.reading_minutes,
+    author: p.author,
+    featured: p.featured,
+    keywords: p.keywords ?? [],
+    status: p.status ?? 'published',
+    views: p.views ?? 0,
+    clicks: p.clicks ?? 0,
+  };
+}
+
+/** Un mesaj de eroare în română, din răspunsul serverului. */
+function friendlyError(err: HttpErrorResponse): Error {
+  if (err.status === 0) return new Error('Serverul nu răspunde. Verifică dacă API-ul Flask e pornit.');
+  if (err.status === 401) return new Error('Sesiunea a expirat. Intră din nou în cont.');
+  if (err.status === 409) return new Error('Mai există un articol cu adresa asta. Alege alta.');
+  if (err.status === 413) return new Error('Fișierul e prea mare (cel mult 10 MB).');
+  if (err.status === 422) return new Error('Unele câmpuri nu sunt completate corect.');
+  return new Error(err.error?.eroare ?? 'A apărut o eroare. Încearcă din nou.');
+}
+
 /**
- * SINGURUL loc din aplicație care știe de unde vin articolele.
- *
- * Acum (Faza 1) le ia din posts.mock.ts. În Faza 2 schimbăm doar
- * interiorul metodelor, ca să ceară datele de la Flask cu HttpClient:
- *   return this.http.get<Post[]>('/api/posts');
- * Componentele care folosesc serviciul nu se schimbă deloc.
- *
- * Metodele returnează Observable (un „flux” de date care poate sosi mai târziu),
- * pentru că exact asta returnează și HttpClient.
+ * SINGURUL loc din aplicație care știe de unde vin articolele: API-ul Flask.
+ * Componentele primesc Observable-uri și nu știu nimic despre HTTP.
  */
 @Injectable({ providedIn: 'root' })
 export class PostsService {
-  /** Doar articolele publicate: ciornele nu apar pe site. */
-  private published(): Post[] {
-    return POSTS.filter((p) => p.status === 'published');
+  private readonly http = inject(HttpClient);
+  private published$?: Observable<Post[]>;
+
+  /**
+   * Toate articolele publicate (fără textul întreg), cerute o singură dată și ținute
+   * minte (shareReplay). Serverul le dă câte 24 pe pagină, așa că cerem pagină după
+   * pagină (expand) și le adunăm (reduce). Filtrele și sortarea se fac apoi în browser.
+   */
+  private published(): Observable<Post[]> {
+    this.published$ ??= this.page(1).pipe(
+      expand((res) => (res.pagina < res.pagini ? this.page(res.pagina + 1) : EMPTY)),
+      reduce((all, res) => all.concat(res.articole.map(toPost)), [] as Post[]),
+      catchError(() => of([] as Post[])), // fără server, site-ul arată „nu sunt articole”, nu se strică
+      shareReplay(1),
+    );
+    return this.published$;
+  }
+
+  private page(n: number): Observable<ApiPage> {
+    return this.http.get<ApiPage>('/api/posts', { params: { pagina: n, pe_pagina: 24 } });
+  }
+
+  /** După o modificare din admin, următoarea citire cere lista din nou. */
+  private refresh(): void {
+    this.published$ = undefined;
   }
 
   getPosts(category?: string): Observable<Post[]> {
-    const posts = this.published();
-    return of(category ? posts.filter((p) => p.category === category) : posts);
+    return this.published().pipe(map((posts) => (category ? posts.filter((p) => p.category === category) : posts)));
   }
 
   getLatest(count: number): Observable<Post[]> {
-    return of(this.published().slice(0, count));
+    return this.published().pipe(map((posts) => posts.slice(0, count)));
   }
 
   getFeatured(): Observable<Post[]> {
-    const posts = this.published();
-    return of(posts.filter((p) => p.featured).concat(posts.slice(1, 3)));
+    return this.published().pipe(map((posts) => posts.filter((p) => p.featured).concat(posts.slice(1, 3))));
   }
 
+  /** Un articol publicat, cu textul întreg (contentHtml). undefined dacă nu există. */
   getPost(slug: string): Observable<Post | undefined> {
-    return of(this.published().find((p) => p.slug === slug));
+    return this.http.get<ApiPost>(`/api/posts/${encodeURIComponent(slug)}`).pipe(
+      map(toPost),
+      catchError(() => of(undefined)),
+    );
   }
 
-  /** Toate articolele, inclusiv ciornele (pentru „Articolele mele” și editor). */
-  getAllPosts(): Observable<Post[]> {
-    return of(POSTS);
+  getCategories(): Observable<Category[]> {
+    return of(CATEGORIES);
   }
 
-  // ── Statistici ──
-  // Faza 1: numărăm doar în memorie. Faza 2: POST /api/posts/<slug>/view și /click,
-  // iar Flask adună în MongoDB (cu $inc, care mărește un număr direct în baza de date).
+  // ── Statistici: serverul adună cu $inc în MongoDB ──
 
   /** Cineva a deschis articolul. Numărăm o singură dată pe tab, ca refresh-ul să nu umfle cifra. */
   recordView(slug: string): void {
@@ -57,47 +145,74 @@ export class PostsService {
     } catch {
       // fără sessionStorage numărăm la fiecare deschidere
     }
-    const post = POSTS.find((p) => p.slug === slug);
-    if (post) post.views++;
+    this.http.post(`/api/posts/${encodeURIComponent(slug)}/view`, null).subscribe({ error: () => undefined });
   }
 
   /** Cineva a dat click pe card (din prima pagină, blog etc.). */
   recordClick(slug: string): void {
-    const post = POSTS.find((p) => p.slug === slug);
-    if (post) post.clicks++;
+    this.http.post(`/api/posts/${encodeURIComponent(slug)}/click`, null).subscribe({ error: () => undefined });
   }
 
-  getCategories(): Observable<Category[]> {
-    return of(CATEGORIES);
+  // ── Administrare (cer să fii logată ca admin; cookie-ul și antetul CSRF merg automat) ──
+
+  /** Toate articolele, inclusiv ciornele, cu statistici. */
+  getAllPosts(): Observable<Post[]> {
+    return this.http.get<ApiPost[]>('/api/admin/posts').pipe(
+      map((list) => list.map(toPost)),
+      catchError((err) => throwError(() => friendlyError(err))),
+    );
   }
 
-  // ── Pentru pagina „Articolele mele” ──
-  // Faza 1: schimbăm doar lista din memorie, deci modificările dispar la refresh.
-  // Faza 2: aceste metode vor trimite cereri la Flask (POST / PUT / DELETE /api/posts),
-  // care salvează în MongoDB.
+  /** Un articol pentru editor (cu textul Markdown, chiar dacă e ciornă). */
+  getAdminPost(slug: string): Observable<Post> {
+    return this.http.get<ApiPost>(`/api/admin/posts/${encodeURIComponent(slug)}`).pipe(
+      map(toPost),
+      catchError((err) => throwError(() => friendlyError(err))),
+    );
+  }
 
-  /** Adaugă un articol nou (originalSlug lipsă) sau îl înlocuiește pe cel existent. */
-  savePost(post: Post, originalSlug?: string): Observable<Post> {
-    const index = originalSlug ? POSTS.findIndex((p) => p.slug === originalSlug) : -1;
-    if (index >= 0) {
-      POSTS[index] = post;
-    } else {
-      POSTS.unshift(post); // cel mai nou articol apare primul
-    }
-    return of(post);
+  /** Articol nou (fără originalSlug) sau editarea unuia existent. */
+  savePost(post: PostInput, originalSlug?: string): Observable<Post> {
+    const request = originalSlug
+      ? this.http.put<ApiPost>(`/api/admin/posts/${encodeURIComponent(originalSlug)}`, post)
+      : this.http.post<ApiPost>('/api/admin/posts', post);
+    return this.done(request.pipe(map(toPost)));
+  }
+
+  /** Publică sau retrage (înapoi la ciornă) un articol. */
+  setStatus(slug: string, status: 'draft' | 'published'): Observable<Post> {
+    return this.done(this.http.patch<ApiPost>(`/api/admin/posts/${encodeURIComponent(slug)}/status`, { status }).pipe(map(toPost)));
   }
 
   deletePost(slug: string): Observable<void> {
-    const index = POSTS.findIndex((p) => p.slug === slug);
-    if (index >= 0) POSTS.splice(index, 1);
-    return of(undefined);
+    return this.done(this.http.delete<void>(`/api/admin/posts/${encodeURIComponent(slug)}`));
+  }
+
+  /** Trimite poza la server; primești adresa celei mai mari variante WebP. */
+  uploadImage(file: File): Observable<string> {
+    const body = new FormData();
+    body.append('imagine', file);
+    return this.http.post<{ src: string }>('/api/admin/uploads', body).pipe(
+      map((res) => res.src),
+      catchError((err) => throwError(() => friendlyError(err))),
+    );
+  }
+
+  private done<T>(request: Observable<T>): Observable<T> {
+    return request.pipe(
+      map((value) => {
+        this.refresh(); // lista publică s-a schimbat
+        return value;
+      }),
+      catchError((err) => throwError(() => friendlyError(err))),
+    );
   }
 
   /** Face din titlu o adresă: „Lumânări din ceară” → „lumanari-din-ceara”. */
   static slugify(title: string): string {
     return title
       .normalize('NFD') // desparte literele de diacritice (ă → a + ˘)
-      .replace(/[\u0300-\u036f]/g, '') // și scoate diacriticele
+      .replace(/[̀-ͯ]/g, '') // și scoate diacriticele
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');

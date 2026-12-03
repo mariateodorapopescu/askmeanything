@@ -74,7 +74,7 @@ API-ul e la http://localhost:5000/api (de ex. http://localhost:5000/api/posts). 
 
 - **Indexuri** în MongoDB, pentru adresă, dată, categorie și căutare (`db.py`).
 - **Listă paginată**, de cel mult 24 de articole, fără textul întreg.
-- **Cache**: browserul păstrează lista 60 de secunde, iar dacă nimic nu s-a schimbat, serverul răspunde „304”.
+- **Cache**: browserul întreabă serverul de fiecare dată, dar dacă nimic nu s-a schimbat, serverul răspunde scurt „304” (fără date). Așa un articol retras dispare imediat. Un CDN din față poate ține răspunsurile un minut (s-maxage).
 - **Vizualizări și click-uri numărate cu `$inc`**, direct în baza de date, ca să nu se piardă nimic când vin mulți deodată.
 - **Poze micșorate** în 4 mărimi WebP, păstrate în cache un an.
 - **Cache pe server (Redis)**: lista de articole stă în Redis 1 minut, iar un articol deschis 5 minute; la orice modificare din admin, cache-ul se golește singur.

@@ -6,9 +6,8 @@ import { Reveal } from '../../shared/reveal/reveal';
 
 /**
  * Pagina contului, după pagina „Account” din temă.
- * În temă: istoricul comenzilor și detaliile contului. La noi: articolele tale
- * și detaliile contului. În Faza 2, aici vor apărea articolele din MongoDB,
- * cu linkuri spre editor, iar pagina va cere să fii logată (JWT).
+ * În temă: istoricul comenzilor și detaliile contului. La noi: articolele (doar pentru
+ * administratoare) și detaliile contului. Pagina cere o sesiune validă (authGuard).
  */
 @Component({
   selector: 'app-account',
@@ -21,15 +20,23 @@ import { Reveal } from '../../shared/reveal/reveal';
       </button>
 
       <div class="account__grid">
-        <div>
-          <h2>Articolele tale</h2>
-          <p>Adaugă, editează sau șterge articolele blogului.</p>
-          <a class="account__link" routerLink="/cont/articole">Gestionează articolele</a>
-        </div>
+        @if (auth.isAdmin()) {
+          <div>
+            <h2>Articolele tale</h2>
+            <p>Scrie, editează, publică, retrage sau șterge articolele blogului.</p>
+            <a class="account__link" routerLink="/cont/articole">Gestionează articolele</a>
+          </div>
+        } @else {
+          <div>
+            <h2>Bine ai venit!</h2>
+            <p>Contul tău e activ. Primești noutățile și din newsletter, dacă te abonezi din josul paginii.</p>
+            <a class="account__link" routerLink="/blog">Citește articolele</a>
+          </div>
+        }
         <div class="account__details">
           <h2>Detaliile contului</h2>
-          <p>România</p>
-          <a class="account__link" routerLink="/cont">Editează profilul</a>
+          <p>{{ auth.isAdmin() ? 'Administratoare' : 'Cititoare' }}</p>
+          <a class="account__link" routerLink="/resetare-parola">Schimbă parola</a>
         </div>
       </div>
     </section>
@@ -48,12 +55,11 @@ import { Reveal } from '../../shared/reveal/reveal';
   `,
 })
 export class Account {
-  private readonly auth = inject(AuthService);
+  protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
   protected logout(): void {
-    this.auth.logout();
-    this.router.navigate(['/autentificare']);
+    this.auth.logout().subscribe(() => this.router.navigate(['/autentificare']));
   }
 
 

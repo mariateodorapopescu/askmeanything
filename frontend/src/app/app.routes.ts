@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth/auth.guard';
+import { adminGuard, authGuard } from './core/auth/auth.guard';
 import { Home } from './pages/home/home';
 
 /**
@@ -65,10 +65,12 @@ export const routes: Routes = [
   { path: 'autentificare', loadComponent: () => import('./pages/account/login').then((m) => m.Login), title: 'Autentificare', data: { noindex: true } },
   { path: 'inregistrare', loadComponent: () => import('./pages/account/register').then((m) => m.Register), title: 'Creează cont', data: { noindex: true } },
   { path: 'resetare-parola', loadComponent: () => import('./pages/account/reset-password').then((m) => m.ResetPassword), title: 'Resetează parola', data: { noindex: true } },
-  // canActivate: [authGuard] = pagina se deschide doar dacă ești logată.
-  { path: 'cont/articole/nou', canActivate: [authGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Articol nou', data: { noindex: true } },
-  { path: 'cont/articole/:slug/editeaza', canActivate: [authGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Editează articolul', data: { noindex: true } },
-  { path: 'cont/articole', canActivate: [authGuard], loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele', data: { noindex: true } },
+  { path: 'resetare-parola/noua', loadComponent: () => import('./pages/account/new-password').then((m) => m.NewPassword), title: 'Parolă nouă', data: { noindex: true } },
+  { path: 'cont/confirmare', loadComponent: () => import('./pages/account/verify-account').then((m) => m.VerifyAccount), title: 'Confirmă contul', data: { noindex: true } },
+  // canActivate: [authGuard] = pagina se deschide doar dacă ești logată; [adminGuard] = doar ca administratoare.
+  { path: 'cont/articole/nou', canActivate: [adminGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Articol nou', data: { noindex: true } },
+  { path: 'cont/articole/:slug/editeaza', canActivate: [adminGuard], loadComponent: () => import('./pages/account/post-editor').then((m) => m.PostEditor), title: 'Editează articolul', data: { noindex: true } },
+  { path: 'cont/articole', canActivate: [adminGuard], loadComponent: () => import('./pages/account/my-posts').then((m) => m.MyPosts), title: 'Articolele mele', data: { noindex: true } },
   { path: 'cont', canActivate: [authGuard], loadComponent: () => import('./pages/account/account').then((m) => m.Account), title: 'Contul meu', data: { noindex: true } },
 
   { path: '**', loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound), title: 'Pagina nu există', data: { noindex: true } },

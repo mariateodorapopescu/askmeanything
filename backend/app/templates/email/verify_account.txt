@@ -1,0 +1,12 @@
+Ask Me Anything
+
+Bună{% if name %}, {{ name }}{% endif %}!
+
+Mulțumesc că ți-ai făcut cont pe Ask Me Anything. Confirmă adresa deschizând linkul:
+{{ links.verify }}
+
+Linkul e valabil 48 de ore. Dacă nu tu ți-ai făcut cont, ignoră emailul.
+
+Cu drag,
+PMT
+{{ links.site }}

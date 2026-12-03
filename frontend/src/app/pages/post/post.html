@@ -12,9 +12,9 @@
     <img class="post__image" [src]="p.image" [alt]="p.imageAlt" width="800" height="1000" />
 
     <div class="post__body">
-      @for (paragraph of p.content; track $index) {
-        <p>{{ paragraph }}</p>
-      }
+      <!-- Textul vine din Markdown, transformat în HTML și curățat de server (nh3).
+           [innerHTML] îl curăță încă o dată, în browser (Angular scoate scripturile). -->
+      <div class="post__content" [innerHTML]="p.contentHtml"></div>
 
       @if (p.keywords.length) {
         <!-- Cuvintele cheie: fiecare duce la căutarea după el -->

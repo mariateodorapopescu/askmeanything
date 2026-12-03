@@ -20,13 +20,15 @@
     </label>
   </div>
 
+  @if (error()) { <p class="mp__error" role="alert">{{ error() }}</p> }
+
   <!-- Fiecare articol, ca o „adresă” din temă: centrat, cu Editează / Șterge -->
   <ul class="mp__list">
     @for (post of sorted(); track post.slug) {
       <li class="mp__item" appReveal>
         <h3>
           {{ post.title }}
-          @if (post.status === 'draft') { <span class="mp__badge">ciornă</span> }
+          <span class="mp__badge" [class.mp__badge--live]="post.status === 'published'">{{ post.status === 'published' ? 'publicat' : 'ciornă' }}</span>
         </h3>
         <p>
           {{ categoryName(post.category) }} · {{ post.publishedAt | date: 'd MMMM y' : '' : 'ro' }}
@@ -44,11 +46,17 @@
         }
         <div class="mp__actions">
           <a class="btn btn--outline mp__outline" [routerLink]="['/cont/articole', post.slug, 'editeaza']">Editează</a>
-          <button type="button" class="btn btn--outline mp__outline" (click)="remove(post)">Șterge</button>
+          <button type="button" class="btn btn--outline mp__outline" (click)="toggleStatus(post)" [disabled]="busy() === post.slug">
+            {{ post.status === 'published' ? 'Retrage' : 'Publică' }}
+          </button>
+          @if (post.status === 'published') {
+            <a class="btn btn--outline mp__outline" [routerLink]="['/blog', post.slug]">Vezi pe site</a>
+          }
+          <button type="button" class="btn btn--outline mp__outline" (click)="remove(post)" [disabled]="busy() === post.slug">Șterge</button>
         </div>
       </li>
     } @empty {
-      <li class="mp__item"><p>Nu ai încă articole.</p></li>
+      <li class="mp__item"><p>{{ loading() ? 'Se încarcă articolele…' : 'Nu ai încă articole.' }}</p></li>
     }
   </ul>
 </section>

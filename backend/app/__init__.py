@@ -29,6 +29,9 @@ def create_app(config_class=Config, mongo_client=None):
         app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
     jwt.init_app(app)
+    from .auth_utils import init_session_checks
+
+    init_session_checks(jwt)
     limiter.init_app(app)
     cache.init_app(app)
     init_db(app, mongo_client)

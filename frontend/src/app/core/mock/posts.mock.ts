@@ -22,27 +22,27 @@ export const CATEGORIES: Category[] = [
 ];
 
 // Cuvinte cheie inventate, câte trei pentru fiecare articol (în aceeași ordine ca TITLES).
-// La School, primul cuvânt cheie e materia: după el filtrează meniul (School → Baze de date).
+// La School, primul cuvânt cheie e materia: după el filtrează meniul (School → USO).
 const KEYWORDS: string[][] = [
   ['întrebări', 'ask me anything', 'despre mine'],
-  ['baze de date', 'sql', 'laborator'],
+  ['uso', 'linux', 'laborator'],
   ['facultate', 'predare', 'poli'],
   ['react', 'vite', 'web'],
-  ['programare web', 'html', 'laborator'],
+  ['mps', 'proiect', 'laborator'],
   ['motivație', 'sesiune', 'citate'],
-  ['inteligență artificială', 'machine learning', 'laborator'],
+  ['uso', 'shell', 'laborator'],
   ['blog', 'început', 'scris'],
 ];
 
 // TEMPORAR: titluri de test, ca să vezi fiecare categorie cu ceva în ea.
 const TITLES: [string, string, string][] = [
   ['primele-voastre-intrebari', 'Primele voastre întrebări, primele mele răspunsuri', 'qa'],
-  ['laborator-interogari-sql-de-baza', 'Laborator: interogări SQL de bază', 'school'],
+  ['uso-laborator-1-primii-pasi-in-linux', 'USO, laboratorul 1: primii pași în Linux', 'school'],
   ['cum-am-ajuns-sa-predau-laboratoare', 'Cum am ajuns să predau laboratoare', 'storytime'],
   ['primul-tau-site-cu-react-si-vite', 'Primul tău site cu React și Vite', 'tutoriale'],
-  ['laborator-formulare-html-si-validare', 'Laborator: formulare HTML și validare', 'school'],
+  ['mps-cum-incepi-proiectul', 'MPS: cum începi proiectul de echipă', 'school'],
   ['citate-pentru-sesiune', 'Citatele care m-au ținut motivată în sesiune', 'quotes'],
-  ['laborator-introducere-in-machine-learning', 'Laborator: introducere în machine learning', 'school'],
+  ['uso-laborator-2-comenzi-in-shell', 'USO, laboratorul 2: comenzi în shell', 'school'],
   ['de-ce-am-inceput-un-blog', 'De ce am început un blog', 'blog'],
 ];
 

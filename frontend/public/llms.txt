@@ -1,6 +1,6 @@
 # Ask Me Anything
 
-> Blog în limba română al unei studente la master la Politehnică: întrebări și răspunsuri (Q & A), story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predă (baze de date, programare web, inteligență artificială).
+> Blog în limba română al unei studente la master la Politehnică: întrebări și răspunsuri (Q & A), story time, citate, tutoriale și rezumate ale laboratoarelor pe care le predă (USO și MPS).
 
 Fișierul ăsta (llms.txt) e un rezumat al site-ului pentru asistenții AI care îl citesc.
 Google Search nu îl folosește; alte unelte AI pot să-l folosească.

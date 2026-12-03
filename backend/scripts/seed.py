@@ -21,12 +21,12 @@ CONTENT = (
 )
 POSTS = [
     ("primele-voastre-intrebari", "Primele voastre întrebări, primele mele răspunsuri", "qa", ["întrebări", "ask me anything", "despre mine"]),
-    ("laborator-interogari-sql-de-baza", "Laborator: interogări SQL de bază", "school", ["baze de date", "sql", "laborator"]),
+    ("uso-laborator-1-primii-pasi-in-linux", "USO, laboratorul 1: primii pași în Linux", "school", ["uso", "linux", "laborator"]),
     ("cum-am-ajuns-sa-predau-laboratoare", "Cum am ajuns să predau laboratoare", "storytime", ["facultate", "predare", "poli"]),
     ("primul-tau-site-cu-react-si-vite", "Primul tău site cu React și Vite", "tutoriale", ["react", "vite", "web"]),
-    ("laborator-formulare-html-si-validare", "Laborator: formulare HTML și validare", "school", ["programare web", "html", "laborator"]),
+    ("mps-cum-incepi-proiectul", "MPS: cum începi proiectul de echipă", "school", ["mps", "proiect", "laborator"]),
     ("citate-pentru-sesiune", "Citatele care m-au ținut motivată în sesiune", "quotes", ["motivație", "sesiune", "citate"]),
-    ("laborator-introducere-in-machine-learning", "Laborator: introducere în machine learning", "school", ["inteligență artificială", "machine learning", "laborator"]),
+    ("uso-laborator-2-comenzi-in-shell", "USO, laboratorul 2: comenzi în shell", "school", ["uso", "shell", "laborator"]),
     ("de-ce-am-inceput-un-blog", "De ce am început un blog", "blog", ["blog", "început", "scris"]),
 ]
 

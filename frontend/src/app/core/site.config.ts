@@ -58,11 +58,11 @@ export const SITE = {
           label: 'School',
           path: '/blog',
           category: 'school',
-          // TEMPORAR: pune aici materiile/laboratoarele tale. search = cuvântul cheie pus pe articolele lor.
+          // Materiile la care predai laboratoare. search = cuvântul cheie pus pe articolele lor
+          // (un articol de laborator USO are cuvântul cheie „uso”).
           children: [
-            { label: 'Baze de date', path: '/blog', category: 'school', search: 'baze de date' },
-            { label: 'Programare web', path: '/blog', category: 'school', search: 'programare web' },
-            { label: 'Inteligență artificială', path: '/blog', category: 'school', search: 'inteligență artificială' },
+            { label: 'USO', path: '/blog', category: 'school', search: 'uso' },
+            { label: 'MPS', path: '/blog', category: 'school', search: 'mps' },
             { label: 'Toate laboratoarele', path: '/blog', category: 'school' },
           ],
         },

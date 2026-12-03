@@ -113,9 +113,80 @@
   color: var(--color-text);
 }
 
-// Lupa din câmp: aceeași poziție ca săgeata de la newsletter, fără animație.
-.field__button--icon {
-  opacity: 1;
+// Bara alungită (ca pe prima versiune), dar cu interiorul de aceeași culoare ca fundalul.
+.search-bar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border: var(--border-width) solid var(--color-text);
+  border-radius: 999px;
+  background: transparent;
+  overflow: hidden;
+
+  &:focus-within {
+    box-shadow: 0 0 0 1px var(--color-text);
+  }
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 1.75rem;
+  border: 0;
+  outline: 0;
+  background: transparent; // fără culoarea gri-bej pe care o pune browserul
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  appearance: none;
+
+  &::placeholder {
+    color: var(--color-text-soft);
+    opacity: 0.7;
+  }
+
+  // Ascundem „x”-ul pus automat de Chrome în câmpurile de căutare.
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+// Lupa, despărțită de text printr-o linie verticală.
+.search-bar__button {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 76px;
+  margin: 8px 0;
+  border: 0;
+  border-left: var(--border-width) solid var(--color-text);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+// Butonul din header: pastilă cu lupă + „Caută…”.
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 44px;
+  padding: 0 1.4rem;
+  border: var(--border-width) solid var(--color-text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+
+  &:hover {
+    box-shadow: 0 0 0 1px var(--color-text);
+  }
 }
 
 // Restul paginii se întunecă, de sub header în jos (banda de anunț de sus rămâne normală).
@@ -351,5 +422,25 @@
 
   .header__burger {
     display: grid;
+  }
+
+  // Pe telefon, din pastilă rămâne doar lupa.
+  .search-trigger {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+  }
+
+  .search-trigger__text {
+    display: none;
+  }
+
+  .search-bar {
+    height: 48px;
+  }
+
+  .search-bar__button {
+    width: 56px;
   }
 }

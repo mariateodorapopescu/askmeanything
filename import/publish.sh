@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Publică dintr-odată ciornele de laborator (cele cu cuvântul cheie „laborator”, adică cele
-# importate cu upload.sh), FĂRĂ email către abonații newsletterului (altfel ar primi zeci de
-# emailuri deodată).
+# Publică dintr-odată ciornele importate, FĂRĂ email către abonații newsletterului (altfel ar
+# primi zeci de emailuri deodată). Alegi ciornele după cuvântul cheie:
 #
-#   AMA_KEY='ama_...' bash import/publish.sh            # toate, pe varianta Docker (http://localhost)
-#   AMA_KEY='ama_...' bash import/publish.sh uso        # doar o materie
+#   AMA_KEY='ama_...' bash import/publish.sh            # laboratoarele (cuvântul cheie „laborator”)
+#   AMA_KEY='ama_...' bash import/publish.sh uso        # doar laboratoarele USO
+#   AMA_KEY='ama_...' bash import/publish.sh intrebari  # articolele Q & A
+#
+# Ciornele marcate „de-revizuit” sunt sărite: le citești și le publici tu din Articolele mele.
 #   AMA_KEY='ama_...' AMA=http://localhost:5000 bash import/publish.sh
 set -u
 : "${AMA_KEY:?Pune cheia: AMA_KEY='ama_...' bash import/publish.sh}"
@@ -19,9 +21,10 @@ def call(method, path, body=None):
     with urllib.request.urlopen(req, timeout=15) as res:
         return json.load(res)
 
+keyword = subject or "laborator"
 posts = [p for p in call("GET", "/api/admin/posts")
-         if p.get("status") == "draft" and "laborator" in p.get("keywords", [])
-         and (not subject or subject in p.get("keywords", []))]
+         if p.get("status") == "draft" and keyword in p.get("keywords", [])
+         and "de-revizuit" not in p.get("keywords", [])]
 ok = 0
 for p in posts:
     try:

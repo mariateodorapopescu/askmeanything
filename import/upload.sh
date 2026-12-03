@@ -3,6 +3,7 @@
 #
 #   AMA_KEY='ama_...' bash import/upload.sh                     # varianta Docker (http://localhost)
 #   AMA_KEY='ama_...' AMA=http://localhost:5000 bash import/upload.sh   # varianta de lucru
+#   AMA_KEY='ama_...' bash import/upload.sh qa                     # doar un folder (ex. qa)
 #
 # Cheia trebuie să aibă drept de scriere (Contul meu → Chei API).
 # Articolele rămân ciorne: nu apar pe site și nu pleacă în newsletter până nu le publici tu.
@@ -13,7 +14,7 @@ AMA="${AMA:-http://localhost}"
 DIR="$(cd "$(dirname "$0")" && pwd)/articole"
 
 ok=0; exists=0; failed=0
-for file in "$DIR"/*/*.json; do
+for file in "$DIR"/${1:-*}/*.json; do  # ex.: bash import/upload.sh qa  (doar un folder)
   code=$(curl -s -o /tmp/ama-upload.out -w "%{http_code}" -X POST "$AMA/api/admin/posts" \
     -H "Authorization: Bearer $AMA_KEY" -H "Content-Type: application/json" --data-binary "@$file")
   case "$code" in

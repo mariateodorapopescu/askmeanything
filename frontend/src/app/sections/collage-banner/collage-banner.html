@@ -1,0 +1,24 @@
+<section class="cb">
+  <img class="cb__img cb__img--left" [src]="leftImage()" alt="" />
+
+  <div class="cb__panel">
+    @if (kicker()) { <p class="cb__kicker">{{ kicker() }}</p> }
+    <h1 class="cb__title">{{ heading() }}</h1>
+  </div>
+
+  <img class="cb__img cb__img--right" [src]="rightImage()" alt="" />
+
+  <!-- Insigna rotundă: textul merge de două ori pe cerc, despărțit de puncte -->
+  <a class="cb__badge" [routerLink]="badgeLink()" [attr.aria-label]="badgeText()">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <path id="cb-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+      </defs>
+      <text>
+        <textPath href="#cb-circle" textLength="486" lengthAdjust="spacing">
+          {{ badgeText().toUpperCase() }} • {{ badgeText().toUpperCase() }} •
+        </textPath>
+      </text>
+    </svg>
+  </a>
+</section>

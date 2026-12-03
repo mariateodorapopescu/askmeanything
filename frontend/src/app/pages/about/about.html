@@ -1,27 +1,29 @@
-<app-image-banner image="/images/banner.svg" eyebrow="Despre" heading="Bună, eu scriu acest jurnal" size="small" />
+<!-- Ordinea secțiunilor urmează pagina About din demo. -->
+<app-collage-banner
+  leftImage="/images/post-5.svg"
+  rightImage="/images/post-7.svg"
+  kicker="Jurnal Boho"
+  heading="Scris încet, cu grijă" />
 
 <app-image-with-text
   image="/images/about.svg"
-  eyebrow="Povestea"
-  heading="Cum a început totul"
-  text="Aici povestești, în câteva paragrafe, cine ești și de ce ai început blogul. Textul acesta este temporar." />
+  [arch]="true"
+  heading="Omul din spatele jurnalului"
+  text="Aici povestești cine ești și de ce ai început blogul: ce te-a adus aici și ce vrei să afle cititorii. Textul este temporar." />
 
-<app-marquee [items]="['Acesta e jurnalul meu', 'Casă', 'Stil', 'Handmade']" tone="dark" />
+<app-marquee [items]="['Acesta e jurnalul meu']" symbol="burst" />
 
-<section class="section">
-  <div class="container">
-    <header class="head" appReveal>
-      <span class="eyebrow">Ce îmi place</span>
-      <h2>Trei lucruri în care cred</h2>
-    </header>
-    <div class="values">
-      @for (v of values; track v.title) {
-        <div class="value" appReveal>
-          <div class="zoom-frame value__media"><img [src]="v.image" alt="" loading="lazy" width="800" height="1000" /></div>
-          <h3>{{ v.title }}</h3>
-          <p>{{ v.text }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
+<app-text-columns
+  lead="Folosește spațiul ăsta ca să spui, pe scurt, despre ce e jurnalul. Ce găsește cititorul aici? Ce te face diferită? De ce ar reveni?"
+  body="Aici poate sta un paragraf mai lung, cu povestea ta: cum ai început, ce ai învățat pe drum și ce urmează. Textul este temporar și îl schimbi oricând, din pages/about/about.html." />
+
+<app-video-banner
+  poster="/images/video-poster.svg"
+  heading="Scris pentru tine"
+  cta="CITEȘTE BLOGUL"
+  link="/blog" />
+
+<app-team heading="Echipa" [members]="team" />
+
+<app-featured-posts [posts]="latest()" eyebrow="" heading="Explorează jurnalul" align="left"
+                    cardVariant="feature" [showAllLink]="false" />

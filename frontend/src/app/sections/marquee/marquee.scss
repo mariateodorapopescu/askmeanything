@@ -54,3 +54,12 @@
 @keyframes scroll {
   to { transform: translateX(-50%); }
 }
+
+.marquee__burst {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: 1.5rem;
+  vertical-align: -0.15em;
+  fill: currentColor;
+}

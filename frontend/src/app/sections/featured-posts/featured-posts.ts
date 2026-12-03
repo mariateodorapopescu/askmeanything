@@ -11,8 +11,8 @@ import { Reveal } from '../../shared/reveal/reveal';
   template: `
     <section class="section">
       <div class="container">
-        <header class="head" appReveal>
-          <span class="eyebrow">{{ eyebrow() }}</span>
+        <header class="head" [class.head--left]="align() === 'left'" appReveal>
+          @if (eyebrow()) { <span class="eyebrow">{{ eyebrow() }}</span> }
           <h2>{{ heading() }}</h2>
         </header>
         <div class="grid">
@@ -34,4 +34,5 @@ export class FeaturedPosts {
   readonly heading = input('Ultimele articole');
   readonly showAllLink = input(true);
   readonly cardVariant = input<'default' | 'feature'>('default');
+  readonly align = input<'center' | 'left'>('center'); // alinierea titlului
 }

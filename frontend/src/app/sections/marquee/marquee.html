@@ -3,7 +3,15 @@
     @for (copy of [0, 1]; track copy) {
       <ul class="marquee__group">
         @for (item of row(); track $index) {
-          <li class="marquee__item">{{ item }} <span class="marquee__star">✶</span></li>
+          <li class="marquee__item">
+            {{ item }}
+            @if (symbol() === 'burst') {
+              <!-- Steluța „explozie” cu 12 raze, desenată ca SVG (fontul nu are caracterul ✸) -->
+              <svg class="marquee__burst" viewBox="0 0 24 24"><polygon points="12.0,2.0 13.6,6.2 17.0,3.3 16.2,7.8 20.7,7.0 17.8,10.4 22.0,12.0 17.8,13.6 20.7,17.0 16.2,16.2 17.0,20.7 13.6,17.8 12.0,22.0 10.4,17.8 7.0,20.7 7.8,16.2 3.3,17.0 6.2,13.6 2.0,12.0 6.2,10.4 3.3,7.0 7.8,7.8 7.0,3.3 10.4,6.2" /></svg>
+            } @else {
+              <span class="marquee__star">{{ symbol() }}</span>
+            }
+          </li>
         }
       </ul>
     }

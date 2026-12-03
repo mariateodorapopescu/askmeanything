@@ -24,6 +24,7 @@ export class Marquee {
   readonly tone = input<'accent' | 'dark' | 'plain'>('accent');
   readonly size = input<'small' | 'large'>('large');
   readonly speed = input(141); // pixeli pe secundă
+  readonly symbol = input('✶'); // semnul dintre texte; 'burst' desenează steluța mare de pe pagina Despre din temă
   // Repetăm lista ca să umple ecranele late.
   protected readonly row = computed(() => [...this.items(), ...this.items(), ...this.items()]);
 
